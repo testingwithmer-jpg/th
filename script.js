@@ -1,0 +1,1 @@
+document.addEventListener('DOMContentLoaded',()=>{const search=document.querySelector('[data-search]');if(search){search.addEventListener('input',()=>{const q=search.value.toLowerCase();document.querySelectorAll('[data-searchable]').forEach(el=>{el.hidden=!el.innerText.toLowerCase().includes(q)})})}});
