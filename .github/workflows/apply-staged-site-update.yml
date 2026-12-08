@@ -4,7 +4,7 @@ on:
     branches:
       - main
     paths:
-      - ".site-update-payload.tar.gz"
+      - ".site-update-payload.parts/**"
 permissions:
   contents: write
 jobs:
@@ -16,13 +16,15 @@ jobs:
         with:
           ref: main
           persist-credentials: true
-      - name: Apply the packaged website files
+      - name: Reassemble and apply website files
         shell: bash
         run: |
           set -euo pipefail
+          cat .site-update-payload.parts/part-* | base64 --decode > .site-update-payload.tar.gz
+          echo "17d4db5bcd1bbbd87b2b5c5cff1c2866c57fb6d5a31279a0310b2cb652e59488  .site-update-payload.tar.gz" | sha256sum --check -
           tar -tzf .site-update-payload.tar.gz
           tar -xzf .site-update-payload.tar.gz -C .
-          rm .site-update-payload.tar.gz
+          rm -rf .site-update-payload.parts .site-update-payload.tar.gz
           rm .github/workflows/apply-staged-site-update.yml
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
