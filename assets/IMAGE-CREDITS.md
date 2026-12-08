@@ -1,0 +1,1 @@
+# Image credits\n\nNo image files have been imported yet. Add each image here with its creator, source page, licence, and attribution requirements before publishing it commercially.\n
