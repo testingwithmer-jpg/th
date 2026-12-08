@@ -4,7 +4,7 @@ on:
     branches:
       - main
     paths:
-      - ".site-update-payload.parts/**"
+      - ".site-update-payload.ready"
 permissions:
   contents: write
 jobs:
