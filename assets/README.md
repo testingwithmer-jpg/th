@@ -1,1 +1,10 @@
-# The BKK Guide image library\n\nAll approved editorial photographs should be stored in this folder and referenced with relative paths. Each image must have a matching entry in `IMAGE-CREDITS.md` recording creator, source URL, licence, and any required attribution. Do not add images without commercial-use permission.\n\nThe current build uses local asset paths with a neutral fallback where a photograph has not yet been imported. The execution environment could not retrieve binary image files from Wikimedia during this build, so no remote image has been falsely labelled as locally stored.\n
+# The BKK Guide image library
+
+Website photography is stored locally in this folder. Pages reference these files directly using relative paths, so images can be replaced by uploading a new file and updating its reference.
+
+- Business photographs are used on the matching standalone business profiles.
+- Place photographs are used on their matching travel guides and place profiles.
+- Keep filenames stable where possible; update the page reference if a filename changes.
+- Update `IMAGE-CREDITS.md` when adding or replacing photographs.
+
+The `grand palace.webp` image is not currently used because its subject has not been confirmed as the Grand Palace. Do not assign it to that listing until verified.
