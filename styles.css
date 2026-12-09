@@ -127,3 +127,14 @@
 @media(max-width:680px){
  .site-back{margin-top:10px;margin-bottom:2px;padding:7px 0;font-size:10px}
 }
+
+/* Click-to-expand tailor photographs */
+.tailor-photo-link{display:block;min-width:0;overflow:hidden;border-radius:7px;cursor:zoom-in}
+.tailor-photo-link img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .25s ease}
+.tailor-photo-link:hover img{transform:scale(1.035)}
+.photo-lightbox{position:fixed;inset:0;margin:auto;border:0;padding:48px 22px 22px;max-width:min(94vw,1400px);max-height:94vh;width:max-content;height:max-content;background:#171714;border-radius:10px;overflow:visible}
+.photo-lightbox::backdrop{background:rgba(12,12,10,.88)}
+.photo-lightbox img{display:block;max-width:calc(94vw - 44px);max-height:calc(88vh - 55px);width:auto;height:auto;object-fit:contain;margin:auto}
+.photo-lightbox-caption{color:#f6f3ed;font-size:12px;text-align:center;margin:10px 0 0}
+.photo-lightbox-close{position:absolute;top:8px;right:10px;width:34px;height:34px;border:1px solid rgba(255,255,255,.45);border-radius:50%;background:#282823;color:#fff;font-size:25px;line-height:1;cursor:pointer}
+@media(max-width:680px){.photo-lightbox{padding:46px 10px 14px;max-width:96vw}.photo-lightbox img{max-width:calc(96vw - 20px);max-height:80vh}}
