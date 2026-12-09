@@ -138,3 +138,9 @@
 .photo-lightbox-caption{color:#f6f3ed;font-size:12px;text-align:center;margin:10px 0 0}
 .photo-lightbox-close{position:absolute;top:8px;right:10px;width:34px;height:34px;border:1px solid rgba(255,255,255,.45);border-radius:50%;background:#282823;color:#fff;font-size:25px;line-height:1;cursor:pointer}
 @media(max-width:680px){.photo-lightbox{padding:46px 10px 14px;max-width:96vw}.photo-lightbox img{max-width:calc(96vw - 20px);max-height:80vh}}
+
+/* Apex Bespoke address and opening-hours panel */
+.tailor-contact-details{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(260px,1fr);gap:22px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;line-height:1.7;color:var(--ink)}
+.tailor-contact-details>div+div{border-left:1px solid var(--line);padding-left:22px}
+.tailor-contact-details strong{font-weight:700;margin-right:7px}
+@media(max-width:680px){.tailor-contact-details{grid-template-columns:1fr;gap:10px;font-size:12px}.tailor-contact-details>div+div{border-left:0;border-top:1px solid var(--line);padding:10px 0 0}}
