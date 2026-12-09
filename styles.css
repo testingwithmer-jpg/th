@@ -82,3 +82,37 @@
  .tailor-actions{display:flex;flex-direction:column}
  .tailor-actions a{text-align:center}
 }
+
+/* Desktop refinement: Bangkok tailor directory */
+@media(min-width:1100px){
+ .tailor-page-head{max-width:1240px}
+ .tailor-page-head .page-intro{padding:44px 0 22px}
+ .tailor-page-head .page-intro h1{font-size:clamp(48px,4.5vw,64px);max-width:1000px}
+ .tailor-page-head .page-intro p{max-width:850px;font-size:15px;line-height:1.8}
+ .tailor-list{max-width:1240px;gap:26px;padding-top:24px}
+ .tailor-card{padding:28px 30px 27px;gap:18px}
+ .tailor-card-top{grid-template-columns:minmax(360px,.82fr) minmax(0,1.38fr);gap:34px;align-items:center}
+ .tailor-card-heading{gap:18px}
+ .tailor-rank{width:48px;height:48px;flex-basis:48px;font-size:22px}
+ .tailor-card-heading h2{font-size:clamp(30px,2.5vw,38px);line-height:1.12;margin:7px 0 12px}
+ .tailor-card-heading .meta{font-size:10px;letter-spacing:.17em}
+ .tailor-card-heading .tailor-location{font-size:12px;line-height:1.6}
+ .tailor-gallery{gap:12px}
+ .tailor-gallery img,.tailor-photo-placeholder{height:clamp(205px,17vw,250px);border-radius:7px}
+ .tailor-express{font-size:22px;padding:13px 19px}
+ .tailor-lead{font-size:15px;line-height:1.8;max-width:940px}
+ .tailor-highlights{padding:17px 0}
+ .tailor-highlights>div{font-size:13px;gap:12px;padding:6px 14px}
+ .tailor-highlight-icon{font-size:29px}
+ .tailor-actions{gap:13px;margin-top:3px}
+ .tailor-actions a{font-size:10px;padding:14px 22px}
+}
+@media(min-width:761px) and (max-width:1099px){
+ .tailor-page-head,.tailor-list{max-width:96%}
+ .tailor-card{padding:21px}
+ .tailor-card-top{grid-template-columns:minmax(260px,.9fr) minmax(0,1.2fr);gap:20px}
+ .tailor-gallery{gap:7px}
+ .tailor-gallery img,.tailor-photo-placeholder{height:clamp(145px,19vw,205px)}
+ .tailor-card-heading h2{font-size:27px}
+ .tailor-highlights>div{font-size:10px;padding:4px 7px}
+}
