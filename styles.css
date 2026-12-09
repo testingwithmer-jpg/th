@@ -25,3 +25,22 @@
 .tailor-page-head .page-intro{border-bottom:0;padding-bottom:8px}
 .tailor-page-head .page-intro h1{max-width:800px}
 @media(max-width:680px){.tailor-list{gap:18px;padding:20px 0 36px}.tailor-card-media{height:235px}.tailor-card-body{padding:17px}.tailor-card-body h2{font-size:27px}.tailor-card-body p{font-size:13px}.tailor-actions{display:grid;grid-template-columns:1fr 1fr}.tailor-actions a{text-align:center}}
+
+/* Footer spacing and hierarchy */
+.footer{padding:52px 0 24px}
+.footer-grid{grid-template-columns:minmax(260px,1.7fr) minmax(130px,.7fr) minmax(150px,.8fr);column-gap:clamp(42px,7vw,100px);row-gap:32px;align-items:start}
+.footer-grid>div{min-width:0}
+.footer-brand{margin-bottom:14px;letter-spacing:-.025em}
+.footer p{max-width:340px;margin:0 0 12px;line-height:1.85}
+.footer h4{margin:5px 0 17px}
+.footer-grid>div:not(:first-child) a{display:block;width:max-content;max-width:100%;padding:4px 0;line-height:1.7;transition:color .2s}
+.footer a:hover{color:#fff}
+.footer-grid>div:first-child p:last-child{margin-top:18px}
+.copyright{margin-top:38px;padding-top:18px;gap:14px;line-height:1.7}
+@media(max-width:680px){
+ .footer{padding:38px 0 22px}
+ .footer-grid{grid-template-columns:1fr 1fr;column-gap:26px;row-gap:26px}
+ .footer-grid>div:first-child{grid-column:1/-1;padding-bottom:8px;border-bottom:1px solid #555951}
+ .footer-grid>div:not(:first-child) a{padding:5px 0}
+ .copyright{margin-top:28px;padding-top:16px}
+}
