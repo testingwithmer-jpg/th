@@ -1,0 +1,35 @@
+name: Optimize website images
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  optimize:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out site
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install image tools
+        run: python -m pip install --upgrade Pillow
+      - name: Convert large images to WebP
+        run: python .github/scripts/optimize_images.py
+      - name: Commit optimized images and updated references
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets '*.html' '**/*.html' '*.css' '**/*.css'
+          if git diff --cached --quiet; then
+            echo "No image optimization changes."
+          else
+            git commit -m "Optimize website images for faster loading [skip ci]"
+            git push
+          fi
