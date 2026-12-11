@@ -8,6 +8,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: optimize-images-main
+  cancel-in-progress: true
+
 jobs:
   optimize:
     runs-on: ubuntu-latest
@@ -26,7 +30,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets '*.html' '**/*.html' '*.css' '**/*.css'
+          git add -A
           if git diff --cached --quiet; then
             echo "No image optimization changes."
           else
