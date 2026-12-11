@@ -5,8 +5,8 @@ import re, os
 
 ROOT = Path(".")
 ASSETS = ROOT / "assets"
-MAX_WIDTH = 1800
-QUALITY = 82
+MAX_WIDTH = 1400
+QUALITY = 78
 MIN_BYTES = 180_000
 
 converted = {}
