@@ -50,7 +50,7 @@ for src in sorted(ASSETS.iterdir()):
         print(f"SKIP {src}: {exc}")
 
 # Rewrite image URLs in HTML/CSS only when a smaller WebP was produced.
-pattern = re.compile(r'(?P<prefix>(?:\.\./|/)?assets/)(?P<name>[^"\\'?#)]+)')
+pattern = re.compile(r"(?P<prefix>(?:\.\./|/)?assets/)(?P<name>[^\"\'?#)]+)")
 for doc in list(ROOT.rglob("*.html")) + list(ROOT.rglob("*.css")):
     if ".git" in doc.parts:
         continue
