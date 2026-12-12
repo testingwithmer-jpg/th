@@ -157,3 +157,16 @@
 .home-editors-picks{padding-top:42px;padding-bottom:48px}
 @media(max-width:900px){.home-editorial-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.home-editorial-card p{min-height:0}}
 @media(max-width:560px){.home-editorial-grid{grid-template-columns:1fr;gap:24px}.home-editorial-card .image-frame{aspect-ratio:16/10}.home-editorial-card h3{font-size:25px}}
+
+
+/* Carlos Bespoke — No. 9 featured directory listing */
+.tailor-card-carlos{background:#fffdfa;border-color:#eee7d8}
+.tailor-card-carlos .carlos-landmark{margin:9px 0 12px;padding-left:10px;border-left:2px solid #b28d35;color:#514a3b;font-size:12px;line-height:1.55}
+.tailor-card-carlos .carlos-hours{margin-top:12px;font-size:12px;line-height:1.65;color:var(--ink)}
+.tailor-card-carlos .carlos-phone{margin-top:9px;font-size:13px;font-weight:700}
+.tailor-card-carlos .carlos-phone a{color:inherit;text-decoration:none}
+.tailor-card-carlos .carlos-phone a:hover{color:var(--red)}
+.tailor-card-carlos .tailor-express{width:100%;background:#fff0d2;color:#211f19;font-size:clamp(17px,2vw,23px)}
+.tailor-card-carlos .tailor-express span{color:#b88a22}
+.tailor-card-carlos .tailor-highlight-icon{color:#c3952c}
+@media(max-width:760px){.tailor-card-carlos .carlos-landmark{font-size:12px}.tailor-card-carlos .tailor-express{width:100%;font-size:17px}}
