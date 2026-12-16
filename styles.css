@@ -172,3 +172,29 @@
 .tailor-card-carlos .tailor-express span{color:#b88a22}
 .tailor-card-carlos .tailor-highlight-icon{color:#c3952c}
 @media(max-width:760px){.tailor-card-carlos .carlos-landmark{font-size:12px}.tailor-card-carlos .tailor-express{width:100%;font-size:17px}}
+
+/* Fashion Galleria — match the approved three-photo reference layout */
+@media(min-width:761px){
+ .tailor-card-fashion-galleria .tailor-card-top{
+  grid-template-columns:minmax(265px, .78fr) minmax(0, 1.72fr);
+  gap:22px;
+  align-items:start;
+ }
+ .tailor-card-fashion-galleria .tailor-gallery{
+  grid-template-columns:1.3fr 1fr 1.25fr;
+  gap:9px;
+ }
+ .tailor-card-fashion-galleria .tailor-gallery .tailor-photo-link{
+  height:145px;
+  border-radius:7px;
+ }
+}
+@media(min-width:1100px){
+ .tailor-card-fashion-galleria .tailor-card-top{
+  grid-template-columns:minmax(285px, .82fr) minmax(0, 1.75fr);
+  gap:22px;
+ }
+ .tailor-card-fashion-galleria .tailor-gallery .tailor-photo-link{
+  height:145px;
+ }
+}
