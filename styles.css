@@ -55,7 +55,9 @@
 .tailor-card-heading .meta{line-height:1.6}
 .tailor-card-heading .tailor-location{margin:0;font-size:10px;letter-spacing:.02em;text-transform:none}
 .tailor-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
-.tailor-gallery img,.tailor-photo-placeholder{width:100%;height:190px;object-fit:cover;border-radius:5px;background:#e8e3d8}
+.tailor-gallery .tailor-photo-link{display:block;width:100%;height:190px;min-width:0;overflow:hidden;border-radius:5px;background:#e8e3d8}
+.tailor-gallery .tailor-photo-link img{display:block;width:100%;height:100%;object-fit:cover;border-radius:0;background:transparent}
+.tailor-photo-placeholder{width:100%;height:190px;object-fit:cover;border-radius:5px;background:#e8e3d8}
 .tailor-photo-placeholder{display:flex;align-items:center;justify-content:center;padding:12px;text-align:center;color:#8a867d;font-size:9px;letter-spacing:.1em;text-transform:uppercase}
 .tailor-express{display:flex;align-items:center;gap:10px;background:#f4ecd7;color:#29271f;padding:11px 15px;border-radius:7px;width:max-content;max-width:100%;font:500 19px var(--serif)}
 .tailor-express span{font-size:23px;color:#9a8042}
@@ -73,7 +75,7 @@
 @media(max-width:760px){
  .tailor-card{padding:16px;gap:13px}
  .tailor-card-top{grid-template-columns:1fr;gap:13px}
- .tailor-gallery img,.tailor-photo-placeholder{height:clamp(105px,29vw,155px)}
+ .tailor-gallery .tailor-photo-link,.tailor-photo-placeholder{height:clamp(105px,29vw,155px)}
  .tailor-card-heading h2{font-size:25px}
  .tailor-express{font-size:17px}
  .tailor-highlights{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:8px}
@@ -98,7 +100,7 @@
  .tailor-card-heading .meta{font-size:10px;letter-spacing:.17em}
  .tailor-card-heading .tailor-location{font-size:12px;line-height:1.6}
  .tailor-gallery{gap:12px}
- .tailor-gallery img,.tailor-photo-placeholder{height:clamp(205px,17vw,250px);border-radius:7px}
+ .tailor-gallery .tailor-photo-link,.tailor-photo-placeholder{height:clamp(205px,17vw,250px);border-radius:7px}
  .tailor-express{font-size:22px;padding:13px 19px}
  .tailor-lead{font-size:15px;line-height:1.8;max-width:940px}
  .tailor-highlights{padding:17px 0}
@@ -112,7 +114,7 @@
  .tailor-card{padding:21px}
  .tailor-card-top{grid-template-columns:minmax(260px,.9fr) minmax(0,1.2fr);gap:20px}
  .tailor-gallery{gap:7px}
- .tailor-gallery img,.tailor-photo-placeholder{height:clamp(145px,19vw,205px)}
+ .tailor-gallery .tailor-photo-link,.tailor-photo-placeholder{height:clamp(145px,19vw,205px)}
  .tailor-card-heading h2{font-size:27px}
  .tailor-highlights>div{font-size:10px;padding:4px 7px}
 }
