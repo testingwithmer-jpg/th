@@ -4,6 +4,7 @@ description: >-
   Plan a shopping day around the kind of things you want to find. Bangkok's markets, major malls and specialist
   tailoring shops offer very different experiences.
 section: shopping
+author: Trang
 date: '2026-12-09'
 updated: '2026-12-09'
 image: iconsiam.jpg

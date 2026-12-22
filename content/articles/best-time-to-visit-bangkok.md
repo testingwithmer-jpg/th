@@ -2,6 +2,7 @@
 title: "When to visit Bangkok: weather, rain and crowds month by month"
 description: "Bangkok is hot all year, but rainfall changes everything about how your days work. A month by month guide to temperature and rain, and how to plan around them."
 section: travel-tips
+author: Mark
 date: '2026-12-22'
 updated: '2026-12-22'
 image: photos/lumphini.jpg

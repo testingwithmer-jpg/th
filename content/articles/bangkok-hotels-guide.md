@@ -4,6 +4,7 @@ description: >-
   The riverside offers a different pace from the shopping and nightlife districts. These two hotel profiles
   are a starting point for visitors considering a stay beside the Chao Phraya.
 section: hotels
+author: Nop
 date: '2026-12-09'
 updated: '2026-12-09'
 image: capella bangkok.jpg

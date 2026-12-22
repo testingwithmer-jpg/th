@@ -2,6 +2,7 @@
 title: "Three days in Bangkok: a first itinerary that does not cross the city twice"
 description: "A three-day plan for a first visit, grouped by area so you spend your time at temples, markets and dinner instead of in traffic."
 section: things-to-do
+author: Trang
 date: '2026-12-22'
 updated: '2026-12-22'
 image: photos/river.jpg

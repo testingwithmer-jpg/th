@@ -6,7 +6,7 @@
   <header>
     <h1>{{ a.title }}</h1>
     <p class="standfirst">{{ a.description }}</p>
-    <p class="dates">By {{ site.byline }}. {% if a.updated != a.date %}Updated {{ a.updated | nice_date }}{% else %}Published {{ a.date | nice_date }}{% endif %}</p>
+    <p class="dates">By {{ a.author or site.byline }}. {% if a.updated != a.date %}Updated {{ a.updated | nice_date }}{% else %}Published {{ a.date | nice_date }}{% endif %}</p>
   </header>
   <figure class="hero">{{ img(a.image, a.image_alt, '(max-width: 1200px) 100vw, 1160px', eager=True) }}
     {% if a.credit %}<figcaption>Photo: <a href="{{ a.credit.page }}" target="_blank" rel="noopener">{{ a.credit.author }}</a>, {{ a.credit.licence }}</figcaption>{% endif %}

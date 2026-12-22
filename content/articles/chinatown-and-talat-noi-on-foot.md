@@ -4,6 +4,7 @@ description: >-
   A neighbourhood walk through old shophouses, market lanes, small galleries and the riverside edges of
   Bangkok’s historic trading quarter.
 section: neighbourhoods
+author: Trang
 date: '2026-12-09'
 updated: '2026-12-09'
 image: photos/yaowarat.jpg

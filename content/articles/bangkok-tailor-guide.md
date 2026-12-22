@@ -2,6 +2,7 @@
 title: "Six more Bangkok tailors, and how to plan your fittings"
 description: "Beyond our Top 10 list, six long-established Bangkok tailors around Nana and Ploenchit, with what to settle before you book a fitting."
 section: shopping
+author: Nop
 date: '2026-12-09'
 updated: '2026-12-22'
 image: gulati 3.webp

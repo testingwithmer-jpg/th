@@ -4,6 +4,7 @@ description: >-
   A practical, unhurried approach to Bangkok’s famous weekend market, from planning your route to shopping
   thoughtfully and staying comfortable.
 section: shopping
+author: Alex
 date: '2026-12-09'
 updated: '2026-12-09'
 image: chatuchak-market-.webp

@@ -2,6 +2,7 @@
 title: "Bangkok airport to the city: train, taxi, bus and what each one costs"
 description: "How to get from Suvarnabhumi or Don Mueang into central Bangkok, with current fares, operating hours and the exact doors to look for."
 section: travel-tips
+author: Mark
 date: '2026-12-22'
 updated: '2026-12-22'
 image: photos/tuktuk.jpg

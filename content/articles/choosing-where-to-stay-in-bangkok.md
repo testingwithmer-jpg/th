@@ -4,6 +4,7 @@ description: >-
   A neighbourhood-first guide to choosing a Bangkok base, comparing the riverside, Old Town, Siam, Silom
   and Sukhumvit.
 section: hotels
+author: Nop
 date: '2026-12-09'
 updated: '2026-12-09'
 image: photos/riverside.jpg

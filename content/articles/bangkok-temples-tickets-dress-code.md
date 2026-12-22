@@ -2,6 +2,7 @@
 title: "Bangkok temples: ticket prices, opening hours and the dress code"
 description: "What it costs to visit the Grand Palace, Wat Pho and Wat Arun, when they open, what to wear, and how to avoid the most common scam outside the gates."
 section: things-to-do
+author: Steve
 date: '2026-12-22'
 updated: '2026-12-22'
 image: photos/grand-palace.jpg

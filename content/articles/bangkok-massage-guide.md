@@ -4,6 +4,7 @@ description: >-
   From a traditional Thai massage to a full spa afternoon, Bangkok has options across every kind of setting.
   Here's how to choose and four established places to start your research.
 section: wellness
+author: Steve
 date: '2026-12-09'
 updated: '2026-12-09'
 image: oasis spa.jpg

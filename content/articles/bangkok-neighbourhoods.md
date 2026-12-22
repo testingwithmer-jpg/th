@@ -4,6 +4,7 @@ description: >-
   Bangkok is not one single downtown. Its character changes from district to district, and choosing an
   area to explore is often the best way to build a rewarding day.
 section: neighbourhoods
+author: Mark
 date: '2026-12-09'
 updated: '2026-12-09'
 image: photos/yaowarat-2.jpg

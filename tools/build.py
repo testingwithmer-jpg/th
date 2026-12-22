@@ -128,7 +128,7 @@ def read_articles():
         a.setdefault("partner", False)
         for key in ("faq", "sources", "places", "gallery"):
             a[key] = a.get(key) or []
-        for key in ("answer", "facts", "facts_title", "cta", "listing"):
+        for key in ("author", "answer", "facts", "facts_title", "cta", "listing"):
             a.setdefault(key, None)
         items.append(a)
     items.sort(key=lambda a: (a["date"], a["updated"], a["slug"]), reverse=True)

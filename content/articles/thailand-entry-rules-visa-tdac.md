@@ -2,6 +2,7 @@
 title: "Thailand entry rules: the 30-day visa exemption and the digital arrival card"
 description: "Most visitors now get 30 days in Thailand without a visa, not 60, and everyone must file a free arrival card online before landing. Here is what changed on 15 September 2026 and what to have ready."
 section: travel-tips
+author: Alex
 date: '2026-12-22'
 updated: '2026-12-22'
 image: photos/taxis.jpg

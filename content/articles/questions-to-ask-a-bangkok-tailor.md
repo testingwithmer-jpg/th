@@ -4,6 +4,7 @@ description: >-
   A practical checklist for discussing fabric, construction, fittings, timing and aftercare before commissioning
   a made-to-measure or bespoke garment.
 section: shopping
+author: Mark
 date: '2026-12-09'
 updated: '2026-12-09'
 image: gulati.webp

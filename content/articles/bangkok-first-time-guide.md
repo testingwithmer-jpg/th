@@ -4,6 +4,7 @@ description: >-
   A practical introduction to Thailand's capital, where to base yourself, how to get around, what to expect
   at temples and how to shape your first few days.
 section: travel-tips
+author: Alex
 date: '2026-12-09'
 updated: '2026-12-09'
 image: photos/tuktuk.jpg

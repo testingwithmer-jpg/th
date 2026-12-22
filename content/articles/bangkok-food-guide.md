@@ -4,6 +4,7 @@ description: >-
   A small, focused introduction to three very different Bangkok food stops: a famous wok-fired street-food
   kitchen, a long-running Pad Thai restaurant and a seafood specialist.
 section: food-drink
+author: Trang
 date: '2026-12-09'
 updated: '2026-12-09'
 image: jay fai.jpg

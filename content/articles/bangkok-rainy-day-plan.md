@@ -4,6 +4,7 @@ description: >-
   When the weather turns, make a flexible city day around art spaces, covered shopping areas, cafés and
   a slower meal.
 section: things-to-do
+author: Alex
 date: '2026-12-09'
 updated: '2026-12-09'
 image: iconsiam.jpg

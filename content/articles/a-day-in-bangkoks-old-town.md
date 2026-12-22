@@ -4,6 +4,7 @@ description: >-
   A considered route through Rattanakosin, pairing Bangkok’s landmark temples with a slower afternoon
   beside the Chao Phraya.
 section: things-to-do
+author: Steve
 date: '2026-12-09'
 updated: '2026-12-09'
 image: photos/old-town.jpg

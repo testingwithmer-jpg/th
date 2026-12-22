@@ -2,6 +2,7 @@
 title: "Getting around Bangkok: trains, boats, fares and which card to use"
 description: "What the BTS, MRT and river boats cost, where you can tap a bank card, where you cannot, and why the 20 baht fare in the news does not apply to visitors."
 section: travel-tips
+author: Steve
 date: '2026-12-22'
 updated: '2026-12-22'
 image: photos/bts.jpg
