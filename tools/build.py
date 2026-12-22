@@ -4,7 +4,7 @@ Run:  python tools/build.py          build everything
       python tools/build.py --check  check the content only, change nothing
 """
 import datetime as dt
-import hashlib, html, json, re, sys
+import hashlib, html, json, os, re, sys
 from pathlib import Path
 from urllib.parse import quote
 
@@ -16,7 +16,12 @@ from PIL import Image, ImageOps
 ROOT = Path(__file__).resolve().parent.parent
 CONTENT, ASSETS, SIZES = ROOT / "content", ROOT / "assets", ROOT / "assets" / "sizes"
 WIDTHS = (480, 960, 1600)
-TODAY = dt.datetime.now(dt.timezone(dt.timedelta(hours=7))).date()
+TODAY = dt.date.fromisoformat(os.environ["BUILD_DATE"]) if os.environ.get("BUILD_DATE") else dt.datetime.now(dt.timezone(dt.timedelta(hours=7))).date()
+
+
+def six_months_before(d):
+    y, m = (d.year, d.month - 6) if d.month > 6 else (d.year - 1, d.month + 6)
+    return dt.date(y, m, min(d.day, 28))
 errors = []
 
 
@@ -126,6 +131,8 @@ def read_articles():
         a["html"], a["toc"] = render_md(m.group(2))
         a["credit"] = CREDITS.get(a["image"])
         a.setdefault("partner", False)
+        # Older than six months goes to the archive, unless it is a client feature or marked keep: true.
+        a["archived"] = not a["partner"] and not a.get("keep") and max(a["date"], a["updated"]) < six_months_before(TODAY)
         for key in ("faq", "sources", "places", "gallery"):
             a[key] = a.get(key) or []
         for key in ("author", "answer", "facts", "facts_title", "cta", "listing"):
@@ -319,8 +326,11 @@ def main():
             pages.append((url, lastmod, ctx.get("og_image")))
 
     newest = max(a["updated"] for a in articles)
-    lead = next((a for a in articles if a["slug"] == SITE.get("home_lead")), articles[0])
-    latest = [a for a in articles if a is not lead and not a["partner"]]
+    active = [a for a in articles if not a["archived"]]
+    archived = [a for a in articles if a["archived"]]
+    lead = next((a for a in active if a["slug"] == SITE.get("home_lead")), (active or articles)[0])
+    # Current articles first. Archived ones only fill a homepage row that would otherwise be short.
+    latest = [a for a in active + archived if a is not lead and not a["partner"]]
     write("/", "home.html", newest, title=f"{SITE['name']}: Bangkok and Thailand travel guide", description=SITE["description"],
           lead=lead, latest=latest, og_image=lead["image"], ld=ld(ORG, {
               "@type": "WebSite", "@id": DOMAIN + "/#website", "name": SITE["name"], "alternateName": ["BKK Guide", "thebkkguide.com"],
@@ -329,15 +339,15 @@ def main():
                                   "query-input": "required name=search_term_string"}}))
 
     for a in articles:
-        related = [x for x in articles if x["section"] == a["section"] and x is not a and not x["partner"]]
-        related += [x for x in articles if x not in related and x is not a and not x["partner"]]
+        related = [x for x in active + archived if x["section"] == a["section"] and x is not a and not x["partner"]]
+        related += [x for x in active + archived if x not in related and x is not a and not x["partner"]]
         write(a["url"], "article.html", a["updated"], title=a["title"], description=a["description"], a=a, nav=a["section"],
               related=related[:3], og_image=a["image"], kind="article", ld=article_ld(a))
 
     for key, sec in live_sections.items():
-        mine = [a for a in articles if a["section"] == key and not a["partner"]]
+        mine = [a for a in active if a["section"] == key and not a["partner"]]
         write(section_url(key), "section.html", max([a["updated"] for a in mine] or [newest]), title=sec["heading"],
-              description=sec["intro"], key=key, sec=sec, items=mine, places=[p for p in profiles.values() if p["section"] == key and not p["tailor"]],
+              description=sec["intro"], key=key, sec=sec, items=mine, old=sum(a["section"] == key for a in archived), places=[p for p in profiles.values() if p["section"] == key and not p["tailor"]],
               nav=key, og_image=mine[0]["image"] if mine else None, ld=ld(ORG, crumbs((sec["title"], section_url(key)))))
 
     for key, L in lists.items():
@@ -352,10 +362,12 @@ def main():
           og_image=next(iter(lists.values()))["items"][0]["photos"][0]["file"], ld=ld(ORG, crumbs(("Top 10 lists", "/lists.html"))))
 
     for p in profiles.values():
-        inside = [a for a in articles if p["slug"] in a["places"]][:3]
+        inside = [a for a in active + archived if p["slug"] in a["places"]][:3]
         write(p["url"], "profile.html", None, title=p["name"], description=p["summary"], p=p, inside=inside, nav=p["section"],
               og_image=p["photo"]["file"], ld=profile_ld(p))
 
+    write("/archive.html", "archive.html", None, title="Archived articles", description="Older guides from The BKK Guide, kept for reference.", old=archived,
+          index=bool(archived), ld=ld(ORG, crumbs(("Archived articles", "/archive.html"))) if archived else "")
     for name, title, desc in [
         ("about", "About The BKK Guide", "Who we are, what we cover who started it and how to get in touch."),
         ("editorial-policy", "How we make our guides", "How The BKK Guide checks facts, corrects mistakes and works with businesses."),

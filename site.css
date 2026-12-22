@@ -287,3 +287,8 @@ body{font-size:1rem}
 .profile figure img{width:100%;aspect-ratio:3/2;object-fit:cover}
 @media(max-width:620px){.listrow .all{display:none}}
 .profile figure.small img{max-width:460px}
+.archived{background:#fff0cc;padding:.8rem 1rem;margin:1rem 0 0;max-width:52rem}
+.archive-list{list-style:none;padding:0!important}
+.archive-list li{border-top:1px solid var(--line);padding:.8rem 0;margin:0!important}
+.archive-list a{font:500 1.125rem/1.35 var(--head)}
+.archive-list span{display:block;color:var(--soft);font-size:1rem}

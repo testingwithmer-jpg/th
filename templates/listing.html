@@ -46,6 +46,6 @@
   <section class="prose questions"><h2>Common questions</h2>{% for q in L.faq %}<h3>{{ q.q }}</h3><p>{{ q.a }}</p>{% endfor %}</section>
 </div>
 <section class="wrap block"><h2>Read before you go</h2><div class="grid three">
-{% for a in articles if a.section == L.section and not a.partner %}{% if loop.index <= 3 %}{{ parts.card(a) }}{% endif %}{% endfor %}
+{% for a in articles if not a.archived and a.section == L.section and not a.partner %}{% if loop.index <= 3 %}{{ parts.card(a) }}{% endif %}{% endfor %}
 </div></section>
 {% endblock %}

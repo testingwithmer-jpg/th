@@ -17,6 +17,7 @@ content:
       - {name: author, label: Author, type: select, options: {values: [Steve, Mark, Alex, Trang, Nop]}}
       - {name: date, label: Publish date (a future date waits), type: date, required: true}
       - {name: updated, label: Last updated, type: date}
+      - {name: keep, label: Never archive this article, type: boolean}
       - {name: draft, label: Draft (keep it off the site), type: boolean}
       - {name: partner, label: Client feature (links marked sponsored in the code), type: boolean}
       - {name: image, label: Main photo, type: image, required: true}

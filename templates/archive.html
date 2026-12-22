@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block main %}
+<div class="wrap prose page">
+<h1>Archived articles</h1>
+<p>Guides move here six months after their last update. They stay online, but prices, hours and rules may have changed.</p>
+{% if old %}<ul class="archive-list">{% for a in old %}<li><a href="{{ a.url }}">{{ a.title }}</a><span>{{ sections[a.section].title }}, last updated {{ a.updated | nice_date }}</span></li>{% endfor %}</ul>
+{% else %}<p>Nothing is archived yet. Every guide on the site has been updated in the last six months.</p>{% endif %}
+</div>
+{% endblock %}

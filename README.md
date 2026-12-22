@@ -3,6 +3,7 @@
 The website is built from the files in `content/`. Edit those, not the `.html` pages. Changes go live a few minutes after you save.
 
 - **Articles:** `content/articles/`. Delete a file to remove the article. Set a future `date` to schedule one.
+- **Archive:** an article moves to the archive by itself six months after its last update. Add `keep: true` to stop that. Updating the article brings it back.
 - **Edit with forms, no code:** sign in with GitHub at https://app.pagescms.org and open this repository.
 - **Paid lists:** `content/listings/`
 - **Banner adverts:** `content/ads.yml`. They start and stop on the dates you set.
