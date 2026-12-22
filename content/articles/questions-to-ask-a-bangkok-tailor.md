@@ -11,10 +11,6 @@ image_alt: A tailor adjusting a jacket during a fitting at Om Fashion in Bangkok
 answer: Ask how the pattern is made, how many fittings are included, what the fabric is made of, when
   each fitting happens, and what happens if the fit is wrong. Get the answers on a written order before
   you pay a deposit.
-places:
-- admire-bespoke-tailor
-- gulati-bespoke
-- rajawongse-clothier
 sources:
 - title: Nathan Tailors, what to ask before ordering a suit
   url: https://www.nathantailors.com/en/blog/what-to-ask-a-tailor-before-ordering-a-suit
