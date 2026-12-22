@@ -243,7 +243,7 @@ dialog.zoom p{margin:0}
 .listing-top{grid-template-columns:1fr;gap:1.3rem}
 }
 @media(max-width:900px){
-.story-cols,.partner-row{grid-template-columns:1fr}
+.story-cols,.partner-row{grid-template-columns:minmax(0,1fr)}
 .partner-row{gap:1.2rem}
 .three{grid-template-columns:repeat(2,minmax(0,1fr))}
 .four{grid-template-columns:repeat(2,minmax(0,1fr))}
