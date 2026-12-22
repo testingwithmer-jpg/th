@@ -162,6 +162,7 @@ def read_lists():
         L.setdefault("show_prices", False)
         for n, item in enumerate(L["items"], 1):
             item["rank"] = n
+            item.setdefault("turnaround", None)
             item.setdefault("area", item["category"].split(", ", 1)[-1])
             item["price"] = ", ".join(h for h in item["highlights"] if "฿" in h)
             for key in ("landmark", "hours", "address", "note", "headline", "old_anchor", "partner"):
@@ -340,7 +341,7 @@ def main():
               nav=key, og_image=mine[0]["image"] if mine else None, ld=ld(ORG, crumbs((sec["title"], section_url(key)))))
 
     for key, L in lists.items():
-        write("/" + L["url"], "listing.html", day(L["updated"]), title=f"{L['title']} ({L['edition']})", description=L["description"], L=L,
+        write("/" + L["url"], "listing.html", day(L["updated"]), title=L.get("search_title") or f"{L['title']} ({L['edition']})", description=L["description"], L=L,
               nav="lists", og_image=L["items"][0]["photos"][0]["file"], ld=list_ld(L))
 
     cities = {}

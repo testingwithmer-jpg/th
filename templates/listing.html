@@ -40,8 +40,8 @@
   </article>
   {% endfor %}
   <section class="compare"><h2>{{ L.title }} compared</h2>
-  <div class="table-wrap"><table><thead><tr><th>Name</th><th>Area</th><th>Known for</th>{% if L.show_prices %}<th>Prices listed</th>{% endif %}</tr></thead><tbody>
-  {% for it in L['items'] %}<tr><td><a href="#{{ it.id }}">{{ it.name }}</a></td><td>{{ it.area }}</td><td>{{ it.headline or it.highlights[2] }}</td>{% if L.show_prices %}<td>{{ it.price or 'Ask the shop' }}</td>{% endif %}</tr>{% endfor %}
+  <div class="table-wrap"><table><thead><tr><th>Name</th><th>Area</th><th>Known for</th>{% if L.show_prices %}<th>Prices listed</th><th>Time needed</th>{% endif %}</tr></thead><tbody>
+  {% for it in L['items'] %}<tr><td><a href="#{{ it.id }}">{{ it.name }}</a></td><td>{{ it.area }}</td><td>{{ it.headline or it.highlights[2] }}</td>{% if L.show_prices %}<td>{{ it.price or 'Ask the shop' }}</td><td>{{ it.turnaround or 'Ask the shop' }}</td>{% endif %}</tr>{% endfor %}
   </tbody></table></div></section>
   <section class="prose questions"><h2>Common questions</h2>{% for q in L.faq %}<h3>{{ q.q }}</h3><p>{{ q.a }}</p>{% endfor %}</section>
 </div>

@@ -50,7 +50,7 @@ sections:
     heading: Thailand beyond Bangkok
     intro: Day trips, islands and cities across Thailand.
 
-# Cities you are taking new businesses in. Shown on the lists and advertise pages.
+# Cities named on the advertise page.
 cities_open: [Chiang Mai, Phuket, Pattaya, Hua Hin, Koh Samui, Krabi]
 
 # The yellow board on the homepage. Check these when rules or prices change.

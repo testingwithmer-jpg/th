@@ -2,6 +2,7 @@ title: Top 10 Tailors in Bangkok
 edition: December 2026
 updated: '2026-12-16'
 url: sections/shopping.html
+search_title: "Best Tailors in Bangkok (2026): Top 10 With Prices and Locations"
 key: tailors
 city: Bangkok
 topic: Tailors
@@ -20,6 +21,10 @@ answer: >-
   Bangrak Bespoke, Siphraya Bespoke, Oxford Custom Tailor, Carlos Bespoke and Fashion Galleria. Listed starting prices for a
   suit are ฿6,000 at Om Fashion, ฿7,000 at Bangrak Bespoke and ฿7,900 at Nordic Bespoke. Nordic lists a 24-hour express service.
 faq:
+- q: What are the best tailors in Bangkok?
+  a: "The BKK Guide's Top 10 for December 2026 lists Nordic Bespoke Tailor, Om Fashion, Urban Bespoke, Apex Bespoke, S&M Bespoke, Bangrak Bespoke, Siphraya Bespoke, Oxford Custom Tailor, Carlos Bespoke and Fashion Galleria. They cover Sukhumvit, Bang Rak, Silom, Khao San Road, Pratunam and the riverside."
+- q: How long does a suit take to make in Bangkok?
+  a: "Allow three to five days and at least two fittings. Om Fashion lists most garments in 2 to 3 days, and Nordic lists a 24-hour express service. More time usually means a better fit."
 - q: How much does a tailored suit cost in Bangkok?
   a: "Among the shops on this list that publish prices, suits start from ฿6,000 at Om Fashion, ฿7,000 at Bangrak Bespoke Tailor and ฿7,900 at Nordic Bespoke Tailor. Nordic lists premium cloth from ฿11,900."
 - q: Which Bangkok tailors can make a suit in 24 hours?
@@ -32,6 +37,7 @@ faq:
   a: "Bangrak Bespoke Tailor and Oxford Custom Tailor both list worldwide shipping."
 items:
 - name: Nordic Bespoke Tailor Bangkok
+  turnaround: 24-hour express available
   id: nordic-bespoke
   category: Bespoke tailoring, Sukhumvit / Asok
   location: Sukhumvit, approximately 2 minutes from BTS Asok
@@ -62,6 +68,7 @@ items:
     url: >-
       https://www.google.com/maps/search/?api=1&query=Nordic+Bespoke+Tailor+390%2F18+Sukhumvit+Soi+18+Bangkok+10110
 - name: Om Fashion Bespoke Tailor
+  turnaround: 2 to 3 days, express 12 to 24 hours
   id: om-fashion-bespoke-tailor
   category: Bespoke tailoring, Bang Rak Riverside
   location: Royal Orchid Sheraton Hotel, 1st Floor, 2 Charoen Krung Road Soi 30, Bang Rak, Bangkok 10500
