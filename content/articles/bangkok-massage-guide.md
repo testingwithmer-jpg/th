@@ -6,8 +6,8 @@ section: wellness
 author: Steve
 date: '2026-12-09'
 updated: '2026-12-22'
-image: oasis spa.jpg
-image_alt: Entrance to Oasis Spa Sukhumvit 31
+image: health land.webp
+image_alt: Entrance sign at Health Land Spa and Massage
 answer: Choose traditional Thai massage for stretching and firm pressure, foot massage for tired legs,
   and oil massage at a spa for something gentler. Health Land, Let's Relax, Oasis and SO/ SPA are four
   established places to start.

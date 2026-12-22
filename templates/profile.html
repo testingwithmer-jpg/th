@@ -6,7 +6,7 @@
   <header><h1>{{ p.name }}</h1><p class="standfirst">{{ p.summary }}</p></header>
   <div class="story-cols profile">
     <div class="prose">
-      <figure>{{ img(p.photo.file, p.photo.alt, '(max-width: 900px) 100vw, 700px', eager=True) }}
+      <figure{% if pic(p.photo.file).w < 600 %} class="small"{% endif %}>{{ img(p.photo.file, p.photo.alt, '(max-width: 900px) 100vw, 700px', eager=True) }}
       {% if p.credit %}<figcaption>Photo: <a href="{{ p.credit.page }}" target="_blank" rel="noopener">{{ p.credit.author }}</a>, {{ p.credit.licence }}</figcaption>{% endif %}</figure>
       {{ p.html }}
       {% if p.tailor %}<h2>Before you book</h2><p>Give the shop your departure date first. Ask about the cloth, construction, number of fittings, alterations and delivery, and get a written quote that lists everything included.</p>
