@@ -1,0 +1,14 @@
+# Banner adverts you have sold. Each one shows between its start and end dates, then disappears by itself.
+# Clicks and views are counted and appear in your reports page.
+#
+# Example:
+# - id: riverside-hotel-january
+#   client: Riverside Hotel
+#   headline: Two nights by the river from 4,900 baht
+#   text: Breakfast and boat transfers included.
+#   image: riverside-hotel.jpg        # upload the picture to the assets folder
+#   url: https://example.com
+#   where: [home, hotels, articles]   # home, articles, or any section name
+#   start: 2027-01-01
+#   end: 2027-01-31
+[]

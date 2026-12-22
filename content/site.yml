@@ -1,0 +1,59 @@
+# Site settings. Change a value here and the whole site updates.
+name: The BKK Guide
+domain: https://thebkkguide.com
+email: sales@thebkkguide.com
+tagline: Bangkok, planned properly
+description: The BKK Guide is a Bangkok travel guide for visitors, with current entry rules, transport fares, temple tickets, restaurants, tailors, hotels and neighbourhoods.
+
+# Visitor and click counting. This is your code at goatcounter.com.
+goatcounter: thebkkguide
+
+# Google AdSense. Paste your publisher ID (it starts with ca-pub-) once Google approves the site.
+adsense: ""
+
+# Bing and other search engines are told about new pages with this key.
+indexnow_key: 7c1f0b9e4a5d4d2f9b36e8a2c50d7f41
+
+sections:
+  travel-tips:
+    title: Plan your trip
+    heading: Plan your Bangkok trip
+    intro: Entry rules, airport transfers, fares and weather. Read these before you fly.
+  things-to-do:
+    title: Things to do
+    heading: Things to do in Bangkok
+    intro: Temples, river trips, parks and full day plans, with tickets and opening hours.
+  food-drink:
+    title: Food and drink
+    heading: Where to eat in Bangkok
+    intro: Street food, seafood, pad thai and the best Indian restaurants in the city.
+  shopping:
+    title: Shopping
+    heading: Shopping in Bangkok
+    intro: Weekend markets, riverside malls and custom tailoring.
+    url: sections/markets-and-malls.html
+  wellness:
+    title: Massage and spas
+    heading: Massage and spas in Bangkok
+    intro: How to choose a treatment, what to ask first and established places to book.
+  hotels:
+    title: Hotels
+    heading: Where to stay in Bangkok
+    intro: Choose the area before the hotel. Start with how you want to spend your days.
+  neighbourhoods:
+    title: Neighbourhoods
+    heading: Bangkok neighbourhoods
+    intro: Chinatown, Talat Noi, Sukhumvit and the districts that are worth your time.
+
+# The yellow board on the homepage. Check these when rules or prices change.
+glance:
+  checked: 22 December 2026
+  items:
+  - {label: Visa-free stay, value: 30 days, note: "for 60 countries, tourism only", link: /stories/thailand-entry-rules-visa-tdac.html}
+  - {label: Arrival card, value: Free, note: "file the TDAC in the 3 days before landing", link: /stories/thailand-entry-rules-visa-tdac.html}
+  - {label: Airport train, value: ฿45, note: "Suvarnabhumi to Phaya Thai", link: /stories/bangkok-airport-to-city.html}
+  - {label: BTS and MRT, value: From ฿17, note: "bank cards work on the MRT only", link: /stories/getting-around-bangkok.html}
+  - {label: Grand Palace, value: ฿500, note: "last tickets 15:30", link: /stories/bangkok-temples-tickets-dress-code.html}
+
+# Lead stories on the homepage, in order. Leave empty to show the newest.
+home_lead: three-days-in-bangkok

@@ -1,0 +1,46 @@
+{% macro card(a, sizes='(max-width: 700px) 100vw, 33vw') %}
+<article class="card">
+  <a href="{{ a.url }}">
+    <div class="shot">{{ img(a.image, a.image_alt, sizes) }}</div>
+    <h3>{{ a.title }}</h3>
+  </a>
+  <p>{{ a.description }}</p>
+</article>
+{% endmacro %}
+
+{% macro place(p) %}
+<article class="card place">
+  <a href="{{ p.url }}">
+    <div class="shot">{{ img(p.photo.file, p.photo.alt, '(max-width: 700px) 50vw, 25vw') }}</div>
+    <h3>{{ p.name }}</h3>
+  </a>
+  <p>{{ p.summary }}</p>
+</article>
+{% endmacro %}
+
+{% macro banner(ad) %}
+<aside class="banner" data-seen="ad/{{ ad.id }}" data-until="{{ ad.end }}">
+  <a href="{{ ad.url }}" target="_blank" rel="sponsored noopener" data-click="ad/{{ ad.id }}/website">
+    {% if ad.image %}<div class="shot">{{ img(ad.image, ad.headline, '(max-width: 700px) 100vw, 40vw') }}</div>{% endif %}
+    <div><span class="tag">Advertisement</span><h3>{{ ad.headline }}</h3><p>{{ ad.text }}</p></div>
+  </a>
+</aside>
+{% endmacro %}
+
+{% macro sell() %}
+<aside class="sell">
+  <p><b>Run a business in Bangkok?</b> Put it in front of travellers while they plan their trip.</p>
+  <a class="button" href="/advertise.html">See advertising options</a>
+</aside>
+{% endmacro %}
+
+{% macro strip(L) %}
+<ol class="strip">
+  {% for it in L['items'] %}
+  <li><a href="/{{ L.url }}#{{ it.id }}">
+    <div class="shot">{{ img(it.photos[0].file, it.photos[0].alt, '(max-width: 700px) 60vw, 240px') }}<span class="rank">{{ it.rank }}</span></div>
+    <h3>{{ it.name }}</h3>
+  </a></li>
+  {% endfor %}
+</ol>
+{% endmacro %}

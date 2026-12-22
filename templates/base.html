@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ title }}{% if url != '/' %} | {{ site.name }}{% endif %}</title>
+<meta name="description" content="{{ description }}">
+{% if index %}
+<link rel="canonical" href="{{ domain }}{{ url }}">
+<meta name="robots" content="max-image-preview:large">
+{% else %}
+<meta name="robots" content="noindex">
+{% endif %}
+<meta property="og:site_name" content="{{ site.name }}">
+<meta property="og:type" content="{{ kind }}">
+<meta property="og:title" content="{{ title }}">
+<meta property="og:description" content="{{ description }}">
+<meta property="og:url" content="{{ domain }}{{ url }}">
+{% if og_image %}
+<meta property="og:image" content="{{ domain }}{{ pic(og_image).large }}">
+<meta name="twitter:card" content="summary_large_image">
+{% endif %}
+<meta name="theme-color" content="#00563b">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icon-180.png">
+<link rel="alternate" type="application/rss+xml" title="{{ site.name }}" href="/feed.xml">
+<link rel="preload" href="/fonts/kanit-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css?v={{ v }}">
+{% if site.adsense and url != '/reports.html' %}
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={{ site.adsense }}" crossorigin="anonymous"></script>
+{% endif %}
+{{ ld }}
+</head>
+<body data-count="{{ site.goatcounter }}">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-row">
+    <a class="logo" href="/" aria-label="{{ site.name }}, home"><span>The</span><b>BKK</b><span>Guide</span></a>
+    <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav id="menu" class="menu" aria-label="Main">
+      {% macro item(key, href, label) %}<a href="{{ href }}"{% if nav == key %} aria-current="page"{% endif %}>{{ label }}</a>{% endmacro %}
+      {{ item('travel-tips', section_url('travel-tips'), 'Plan your trip') }}
+      {{ item('things-to-do', section_url('things-to-do'), 'Things to do') }}
+      {{ item('food-drink', section_url('food-drink'), 'Food') }}
+      {{ item('tailors', '/' ~ lists.tailors.url, 'Tailors') }}
+      {{ item('shopping', section_url('shopping'), 'Shopping') }}
+      {{ item('wellness', section_url('wellness'), 'Massage') }}
+      {{ item('hotels', section_url('hotels'), 'Hotels') }}
+      {{ item('neighbourhoods', section_url('neighbourhoods'), 'Areas') }}
+      <a href="/search.html">Search</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+{% block main %}{% endblock %}
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-grid">
+    <div>
+      <p class="logo"><span>The</span><b>BKK</b><span>Guide</span></p>
+      <p>A Bangkok travel guide for people planning a trip.</p>
+      <p><a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
+    </div>
+    <nav aria-label="Guides">
+      {% for key, s in sections.items() %}<a href="{{ section_url(key) }}">{{ s.title }}</a>{% endfor %}
+    </nav>
+    <nav aria-label="Lists">
+      {% for L in lists.values() %}<a href="/{{ L.url }}">{{ L.title }}</a>{% endfor %}
+      <a href="/search.html">Search</a>
+    </nav>
+    <nav aria-label="About">
+      <a href="/advertise.html">Advertise</a>
+      <a href="/about.html">About and contact</a>
+      <a href="/editorial-policy.html">Editorial policy</a>
+      <a href="/photo-credits.html">Photo credits</a>
+      <a href="/privacy.html">Privacy</a>
+    </nav>
+  </div>
+  <p class="wrap foot-end">&copy; {{ year }} {{ site.name }}, Bangkok, Thailand</p>
+</footer>
+<script src="/script.js?v={{ v }}" defer></script>
+</body>
+</html>

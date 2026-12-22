@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reports | The BKK Guide</title>
+<meta name="description" content="Visitor and click reports.">
+<meta name="robots" content="noindex">
+<meta property="og:site_name" content="The BKK Guide">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Reports">
+<meta property="og:description" content="Visitor and click reports.">
+<meta property="og:url" content="https://thebkkguide.com/reports.html">
+<meta name="theme-color" content="#00563b">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icon-180.png">
+<link rel="alternate" type="application/rss+xml" title="The BKK Guide" href="/feed.xml">
+<link rel="preload" href="/fonts/kanit-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css?v=09ade20b">
+</head>
+<body data-count="thebkkguide">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-row">
+    <a class="logo" href="/" aria-label="The BKK Guide, home"><span>The</span><b>BKK</b><span>Guide</span></a>
+    <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav id="menu" class="menu" aria-label="Main">
+      <a href="/sections/travel-tips.html">Plan your trip</a>
+      <a href="/sections/things-to-do.html">Things to do</a>
+      <a href="/sections/food-drink.html">Food</a>
+      <a href="/sections/shopping.html">Tailors</a>
+      <a href="/sections/markets-and-malls.html">Shopping</a>
+      <a href="/sections/wellness.html">Massage</a>
+      <a href="/sections/hotels.html">Hotels</a>
+      <a href="/sections/neighbourhoods.html">Areas</a>
+      <a href="/search.html">Search</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<link rel="stylesheet" href="/reports.css?v=09ade20b">
+<div class="wrap reports">
+<section id="connect" hidden>
+  <h1>Connect your visitor counts</h1>
+  <p>You do this once on each device. Your key stays in this browser and is never uploaded to the website.</p>
+  <ol>
+    <li>Create a free account at <a href="https://www.goatcounter.com/signup" target="_blank" rel="noopener">goatcounter.com/signup</a>. For the code, enter <b>thebkkguide</b>. Counting starts as soon as the account exists.</li>
+    <li>In GoatCounter, open your user menu, then API. Create a key with the "Read statistics" permission.</li>
+    <li>Paste the key here.</li>
+  </ol>
+  <form id="key-form"><label for="key">GoatCounter key</label><div class="search-row"><input id="key" type="password" autocomplete="off" required><button class="button">Connect</button></div></form>
+  <p id="connect-error" role="alert"></p>
+</section>
+<section id="board" hidden>
+  <div class="bar no-print">
+    <h1>Reports</h1>
+    <form id="range">
+      <label>Period <select id="period"><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="month">This month</option><option value="last">Last month</option><option value="custom">Choose dates</option></select></label>
+      <span id="custom" hidden><label>From <input type="date" id="from"></label> <label>To <input type="date" id="to"></label></span>
+      <label>Report for <select id="who"><option value="">Whole website</option></select></label>
+      <button class="button">Show</button>
+    </form>
+  </div>
+  <p id="status" role="status"></p>
+  <div id="report"></div>
+  <p class="no-print tools"><button class="button quiet" id="print">Print or save as PDF</button> <button class="button quiet" id="csv">Download spreadsheet (CSV)</button> <button class="button quiet" id="forget">Disconnect this device</button></p>
+</section>
+</div>
+<script>window.CATALOGUE = [{"id": "indian-restaurants/achyut-bhavan", "name": "Achyut Bhavan", "page": "/sections/indian-restaurants.html", "list": "Top 10 Best Indian Restaurants in Bangkok"}, {"id": "indian-restaurants/amritsr-sukhumvit-22", "name": "Amritsr, Sukhumvit 22", "page": "/sections/indian-restaurants.html", "list": "Top 10 Best Indian Restaurants in Bangkok"}, {"id": "indian-restaurants/bombay-masala-indian-restaurant", "name": "Bombay Masala Indian Restaurant", "page": "/sections/indian-restaurants.html", "list": "Top 10 Best Indian Restaurants in Bangkok"}, {"id": "indian-restaurants/malar-thai-indian-cuisine", "name": "Malar Thai-Indian Cuisine", "page": "/sections/indian-restaurants.html", "list": "Top 10 Best Indian Restaurants in Bangkok"}, {"id": "indian-restaurants/chowpati-indian-street-food", "name": "Chowpati Indian Street Food", "page": "/sections/indian-restaurants.html", "list": "Top 10 Best Indian Restaurants in Bangkok"}, {"id": "indian-restaurants/english-rasoi", "name": "English Rasoi", "page": "/sections/indian-restaurants.html", "list": "Top 10 Best Indian Restaurants in Bangkok"}, {"id": "indian-restaurants/herbs-spices-indian-restaurant", "name": "Herbs & Spices Indian Restaurant", "page": "/sections/indian-restaurants.html", "list": "Top 10 Best Indian Restaurants in Bangkok"}, {"id": "indian-restaurants/india-gate-restaurant-sukhumvit-47", "name": "India Gate Restaurant, Sukhumvit 47", "page": "/sections/indian-restaurants.html", "list": "Top 10 Best Indian Restaurants in Bangkok"}, {"id": "indian-restaurants/madras-darbar-indian-restaurant", "name": "Madras Darbar Indian Restaurant", "page": "/sections/indian-restaurants.html", "list": "Top 10 Best Indian Restaurants in Bangkok"}, {"id": "indian-restaurants/zafran-eatery-emsphere", "name": "Zafran Eatery, EMSPHERE", "page": "/sections/indian-restaurants.html", "list": "Top 10 Best Indian Restaurants in Bangkok"}, {"id": "tailors/nordic-bespoke", "name": "Nordic Bespoke Tailor Bangkok", "page": "/sections/shopping.html", "list": "Top 10 Tailors in Bangkok"}, {"id": "tailors/om-fashion-bespoke-tailor", "name": "Om Fashion Bespoke Tailor", "page": "/sections/shopping.html", "list": "Top 10 Tailors in Bangkok"}, {"id": "tailors/urban-bespoke-tailor", "name": "Urban Bespoke Tailor", "page": "/sections/shopping.html", "list": "Top 10 Tailors in Bangkok"}, {"id": "tailors/apex-bespoke", "name": "Apex Bespoke", "page": "/sections/shopping.html", "list": "Top 10 Tailors in Bangkok"}, {"id": "tailors/sm-bespoke-tailor", "name": "S&M Bespoke Tailor", "page": "/sections/shopping.html", "list": "Top 10 Tailors in Bangkok"}, {"id": "tailors/bangrak-bespoke-tailor", "name": "Bangrak Bespoke Tailor", "page": "/sections/shopping.html", "list": "Top 10 Tailors in Bangkok"}, {"id": "tailors/siphraya-bespoke-tailor", "name": "Siphraya Bespoke Tailor", "page": "/sections/shopping.html", "list": "Top 10 Tailors in Bangkok"}, {"id": "tailors/oxford-custom-tailor", "name": "Oxford Custom Tailor", "page": "/sections/shopping.html", "list": "Top 10 Tailors in Bangkok"}, {"id": "tailors/carlos-bespoke", "name": "Carlos Bespoke", "page": "/sections/shopping.html", "list": "Top 10 Tailors in Bangkok"}, {"id": "tailors/fashion-galleria", "name": "Fashion Galleria", "page": "/sections/shopping.html", "list": "Top 10 Tailors in Bangkok"}, {"id": "article/bangrak-bespoke-tailor", "name": "A closer look at Bangrak Bespoke Tailor", "page": "/stories/bangrak-bespoke-tailor.html", "list": "Partner features"}, {"id": "profile/admire-bespoke-tailor", "name": "Admire Bespoke Tailor", "page": "/businesses/admire-bespoke-tailor.html", "list": "Profiles"}, {"id": "profile/capella-bangkok", "name": "Capella Bangkok", "page": "/hotels/capella-bangkok.html", "list": "Profiles"}, {"id": "profile/chatuchak-weekend-market", "name": "Chatuchak Weekend Market", "page": "/places/chatuchak-weekend-market.html", "list": "Profiles"}, {"id": "profile/chinatown", "name": "Yaowarat & Bangkok Chinatown", "page": "/places/chinatown.html", "list": "Profiles"}, {"id": "profile/grand-palace", "name": "The Grand Palace & Wat Phra Kaew", "page": "/places/grand-palace.html", "list": "Profiles"}, {"id": "profile/gulati-bespoke", "name": "Gulati Bespoke", "page": "/businesses/gulati-bespoke.html", "list": "Profiles"}, {"id": "profile/health-land-asoke", "name": "Health Land Spa & Massage, Asoke", "page": "/businesses/health-land-asoke.html", "list": "Profiles"}, {"id": "profile/here-hai", "name": "Here Hai", "page": "/places/here-hai.html", "list": "Profiles"}, {"id": "profile/iconsiam", "name": "ICONSIAM", "page": "/places/iconsiam.html", "list": "Profiles"}, {"id": "profile/jay-fai", "name": "Jay Fai", "page": "/places/jay-fai.html", "list": "Profiles"}, {"id": "profile/lets-relax-terminal-21", "name": "Let's Relax Spa, Terminal 21 Asok", "page": "/businesses/lets-relax-terminal-21.html", "list": "Profiles"}, {"id": "profile/mandarin-oriental-bangkok", "name": "Mandarin Oriental, Bangkok", "page": "/hotels/mandarin-oriental-bangkok.html", "list": "Profiles"}, {"id": "profile/martys-new-fashion", "name": "Marty's New Fashion", "page": "/businesses/martys-new-fashion.html", "list": "Profiles"}, {"id": "profile/oasis-spa-sukhumvit-31", "name": "Oasis Spa, Sukhumvit 31", "page": "/businesses/oasis-spa-sukhumvit-31.html", "list": "Profiles"}, {"id": "profile/pinky-tailor", "name": "Pinky Tailor", "page": "/businesses/pinky-tailor.html", "list": "Profiles"}, {"id": "profile/rajawongse-clothier", "name": "Rajawongse Clothier", "page": "/businesses/rajawongse-clothier.html", "list": "Profiles"}, {"id": "profile/so-spa-bangkok", "name": "SO/ SPA Bangkok", "page": "/businesses/so-spa-bangkok.html", "list": "Profiles"}, {"id": "profile/tailor-on-ten", "name": "Tailor On Ten", "page": "/businesses/tailor-on-ten.html", "list": "Profiles"}, {"id": "profile/talat-noi", "name": "Talat Noi", "page": "/places/talat-noi.html", "list": "Profiles"}, {"id": "profile/thipsamai", "name": "Thipsamai", "page": "/places/thipsamai.html", "list": "Profiles"}, {"id": "profile/wat-arun", "name": "Wat Arun, The Temple of Dawn", "page": "/places/wat-arun.html", "list": "Profiles"}, {"id": "profile/wat-pho", "name": "Wat Pho, Temple of the Reclining Buddha", "page": "/places/wat-pho.html", "list": "Profiles"}]; window.COUNTER = "https://thebkkguide.goatcounter.com";</script>
+<script src="/reports.js?v=09ade20b" defer></script>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-grid">
+    <div>
+      <p class="logo"><span>The</span><b>BKK</b><span>Guide</span></p>
+      <p>A Bangkok travel guide for people planning a trip.</p>
+      <p><a href="mailto:sales@thebkkguide.com">sales@thebkkguide.com</a></p>
+    </div>
+    <nav aria-label="Guides">
+<a href="/sections/travel-tips.html">Plan your trip</a><a href="/sections/things-to-do.html">Things to do</a><a href="/sections/food-drink.html">Food and drink</a><a href="/sections/markets-and-malls.html">Shopping</a><a href="/sections/wellness.html">Massage and spas</a><a href="/sections/hotels.html">Hotels</a><a href="/sections/neighbourhoods.html">Neighbourhoods</a>    </nav>
+    <nav aria-label="Lists">
+<a href="/sections/indian-restaurants.html">Top 10 Best Indian Restaurants in Bangkok</a><a href="/sections/shopping.html">Top 10 Tailors in Bangkok</a>      <a href="/search.html">Search</a>
+    </nav>
+    <nav aria-label="About">
+      <a href="/advertise.html">Advertise</a>
+      <a href="/about.html">About and contact</a>
+      <a href="/editorial-policy.html">Editorial policy</a>
+      <a href="/photo-credits.html">Photo credits</a>
+      <a href="/privacy.html">Privacy</a>
+    </nav>
+  </div>
+  <p class="wrap foot-end">&copy; 2026 The BKK Guide, Bangkok, Thailand</p>
+</footer>
+<script src="/script.js?v=09ade20b" defer></script>
+</body>
+</html>

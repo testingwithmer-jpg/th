@@ -1,0 +1,344 @@
+title: Top 10 Best Indian Restaurants in Bangkok
+edition: December 2026
+updated: '2026-12-16'
+url: sections/indian-restaurants.html
+key: indian-restaurants
+description: >-
+  Discover 10 Indian restaurants in Bangkok, from street-food favourites and vegetarian kitchens to neighbourhood
+  restaurants around Khao San, Sukhumvit and Pratunam.
+intro: >-
+  From Indian street-food favourites and vegetarian kitchens to neighbourhood restaurants across Sukhumvit,
+  Pratunam and the Old Town, here are ten places to explore when you’re craving Indian food in Bangkok.
+items:
+- name: Achyut Bhavan
+  id: achyut-bhavan
+  old_anchor: restaurant-1
+  category: Pure vegetarian, Sukhumvit 19
+  location: 75, Ocean Tower 2, 1st Floor, Soi Sukhumvit 19, Khlong Toei Nuea, Watthana, Bangkok 10110,
+    Thailand
+  photos:
+  - file: achyut 1.webp
+    alt: Achyut Bhavan restaurant
+  - file: achyut 2.webp
+    alt: Indian vegetarian dishes at Achyut Bhavan
+  - file: achyut 3.webp
+    alt: Food at Achyut Bhavan
+  headline: South Indian & North Indian Vegetarian
+  text: >-
+    A vegetarian Indian restaurant near Asok, with a broad menu that moves from South Indian breakfast
+    favourites and dosa to North Indian curries, breads and thalis. A useful choice for diners looking
+    for a meat-free Indian meal in the Sukhumvit area.
+  highlights:
+  - Pure Vegetarian
+  - Dosa & South Indian
+  - North Indian Curries
+  - Thalis & Snacks
+  - Near Asok
+  links:
+  - type: website
+    label: Visit official website
+    url: https://www.achyutbhavan.com/
+    primary: true
+  - type: maps
+    label: View on Google Maps
+    url: >-
+      https://www.google.com/maps/search/?api=1&query=Achyut%20Bhavan%2075%20Ocean%20Tower%202%20Sukhumvit%2019%20Bangkok
+  - type: call
+    label: Call +66 94 767 6989
+    url: tel:+66947676989
+- name: Amritsr, Sukhumvit 22
+  id: amritsr-sukhumvit-22
+  old_anchor: restaurant-2
+  category: Punjabi & North Indian, Sukhumvit 22
+  location: Sukhumvit Soi 22, Khlong Toei, Bangkok 10110, Thailand
+  photos:
+  - file: amritsar 1.webp
+    alt: Amritsr restaurant
+  - file: amritsar 2.webp
+    alt: Punjabi dishes at Amritsr
+  - file: amritsar 3.webp
+    alt: Dining at Amritsr
+  headline: Punjabi Flavours & Amritsari Favourites
+  text: >-
+    Amritsr's Sukhumvit 22 branch focuses on Punjabi and North Indian cooking, with generous portions,
+    tandoor dishes, curries and familiar favourites. Its menu makes it a convenient sit-down option around
+    the Phrom Phong and Asok side of Sukhumvit.
+  highlights:
+  - Punjabi Cuisine
+  - Tandoor Dishes
+  - Vegetarian Options
+  - Curries & Breads
+  - Sukhumvit 22
+  links:
+  - type: website
+    label: Visit official website
+    url: https://amritsr.com/
+    primary: true
+  - type: maps
+    label: View on Google Maps
+    url: https://www.google.com/maps/search/?api=1&query=Amritsr%20Sukhumvit%2022%20Bangkok
+  - type: call
+    label: Call +66 83 009 9719
+    url: tel:+66830099719
+- name: Bombay Masala Indian Restaurant
+  id: bombay-masala-indian-restaurant
+  old_anchor: restaurant-3
+  category: Casual Indian, Sukhumvit 21
+  location: 44/14 Sukhumvit 21 Road, Khlong Toei Nuea, Watthana, Bangkok 10110, Thailand
+  photos:
+  - file: bombay masala 1.webp
+    alt: Bombay Masala restaurant
+  - file: bombay masala 2.webp
+    alt: Indian food at Bombay Masala
+  - file: bombay masala 3.webp
+    alt: Dining at Bombay Masala
+  headline: Everyday Indian Curries & Tandoori
+  text: >-
+    A casual Indian restaurant in the Asok area, Bombay Masala offers familiar curries and tandoori dishes
+    in a straightforward setting. It is a practical stop for anyone looking for Indian comfort food around
+    Sukhumvit 21.
+  highlights:
+  - Casual Dining
+  - Indian Curries
+  - Tandoori Cuisine
+  - Sukhumvit 21
+  - Asok Area
+  links:
+  - type: maps
+    label: View on Google Maps
+    url: >-
+      https://www.google.com/maps/search/?api=1&query=Bombay%20Masala%20Indian%20Restaurant%2044%2F14%20Sukhumvit%2021%20Bangkok
+  - type: call
+    label: Call +66 85 591 2821
+    url: tel:+66855912821
+- name: Malar Thai-Indian Cuisine
+  id: malar-thai-indian-cuisine
+  old_anchor: restaurant-4
+  category: Indian cuisine, Khao San Road area
+  location: 360/15 Samsen 4 Alley, Ban Phan Thom, Phra Nakhon, Bangkok 10200, Thailand (near Khao San
+    Road)
+  partner: true
+  photos:
+  - file: Malar restaurant.webp
+    alt: Malar Thai-Indian Cuisine restaurant exterior
+  - file: Malar restaurant 1.webp
+    alt: Indian dishes at Malar Thai-Indian Cuisine
+  - file: Malar restaurant 2.webp
+    alt: Malar Thai-Indian Cuisine dining area
+  headline: Authentic Indian Food in the Heart of Khao San
+  text: >-
+    Malar Thai-Indian Cuisine serves a flavourful selection of Indian and Thai-Indian dishes, from classic
+    curries and tandoori specialities to vegetarian options. Just around the Khao San Road area, it is
+    a welcoming stop for travellers and locals looking for Indian flavours in Bangkok’s Old Town. The
+    owner particularly recommends the Butter Chicken and Chicken Tikka Masala, two dishes guests should
+    look out for.
+  highlights:
+  - Indian & Thai-Indian
+  - Vegetarian Options
+  - Tandoori Specialities
+  - Casual & Family-Friendly
+  - Near Khao San Road
+  links:
+  - type: email
+    label: Email the restaurant
+    url: mailto:malarcuisine@gmail.com
+    primary: true
+  - type: maps
+    label: View on Google Maps
+    url: >-
+      https://www.google.com/maps/search/?api=1&query=Malar%20Thai-Indian%20Cuisine%20360%2F15%20Samsen%204%20Alley%20Bangkok
+  - type: call
+    label: Call +66 81 247 3595
+    url: tel:+66958253581
+- name: Chowpati Indian Street Food
+  id: chowpati-indian-street-food
+  old_anchor: restaurant-5
+  category: Indian street food, Sukhumvit 13
+  location: >-
+    12/499, Ground Floor, 15 Sukhumvit Residences, Soi Sukhumvit 13, Khlong Toei Nuea, Watthana, Bangkok
+    10110, Thailand
+  photos:
+  - file: chowpati 1.webp
+    alt: Chowpati Indian Street Food restaurant
+  - file: chowpati 2.webp
+    alt: Indian street food at Chowpati
+  - file: chowpati 3.webp
+    alt: Dishes at Chowpati
+  headline: A Taste of Mumbai Street Food in Bangkok
+  text: >-
+    Inspired by Mumbai’s famous Chowpati beach, this restaurant brings together Indian street-food favourites
+    alongside South Indian, North Indian and Indo-Chinese dishes. The menu includes chaat, pani puri,
+    dosa, pav bhaji, kulcha and rolls, making it a good place to share several small plates.
+  highlights:
+  - Indian Street Food
+  - Chaat & Pani Puri
+  - South Indian Dishes
+  - Vegetarian Choices
+  - Sukhumvit 13
+  links:
+  - type: website
+    label: Visit official website
+    url: https://chowpatibangkok.com/
+    primary: true
+  - type: maps
+    label: View on Google Maps
+    url: >-
+      https://www.google.com/maps/search/?api=1&query=Chowpati%20Indian%20Street%20Food%2015%20Sukhumvit%20Residences%20Bangkok
+  - type: call
+    label: Call +66 2 003 2113
+    url: tel:+6620032113
+- name: English Rasoi
+  id: english-rasoi
+  old_anchor: restaurant-6
+  category: North Indian, Sukhumvit 23
+  location: 12/2 Soi Sukhumvit 23, Khlong Toei Nuea, Watthana, Bangkok 10110, Thailand
+  photos:
+  - file: english rasoi 1.webp
+    alt: English Rasoi restaurant
+  - file: english rasoi 2.webp
+    alt: Indian dishes at English Rasoi
+  - file: english rasoi 3.webp
+    alt: Dining at English Rasoi
+  headline: North Indian Cooking Near Asok
+  text: >-
+    Located in Sukhumvit 23, English Rasoi serves North Indian dishes in a relaxed dining room close to
+    the Asok and Sukhumvit transport interchange. Its menu features familiar curries, breads and Indian
+    favourites for a sit-down meal in central Bangkok.
+  highlights:
+  - North Indian Cuisine
+  - Curries & Breads
+  - Vegetarian Options
+  - Relaxed Dining
+  - Sukhumvit 23
+  links:
+  - type: maps
+    label: View on Google Maps
+    url: https://www.google.com/maps/search/?api=1&query=English%20Rasoi%2012%2F2%20Sukhumvit%2023%20Bangkok
+  - type: call
+    label: Call +66 95 816 5500
+    url: tel:+66958165500
+- name: Herbs & Spices Indian Restaurant
+  id: herbs-spices-indian-restaurant
+  old_anchor: restaurant-7
+  category: Indian cuisine, Phra Nakhon
+  location: >-
+    37 Chakkraphong Road, Chana Songkhram, Phra Nakhon, Bangkok 10200, Thailand (Khao San / Old Town area)
+  photos:
+  - file: herbs and spices phra nakhorn.webp
+    alt: Herbs and Spices Indian Restaurant exterior
+  - file: herbs and spices phra nakhorn 1.webp
+    alt: Indian dishes at Herbs and Spices
+  - file: herbs and spices phra nakhorn 2.webp
+    alt: Herbs and Spices restaurant dining area
+  headline: Indian Dining Around Bangkok’s Old Town
+  text: >-
+    Set on Chakkraphong Road in Phra Nakhon, Herbs & Spices is a convenient option when exploring the
+    Old Town and Khao San neighbourhood. The restaurant serves Indian favourites in a casual setting,
+    with outdoor seating and late opening hours listed by local directories.
+  highlights:
+  - Indian Cuisine
+  - Classic Curries
+  - Outdoor Seating
+  - Late Dining
+  - Phra Nakhon
+  links:
+  - type: maps
+    label: View on Google Maps
+    url: >-
+      https://www.google.com/maps/search/?api=1&query=Herbs%20and%20Spices%20Indian%20Restaurant%2037%20Chakkraphong%20Road%20Bangkok
+  - type: call
+    label: Call +66 96 294 8055
+    url: tel:+66962948055
+- name: India Gate Restaurant, Sukhumvit 47
+  id: india-gate-restaurant-sukhumvit-47
+  old_anchor: restaurant-8
+  category: North Indian, Sukhumvit 47
+  location: 875 Sukhumvit Road, Khlong Tan Nuea, Watthana, Bangkok 10110, Thailand
+  photos:
+  - file: india gate sukhumvit.webp
+    alt: India Gate Sukhumvit 47 restaurant
+  - file: india gate sukhumvit 1.webp
+    alt: Indian food at India Gate
+  - file: india gate sukhumvit 2.webp
+    alt: Dining at India Gate
+  headline: North Indian Favourites in the Sukhumvit Area
+  text: >-
+    India Gate’s Sukhumvit 47 branch serves North Indian dishes, including curries, biryani and tandoori
+    favourites, with vegetarian choices also available. The location on Sukhumvit Road makes it a convenient
+    option around the Phrom Phong and Thong Lo neighbourhoods.
+  highlights:
+  - North Indian Cuisine
+  - Biryani & Curries
+  - Tandoori Dishes
+  - Vegetarian Options
+  - Sukhumvit 47
+  links:
+  - type: maps
+    label: View on Google Maps
+    url: >-
+      https://www.google.com/maps/search/?api=1&query=India%20Gate%20Restaurant%20875%20Sukhumvit%20Road%20Bangkok
+  - type: call
+    label: Call +66 92 821 7555
+    url: tel:+66928217555
+- name: Madras Darbar Indian Restaurant
+  id: madras-darbar-indian-restaurant
+  old_anchor: restaurant-9
+  category: Indian cuisine, Pratunam
+  location: 120/35-36 Ratchaprarop Road, Thanon Phaya Thai, Ratchathewi, Bangkok 10400, Thailand
+  photos:
+  - file: madras darbar 1.webp
+    alt: Madras Darbar restaurant
+  - file: madras darbar 2.webp
+    alt: Indian dishes at Madras Darbar
+  - file: madras darbar 3.webp
+    alt: Madras Darbar dining
+  headline: Indian Comfort Food Near Pratunam
+  text: >-
+    Close to the busy Pratunam shopping district, Madras Darbar offers a mix of North and South Indian
+    dishes. It is a handy stop for shoppers and visitors looking for familiar curries, breads and South
+    Indian staples around Ratchaprarop.
+  highlights:
+  - North & South Indian
+  - Curries & Breads
+  - Vegetarian Options
+  - Near Pratunam
+  - Ratchaprarop
+  links:
+  - type: maps
+    label: View on Google Maps
+    url: >-
+      https://www.google.com/maps/search/?api=1&query=Madras%20Darbar%20Indian%20Restaurant%20120%2F35%20Ratchaprarop%20Road%20Bangkok
+  - type: call
+    label: Call +66 94 429 2089
+    url: tel:+66944292089
+- name: Zafran Eatery, EMSPHERE
+  id: zafran-eatery-emsphere
+  old_anchor: restaurant-10
+  category: Modern Indian, EMSPHERE
+  location: Ground Floor, EMSPHERE, 564 Sukhumvit Road, Khlong Tan, Khlong Toei, Bangkok 10110, Thailand
+  photos:
+  - file: zafran 1.webp
+    alt: Zafran Eatery at EMSPHERE
+  - file: zafran 2.webp
+    alt: Indian food at Zafran Eatery
+  - file: zafran 3.webp
+    alt: Zafran Eatery dishes
+  headline: Modern Indian Food at EMSPHERE
+  text: >-
+    Zafran Eatery at EMSPHERE offers a convenient mall-based option for Indian favourites, including curries,
+    biryani, naan and snack-style dishes. Its ground-floor location makes it an easy stop while shopping
+    or exploring the Phrom Phong area.
+  highlights:
+  - Modern Indian
+  - Curries & Biryani
+  - Naan & Snacks
+  - Mall Dining
+  - EMSPHERE
+  links:
+  - type: maps
+    label: View on Google Maps
+    url: >-
+      https://www.google.com/maps/search/?api=1&query=Zafran%20Eatery%20EMSPHERE%20564%20Sukhumvit%20Road%20Bangkok
+  - type: call
+    label: Call +66 86 973 8266
+    url: tel:+66869738266

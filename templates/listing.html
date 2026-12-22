@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% import 'parts.html' as parts with context %}
+{% block main %}
+<div class="wrap list-page">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a>{% if L.key == 'tailors' %}<a href="{{ section_url('shopping') }}">Shopping</a>{% else %}<a href="{{ section_url('food-drink') }}">Food and drink</a>{% endif %}</nav>
+  <h1>{{ L.title }} ({{ L.edition }})</h1>
+  <p class="standfirst">{{ L.intro }}</p>
+  <p class="paid-note">This list includes paid placements. <a href="/editorial-policy.html">How we label them</a></p>
+  <ol class="jump">{% for it in L['items'] %}<li><a href="#{{ it.id }}"><b>{{ it.rank }}</b>{{ it.name }}</a></li>{% endfor %}</ol>
+  {% for it in L['items'] %}
+  <article class="listing" id="{{ it.id }}" data-seen="{{ L.key }}/{{ it.id }}">
+    {% if it.old_anchor %}<span id="{{ it.old_anchor }}" class="anchor"></span>{% endif %}
+    <div class="listing-top">
+      <div class="listing-name">
+        <span class="rank">{{ it.rank }}</span>
+        <div>
+          <p class="category">{{ it.category }}</p>
+          <h2>{{ it.name }}</h2>
+          <p>{{ it.location }}</p>
+          {% if it.landmark %}<p>{{ it.landmark }}</p>{% endif %}
+          {% if it.hours and not it.address %}<p><strong>Opening Hours</strong><br>{{ it.hours[0] }}<br>{{ it.hours[1] }}</p>{% endif %}
+          {% if it.partner %}<span class="tag">Featured partner</span>{% endif %}
+        </div>
+      </div>
+      <div class="photos">
+        {% for ph in it.photos %}<a href="{{ pic(ph.file).large }}" data-zoom data-click="{{ L.key }}/{{ it.id }}/photo" aria-label="View larger: {{ ph.alt }}">{{ img(ph.file, ph.alt, '(max-width: 900px) 33vw, 230px', eager=(it.rank == 1 and loop.first)) }}</a>{% endfor %}
+      </div>
+    </div>
+    {% if it.headline %}<p class="headline">{{ it.headline }}</p>{% endif %}
+    <p class="about">{{ it.text }}</p>
+    <ul class="points">{% for h in it.highlights %}<li>{% if '฿' in h %}{{ h.split('฿')[0] }}<b>฿{{ h.split('฿')[1] }}</b>{% else %}{{ h }}{% endif %}</li>{% endfor %}</ul>
+    {% if it.note %}<p class="note">{{ it.note }}</p>{% endif %}
+    <div class="actions">
+      {% for l in it.links %}{% if l.type == 'article' %}<a href="{{ l.url }}" data-click="{{ L.key }}/{{ it.id }}/article">{{ l.label }}</a>
+      {% else %}<a{% if l.get("primary") %} class="main"{% endif %} href="{{ l.url }}"{% if l.type not in ('call', 'email') %} target="_blank" rel="sponsored noopener"{% endif %} data-click="{{ L.key }}/{{ it.id }}/{{ l.type }}">{{ l.label }}</a>
+      {% endif %}{% endfor %}
+    </div>
+    {% if it.address %}<div class="details"><p><strong>Address:</strong> {{ it.address }}</p><p><strong>Opening Hours:</strong><br>{{ it.hours[0] }}<br>{{ it.hours[1] }}</p></div>{% endif %}
+  </article>
+  {% endfor %}
+  {{ parts.sell() }}
+</div>
+<section class="wrap block"><h2>Read before you go</h2><div class="grid three">
+{% for s in (['questions-to-ask-a-bangkok-tailor', 'bangkok-tailor-guide', 'three-days-in-bangkok'] if L.key == 'tailors' else ['bangkok-food-guide', 'bangkok-neighbourhoods', 'three-days-in-bangkok']) if s in by_slug %}{{ parts.card(by_slug[s]) }}{% endfor %}
+</div></section>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block main %}
+<div class="wrap advertise">
+<h1>Reach travellers while they plan their Bangkok trip</h1>
+<p class="standfirst">People read The BKK Guide before they arrive, when they are still choosing where to eat, shop, stay and relax. You get a clear placement and a report that shows what it did.</p>
+<div class="offers">
+  <section><h2>Top 10 listing</h2><p>A place in one of our ranked lists, with three photographs, five selling points, and buttons for your website, map, phone or WhatsApp.</p><p><a href="/{{ lists.tailors.url }}">See a live example</a></p></section>
+  <section><h2>Partner feature</h2><p>A full article about your business with your photographs, services, prices and links. It gets its own page and a spot on our homepage.</p><p><a href="/stories/bangrak-bespoke-tailor.html">See a live example</a></p></section>
+  <section><h2>Banner</h2><p>Your offer on the homepage, a section or every article, for the dates you choose. Good for launches, seasonal menus and hotel packages.</p></section>
+</div>
+<h2>What your report includes</h2>
+<ul>
+<li>How many people saw your listing, feature or banner</li>
+<li>How many tapped through to your website, map, phone, email or WhatsApp</li>
+<li>A day by day chart for the period you paid for</li>
+</ul>
+<h2>What we need from you</h2>
+<ul>
+<li>Your business name, address, phone number and website</li>
+<li>Three or more photographs that you own</li>
+<li>The services and prices you want people to see</li>
+</ul>
+<p><a class="button" href="mailto:{{ site.email }}?subject=Advertising%20on%20The%20BKK%20Guide">Email {{ site.email }}</a></p>
+<p class="note">Paid placements are always labelled. See our <a href="/editorial-policy.html">editorial policy</a>.</p>
+</div>
+{% endblock %}

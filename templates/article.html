@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% import 'parts.html' as parts with context %}
+{% block main %}
+<article class="wrap story"{% if a.partner %} data-seen="article/{{ a.slug }}"{% endif %}>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><a href="{{ section_url(a.section) }}">{{ sections[a.section].title }}</a></nav>
+  <header>
+    {% if a.partner %}<span class="tag">Partner feature</span>{% endif %}
+    <h1>{{ a.title }}</h1>
+    <p class="standfirst">{{ a.description }}</p>
+    <p class="dates">{% if a.updated != a.date %}Updated {{ a.updated | nice_date }}{% else %}Published {{ a.date | nice_date }}{% endif %}</p>
+  </header>
+  <figure class="hero">{{ img(a.image, a.image_alt, '(max-width: 1200px) 100vw, 1160px', eager=True) }}
+    {% if a.credit %}<figcaption>Photo: <a href="{{ a.credit.page }}" target="_blank" rel="noopener">{{ a.credit.author }}</a>, {{ a.credit.licence }}</figcaption>{% endif %}
+  </figure>
+  <div class="story-cols">
+    <div class="prose">
+      {% if a.answer %}<div class="answer"><h2>The short answer</h2><p>{{ a.answer }}</p></div>{% endif %}
+      {% if a.partner %}{{ a.html | replace('rel="noopener"', 'rel="sponsored noopener" data-click="article/' ~ a.slug ~ '/link"') | safe }}{% else %}{{ a.html }}{% endif %}
+      {% if a.faq %}
+      <h2 id="questions">Common questions</h2>
+      {% for q in a.faq %}<h3>{{ q.q }}</h3><p>{{ q.a }}</p>{% endfor %}
+      {% endif %}
+      {% if a.sources %}
+      <section class="sources"><h2>Where we checked</h2><ul>{% for s in a.sources %}<li><a href="{{ s.url }}" target="_blank" rel="noopener">{{ s.title }}</a></li>{% endfor %}</ul>
+      <p>Prices and hours change. Spotted a mistake? <a href="mailto:{{ site.email }}?subject=Correction">Tell us</a> and we will fix it.</p></section>
+      {% endif %}
+    </div>
+    <aside class="side">
+      {% if a.facts %}
+      <section class="facts">
+        <h2>{{ a.facts_title or 'At a glance' }}</h2>
+        <dl>{% for k, val in a.facts.items() %}<div><dt>{{ k }}</dt><dd>{{ val }}</dd></div>{% endfor %}</dl>
+        {% if a.cta %}<a class="button" href="{{ a.cta.url }}" target="_blank" rel="sponsored noopener" data-click="article/{{ a.slug }}/website">{{ a.cta.label }}</a>{% endif %}
+        {% if a.gallery %}<div class="pair">{% for g in a.gallery %}<a href="{{ pic(g.file).large }}" data-zoom>{{ img(g.file, g.alt, '180px') }}</a>{% endfor %}</div>{% endif %}
+      </section>
+      {% else %}
+      {% if a.toc | length > 2 %}<nav class="toc" aria-label="On this page"><h2>On this page</h2><ul>{% for t in a.toc %}<li><a href="#{{ t.id }}">{{ t.text }}</a></li>{% endfor %}{% if a.faq %}<li><a href="#questions">Common questions</a></li>{% endif %}</ul></nav>{% endif %}
+      {% endif %}
+      {% for ad in ads_for('articles') %}{{ parts.banner(ad) }}{% endfor %}
+    </aside>
+  </div>
+</article>
+{% if a.places %}
+<section class="wrap block"><h2>Places in this guide</h2><div class="grid four">{% for s in a.places %}{{ parts.place(profiles[s]) }}{% endfor %}</div></section>
+{% endif %}
+<section class="wrap block"><h2>Read next</h2><div class="grid three">{% for r in related %}{{ parts.card(r) }}{% endfor %}</div></section>
+{% endblock %}

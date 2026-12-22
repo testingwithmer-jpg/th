@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% import 'parts.html' as parts with context %}
+{% block main %}
+<div class="wrap story" data-seen="profile/{{ p.slug }}">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><a href="{{ section_url(p.section) }}">{{ sections[p.section].title }}</a></nav>
+  <header><h1>{{ p.name }}</h1><p class="standfirst">{{ p.summary }}</p></header>
+  <div class="story-cols profile">
+    <div class="prose">
+      <figure>{{ img(p.photo.file, p.photo.alt, '(max-width: 900px) 100vw, 700px', eager=True) }}
+      {% if p.credit %}<figcaption>Photo: <a href="{{ p.credit.page }}" target="_blank" rel="noopener">{{ p.credit.author }}</a>, {{ p.credit.licence }}</figcaption>{% endif %}</figure>
+      {{ p.html }}
+      {% if p.tailor %}<h2>Before you book</h2><p>Give the shop your departure date first. Ask about the cloth, construction, number of fittings, alterations and delivery, and get a written quote that lists everything included.</p>
+      {% elif p.section == 'wellness' %}<h2>Before you book</h2><p>Check the current treatment menu and price with the spa. Tell the therapist about injuries, pregnancy or areas to avoid, and say so if the pressure is too strong.</p>
+      {% elif p.section == 'hotels' %}<h2>Before you book</h2><p>Compare the total after taxes and fees, breakfast, cancellation terms and the view you are paying for. Check how you will get to the nearest BTS or MRT station.</p>
+      {% elif p.section == 'food-drink' %}<h2>Before you go</h2><p>Opening days change. Check the restaurant's own page on the day, and carry cash.</p>
+      {% else %}<h2>Before you go</h2><p>Hours and tickets can change for public holidays and ceremonies. Check the official page on the morning of your visit.</p>{% endif %}
+    </div>
+    <aside class="side"><section class="facts">
+      <h2>Visitor information</h2>
+      <dl>{% for k, val in p.facts.items() %}<div><dt>{{ k }}</dt><dd>{{ val }}</dd></div>{% endfor %}</dl>
+      <a class="button" href="{{ p.website }}" target="_blank" rel="noopener" data-click="profile/{{ p.slug }}/website">{% if p.section in ('neighbourhoods',) %}Bangkok visitor site{% elif 'michelin' in p.website %}MICHELIN Guide listing{% else %}Official website{% endif %}</a>
+      {% if p.map %}<a class="button quiet" href="{{ p.map }}" target="_blank" rel="noopener" data-click="profile/{{ p.slug }}/maps">Open in Google Maps</a>{% endif %}
+    </section></aside>
+  </div>
+</div>
+{% if inside %}<section class="wrap block"><h2>Guides that include {{ p.name }}</h2><div class="grid three">{% for a in inside %}{{ parts.card(a) }}{% endfor %}</div></section>{% endif %}
+{% endblock %}

@@ -1,0 +1,359 @@
+title: Top 10 Tailors in Bangkok
+edition: December 2026
+updated: '2026-12-16'
+url: sections/shopping.html
+key: tailors
+description: >-
+  The BKK Guide's list of ten bespoke and made-to-measure tailors in Bangkok, with photographs, locations,
+  prices where published and official links.
+intro: >-
+  Looking to have a suit made in Bangkok? These ten tailoring houses offer bespoke or made-to-measure
+  clothing, from classic business suits and shirts to tuxedos and custom garments. Browse the shops, check
+  their locations and go directly to their official websites for the latest details.
+items:
+- name: Nordic Bespoke Tailor Bangkok
+  id: nordic-bespoke
+  category: Bespoke tailoring, Sukhumvit / Asok
+  location: Sukhumvit, approximately 2 minutes from BTS Asok
+  photos:
+  - file: nordic 1.webp
+    alt: Nordic Bespoke Tailor fabric showroom
+  - file: nordic 2.jpeg
+    alt: Nordic Bespoke Tailor storefront
+  - file: nordic 3.webp
+    alt: Nordic Bespoke Tailor customer and tailor
+  headline: 24-Hour Express Tailoring Service
+  text: >-
+    A premium bespoke tailoring destination in Bangkok, backed by more than 25 years of experience. Nordic
+    emphasises fast express service, quality craftsmanship, personalised attention and reasonable prices.
+  highlights:
+  - 25+ Years of Experience
+  - Suits from ฿7,900
+  - Premium Cloth from ฿11,900
+  - Bespoke Suits & Formalwear
+  - Shirts, Trousers & More
+  links:
+  - type: website
+    label: Visit official website
+    url: https://www.nordicbespoketailor.com/
+    primary: true
+  - type: maps
+    label: Get directions
+    url: >-
+      https://www.google.com/maps/search/?api=1&query=Nordic+Bespoke+Tailor+390%2F18+Sukhumvit+Soi+18+Bangkok+10110
+- name: Om Fashion Bespoke Tailor
+  id: om-fashion-bespoke-tailor
+  category: Bespoke tailoring, Bang Rak Riverside
+  location: Royal Orchid Sheraton Hotel, 1st Floor, 2 Charoen Krung Road Soi 30, Bang Rak, Bangkok 10500
+  photos:
+  - file: om fashion (2).jpeg
+    alt: Om Fashion Bespoke Tailor storefront inside the Royal Orchid Sheraton
+  - file: om fashion (3).webp
+    alt: Om Fashion Bespoke Tailor interior and suit display
+  - file: om fashion.webp
+    alt: Om Fashion tailor adjusting a jacket during an in-room hotel fitting
+  text: >-
+    A bespoke tailoring house inside the Royal Orchid Sheraton Hotel, specialising in custom suits, shirts,
+    women’s tailoring and genuine Thai silk. The shop also offers bespoke shoes and leather goods, complimentary
+    hotel pickup and in-room fittings, with most garments ready in 2 to 3 days.
+  highlights:
+  - Men’s suits from ฿6,000
+  - Custom shirts from ฿1,500
+  - Men’s & women’s tailoring
+  - Free hotel pickup & in-room fittings
+  - Express service 12 to 24 hours*
+  note: >-
+    *Express turnaround depends on the garment, cloth availability and workshop schedule; confirm directly
+    with the tailor.
+  links:
+  - type: website
+    label: Visit official website
+    url: https://omfashionbkk.com/
+    primary: true
+  - type: maps
+    label: Get directions
+    url: >-
+      https://www.google.com/maps/search/?api=1&query=Om+Fashion+Royal+Orchid+Sheraton+2+Charoen+Krung+Road+Soi+30+Bangkok+10500
+  - type: whatsapp
+    label: WhatsApp
+    url: https://wa.me/66864030461
+- name: Urban Bespoke Tailor
+  id: urban-bespoke-tailor
+  category: Bespoke tailoring, Bangkok
+  location: Bangkok, custom tailoring
+  photos:
+  - file: urban bespoke 1.webp
+    alt: Urban Bespoke Tailor storefront in Bangkok
+  - file: urban bespoke 2.webp
+    alt: Urban Bespoke Tailor interior showroom and fabric selection
+  - file: urban bespoke 3 (1).webp
+    alt: Urban Bespoke Tailor fitting and fabric showroom
+  headline: Custom Suits & Made-to-Measure Tailoring
+  text: >-
+    A trusted Bangkok tailor offering bespoke suits, shirts and formalwear with a wide selection of fabrics
+    and a commitment to quality craftsmanship. Personalised service and precise fitting to ensure a perfect
+    fit and timeless style.
+  highlights:
+  - Bespoke & Custom Suits
+  - Wide Fabric Selection
+  - Formalwear & Tuxedos
+  - Shirts & Trousers
+  - Professional Fittings
+  links:
+  - type: website
+    label: Visit official website
+    url: https://urbanbespoketailor.com/
+    primary: true
+  - type: maps
+    label: View on Google Maps
+    url: >-
+      https://www.google.com/maps/search/?api=1&query=Urban+Bespoke+Tailor+390%2F16+Sukhumvit+Soi+18+Bangkok+10110
+- name: Apex Bespoke
+  id: apex-bespoke
+  category: Bespoke tailoring, Khao San Road area
+  location: Near Khao San Road, Banglamphu, Phra Nakhon
+  address: >-
+    Room A4, Bangkok Cooperative Building, 156 Chakrabongse Road, Talat Yot, Phra Nakhon, Bangkok 10200,
+    Thailand
+  hours:
+  - 'Monday to Saturday: 9:30 AM to 10:30 PM'
+  - 'Sunday: 9:30 AM to 8:00 PM'
+  photos:
+  - file: apex 3.jpeg
+    alt: Apex Bespoke storefront on Chakrabongse Road in Bangkok Old Town
+  - file: apex 2.jpeg
+    alt: Apex Bespoke fabric showroom and reception
+  - file: apex 1.jpeg
+    alt: Apex Bespoke tailor with a customer in the shop
+  headline: Bespoke tailoring for every occasion
+  text: >-
+    Apex Bespoke offers custom tailoring in Bangkok, including suits, shirts, tuxedos, blazers, trousers
+    and dresses, with a broad selection of fabrics and personalised service. Established in 1995.
+  highlights:
+  - Bespoke suits, shirts & tuxedos
+  - Blazers, trousers & dresses
+  - Premium fabric selection
+  - Hotel pickup & in-hotel measurements
+  - Established 1995
+  links:
+  - type: website
+    label: Visit official website
+    url: https://apexbespoketailor.com/
+    primary: true
+  - type: maps
+    label: Get directions
+    url: >-
+      https://www.google.com/maps/search/?api=1&query=Apex+Bespoke+Tailor+Room+A4+156+Chakrabongse+Road+Bangkok+10200
+- name: S&M Bespoke Tailor
+  id: sm-bespoke-tailor
+  category: Bespoke tailoring, Platinum Mall
+  location: 3rd Floor, Zone 1, Nathan 10, Platinum Mall, Phetchaburi Road, Ratchathewi, Bangkok 10400
+  photos:
+  - file: S&M 1.webp
+    alt: S&M Bespoke Tailor storefront and shop display
+  - file: S&M 2.webp
+    alt: S&M Bespoke Tailor showroom and fabric selection
+  - file: S&M 3.webp
+    alt: S&M Bespoke Tailor interior and tailoring display
+  headline: Premium Custom Suits & Personalised Tailoring
+  text: >-
+    With over 22 years of tailoring experience, S&M Bespoke Tailor creates custom suits and garments with
+    a focus on fine fabrics, precise measurements and a comfortable fit. The shop offers men’s and women’s
+    tailoring, in-hotel fittings and convenient delivery.
+  highlights:
+  - Custom Suits & Garments
+  - Fine Fabric Selection
+  - Men’s & Women’s Tailoring
+  - In-Hotel Fittings
+  - Over 22 Years’ Experience
+  links:
+  - type: website
+    label: Visit official website
+    url: https://snmbespoketailor.com/
+    primary: true
+  - type: maps
+    label: View on Google Maps
+    url: https://share.google/NnQbfEMRpQ0MCaP7f
+  - type: call
+    label: Call Sunny +66 83-275-4349
+    url: tel:+66832754349
+  - type: instagram
+    label: Visit Instagram
+    url: https://www.instagram.com/snmbespoketailor?cnvx=MWpvMHFib21qcHV4Yg==
+- name: Bangrak Bespoke Tailor
+  id: bangrak-bespoke-tailor
+  category: Bespoke tailoring, Bangkok
+  location: Bangkok, custom tailoring
+  photos:
+  - file: bangrak bespoke 1.webp
+    alt: Bangrak Bespoke Tailor storefront on Charoen Krung Road
+  - file: bangrak bespoke 2.webp
+    alt: Tailored suit display at Bangrak Bespoke Tailor
+  - file: bangrak bespoke 3.webp
+    alt: Bangrak Bespoke Tailor team in the showroom
+  headline: Custom Suits & Bespoke Tailoring
+  text: >-
+    Discover Bangrak Bespoke Tailor, a family-owned tailoring house with over 15 years of experience,
+    specialising in bespoke suits, wedding wear, leather jackets and custom garments made to stand apart.
+  highlights:
+  - Worldwide Shipping
+  - Hotel / Airport Pickup
+  - Hotel Fittings
+  - Free Lifetime Alterations on Our Pieces
+  links:
+  - type: website
+    label: Visit official website
+    url: https://bangrakbespoketailor.com/
+    primary: true
+  - type: maps
+    label: View on Google Maps
+    url: >-
+      https://www.google.com/maps/search/?api=1&query=Bangrak+Bespoke+Tailor+1346+Charoen+Krung+42+Bangkok+10500
+  - type: article
+    label: Read the article
+    url: /stories/bangrak-bespoke-tailor.html
+- name: Siphraya Bespoke Tailor
+  id: siphraya-bespoke-tailor
+  category: Bespoke tailoring, Bang Rak
+  location: 672/10 Si Phraya Road, Bang Rak, Bangkok 10500
+  photos:
+  - file: Siphraya 1.webp
+    alt: Siphraya Bespoke Tailor storefront
+  - file: Siphraya 2.webp
+    alt: Fabric selection at Siphraya Bespoke Tailor
+  - file: Siphraya 3.webp
+    alt: Tailoring and suit display at Siphraya Bespoke Tailor
+  headline: Custom Suits & Bespoke Tailoring
+  text: >-
+    Siphraya Bespoke Tailor offers custom-made garments in Bangkok, with personal consultations, carefully
+    selected fabrics and fittings tailored to each client.
+  highlights:
+  - Bespoke Suits & Custom Tailoring
+  - Premium Fabric Selection
+  - Formalwear & Tuxedos
+  - Shirts & Trousers
+  - Personal Fittings
+  links:
+  - type: website
+    label: Visit official website
+    url: https://www.siphrayabespoke.com/
+    primary: true
+  - type: maps
+    label: View on Google Maps
+    url: >-
+      https://www.google.com/maps/search/?api=1&query=Siphraya+Bespoke+Tailors+672%2F10+Si+Phraya+Road+Bang+Rak+Bangkok+10500
+  - type: call
+    label: Call +66 81 410 3578
+    url: tel:+66814103578
+- name: Oxford Custom Tailor
+  id: oxford-custom-tailor
+  category: Bespoke tailoring, Terminal 21 Asok
+  location: >-
+    Terminal 21 Asok, 2nd Floor, Unit MS-2007 (London Zone), Sukhumvit Soi 19, Khlong Toei Nuea, Watthana,
+    Bangkok 10110
+  photos:
+  - file: Oxford tailor 3.webp
+    alt: Oxford Custom Tailor fabric showroom and fabric selection
+  - file: Oxford tailor 2.jpg
+    alt: Oxford Custom Tailor customers wearing a tailored suit and dress
+  - file: Oxford tailor 1 .jpg
+    alt: Oxford Tailor storefront at Terminal 21, shop 2007
+  headline: Door-to-Door Worldwide Shipping
+  text: >-
+    Oxford Custom Tailor is a family-owned Bangkok tailoring business offering made-to-measure suits,
+    shirts and custom garments. Visit the Terminal 21 Asok showroom to choose fabrics and arrange fittings,
+    or order online for worldwide delivery to your door.
+  highlights:
+  - Bespoke & Made-to-Measure
+  - Wide Range of Fabrics
+  - Suits, Shirts & Formalwear
+  - Personalised Fittings
+  - Worldwide Door Delivery
+  links:
+  - type: website
+    label: Visit official website
+    url: https://www.oxfordtailor.com/
+    primary: true
+  - type: maps
+    label: View on Google Maps
+    url: >-
+      https://www.google.com/maps/search/?api=1&query=Oxford+Custom+Tailor+Terminal+21+Asok+2nd+Floor+Room+2007+Bangkok+10110
+  - type: call
+    label: Call +66 81 565 7923
+    url: tel:+66815657923
+- name: Carlos Bespoke
+  id: carlos-bespoke
+  category: Bespoke tailor, custom suits
+  location: 284/6 Si Lom Road, Bang Rak, Bangkok 10500, Thailand
+  landmark: Directly across from the famous IBU Malaysian Restaurant in Silom.
+  hours:
+  - 'Mon to Sat: 10:00 AM to 9:00 PM'
+  - 'Sun: 11:30 AM to 5:30 PM'
+  photos:
+  - file: Carlos 1.webp
+    alt: Carlos Bespoke tailoring showroom and fabric displays
+  - file: Carlos 2.jpg
+    alt: Carlos Bespoke storefront in Silom
+  - file: Carlos 3.webp
+    alt: A tailored suit at Carlos Bespoke
+  headline: Custom Tailoring in Silom with a Personal Touch
+  text: >-
+    Carlos Bespoke is a reputable tailor in Silom, Bangkok, offering high-quality, made-to-measure suits
+    and shirts. The shop is located directly across from the famous IBU Malaysian Restaurant in Silom,
+    making it easy to find. Known for its attention to detail, fine fabrics and personalised service,
+    it’s a popular choice for business, formal and special occasion wear.
+  highlights:
+  - Bespoke & Made-to-Measure
+  - Wide Range of Fabrics
+  - Suits, Shirts & Formalwear
+  - Personalised Service
+  - Quality Craftsmanship
+  links:
+  - type: website
+    label: Visit official website
+    url: https://carlosbespoke.com/
+    primary: true
+  - type: maps
+    label: View on Google Maps
+    url: >-
+      https://www.google.com/maps/search/?api=1&query=Carlos+Bespoke+284%2F6+Si+Lom+Road+Bang+Rak+Bangkok+10500
+  - type: call
+    label: Call +66 85 107 0188
+    url: tel:+66851070188
+- name: Fashion Galleria
+  id: fashion-galleria
+  category: Bespoke tailoring, River City
+  location: Bangkok, River City, Riverside
+  photos:
+  - file: fashion galleria 1.webp
+    alt: Fashion Galleria tailoring shop at River City Bangkok
+  - file: fashion galleria 2.webp
+    alt: Tailored tuxedo displayed in Fashion Galleria's showroom
+  - file: fashion galleria 3.webp
+    alt: Suits and fabric selection at Fashion Galleria
+  headline: Bespoke Suits & Made-to-Measure Clothing
+  text: >-
+    A well-established tailor at River City Bangkok, Fashion Galleria has a team with over 30 to 35 years
+    of experience in bespoke tailoring. The shop is renowned for its quality craftsmanship, fine fabric
+    selection and personalised service, offering custom suits, shirts, jackets and formalwear for both
+    business and special occasions, all in a convenient riverside location.
+  highlights:
+  - Bespoke Suits
+  - Fabric Selection
+  - Formalwear & Tuxedos
+  - Shirts & Trousers
+  - Alterations & Personal Fittings
+  links:
+  - type: call
+    label: Call +66 91 546 0606
+    url: tel:+66915460606
+  - type: email
+    label: Email fashiongalleria@latesh.com
+    url: mailto:fashiongalleria@latesh.com
+  - type: website
+    label: Visit official website
+    url: https://fashiongalleria.biz/
+    primary: true
+  - type: maps
+    label: View on Google Maps
+    url: https://goo.gl/maps/Li8Y2XJAd5Ezv2zz7
