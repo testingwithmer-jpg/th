@@ -53,6 +53,9 @@
   </div>
   <div class="weave"></div>
 </header>
+{% if url != '/' %}
+<div class="wrap back-row"><a class="back" href="{{ section_url(nav) if nav in sections and url != section_url(nav) else '/lists.html' if nav == 'lists' and url != '/lists.html' else '/' }}"><svg viewBox="0 0 12 20" width="9" height="15" aria-hidden="true"><path d="M10 2 2 10l8 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Back</a></div>
+{% endif %}
 <main id="main">
 {% block main %}{% endblock %}
 </main>

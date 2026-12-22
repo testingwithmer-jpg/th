@@ -10,6 +10,14 @@
     button.textContent = open ? "Close" : "Menu";
   });
 
+  // Back returns to the page the visitor came from on this site, or to the section if they arrived from elsewhere.
+  const back = $(".back");
+  if (back) back.addEventListener("click", e => {
+    let same = false;
+    try { same = new URL(document.referrer).origin === location.origin; } catch {}
+    if (same && history.length > 1) { e.preventDefault(); history.back(); }
+  });
+
   // Counting. Open any page with ?count=off to leave yourself out on this device, ?count=on to undo.
   const code = document.body.dataset.count;
   const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
