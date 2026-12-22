@@ -3,6 +3,11 @@ edition: December 2026
 updated: '2026-12-16'
 url: sections/shopping.html
 key: tailors
+city: Bangkok
+topic: Tailors
+section: shopping
+type: Store
+show_prices: true
 description: >-
   The BKK Guide's list of ten bespoke and made-to-measure tailors in Bangkok, with photographs, locations,
   prices where published and official links.

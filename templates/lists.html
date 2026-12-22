@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% import 'parts.html' as parts with context %}
+{% block main %}
+<div class="wrap section-page">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a></nav>
+  <h1>Top 10 lists across Thailand</h1>
+  <p class="standfirst">Shops, restaurants and services, city by city. Each list has photographs, prices where published, directions and contact details.</p>
+  {% for city, group in cities.items() %}
+  <section class="city-block"><h2>{{ city }}</h2>{% for L in group %}{{ parts.listrow(L) }}{% endfor %}</section>
+  {% endfor %}
+  {{ parts.sell() }}
+</div>
+{% endblock %}

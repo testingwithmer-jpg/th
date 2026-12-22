@@ -10,3 +10,7 @@ The website is built from the files in `content/`. Edit those, not the `.html` p
 - **Visitor and client reports:** https://thebkkguide.com/reports.html
 - **Leave your own visits out:** open https://thebkkguide.com/?count=off once on each device.
 - **Weekly article instructions:** `WEEKLY.md`
+
+## Adding a Top 10 list for a new city
+
+Copy a file in `content/listings/`, for example to `chiang-mai-cafes.yml`. Change `title`, `url`, `key`, `city`, `topic`, `section`, the short answer, questions and the ten businesses, and upload the photos to `assets/`. The list page, the homepage row, the lists page, search and client reports are created automatically.

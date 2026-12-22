@@ -3,7 +3,7 @@ name: The BKK Guide
 domain: https://thebkkguide.com
 email: sales@thebkkguide.com
 byline: The BKK Guide team
-description: The BKK Guide is a Thailand travel guide that starts in Bangkok, with current entry rules, transport fares, temple tickets, restaurants, tailors, hotels and neighbourhoods.
+description: The BKK Guide is a travel guide to Bangkok and Thailand, with current entry rules, transport fares, temple tickets, restaurants, tailors, hotels and neighbourhoods.
 
 # Visitor and click counting. This is your code at goatcounter.com.
 goatcounter: thebkkguide
@@ -17,38 +17,41 @@ indexnow_key: 7c1f0b9e4a5d4d2f9b36e8a2c50d7f41
 sections:
   travel-tips:
     title: Plan your trip
-    heading: Plan your Bangkok trip
+    heading: Plan your Thailand trip
     intro: Entry rules, airport transfers, fares and weather. Read these before you fly.
   things-to-do:
     title: Things to do
-    heading: Things to do in Bangkok
+    heading: Things to do in Bangkok and beyond
     intro: Temples, river trips, parks and full day plans, with tickets and opening hours.
   food-drink:
     title: Food and drink
-    heading: Where to eat in Bangkok
-    intro: Street food, seafood, pad thai and the best Indian restaurants in the city.
+    heading: Where to eat in Bangkok and beyond
+    intro: Street food, seafood, pad thai and restaurants worth crossing town for.
   shopping:
     title: Shopping
-    heading: Shopping in Bangkok
+    heading: Shopping in Bangkok and beyond
     intro: Weekend markets, riverside malls and custom tailoring.
     url: sections/markets-and-malls.html
   wellness:
     title: Massage and spas
-    heading: Massage and spas in Bangkok
+    heading: Massage and spas in Bangkok and beyond
     intro: How to choose a treatment, what to ask first and established places to book.
   hotels:
     title: Hotels
-    heading: Where to stay in Bangkok
+    heading: Where to stay in Bangkok and beyond
     intro: Choose the area before the hotel. Start with how you want to spend your days.
   neighbourhoods:
-    title: Neighbourhoods
-    heading: Bangkok neighbourhoods
+    title: Areas to explore
+    heading: Areas to explore
     intro: Chinatown, Talat Noi, Sukhumvit and the districts that are worth your time.
 
   beyond-bangkok:
     title: Beyond Bangkok
     heading: Thailand beyond Bangkok
     intro: Day trips, islands and cities across Thailand.
+
+# Cities you are taking new businesses in. Shown on the lists and advertise pages.
+cities_open: [Chiang Mai, Phuket, Pattaya, Hua Hin, Koh Samui, Krabi]
 
 # The yellow board on the homepage. Check these when rules or prices change.
 glance:

@@ -25,7 +25,7 @@
 <link rel="apple-touch-icon" href="/icon-180.png">
 <link rel="alternate" type="application/rss+xml" title="{{ site.name }}" href="/feed.xml">
 <link rel="preload" href="/fonts/kanit-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/styles.css?v={{ v }}">
+<link rel="stylesheet" href="/site.css?v={{ v }}">
 {% if site.adsense and url != '/reports.html' %}
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={{ site.adsense }}" crossorigin="anonymous"></script>
 {% endif %}
@@ -42,7 +42,7 @@
       {{ item('travel-tips', section_url('travel-tips'), 'Plan your trip') }}
       {{ item('things-to-do', section_url('things-to-do'), 'Things to do') }}
       {{ item('food-drink', section_url('food-drink'), 'Food') }}
-      {{ item('tailors', '/' ~ lists.tailors.url, 'Tailors') }}
+      {{ item('lists', '/lists.html', 'Top 10 lists') }}
       {{ item('shopping', section_url('shopping'), 'Shopping') }}
       {{ item('wellness', section_url('wellness'), 'Massage') }}
       {{ item('hotels', section_url('hotels'), 'Hotels') }}
@@ -61,13 +61,14 @@
   <div class="wrap foot-grid">
     <div>
       <p class="logo"><span>The</span><b>BKK</b><span>Guide</span></p>
-      <p>Travel guides for Thailand, starting in Bangkok.</p>
+      <p>Travel guides to Bangkok and the rest of Thailand.</p>
       <p><a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
     </div>
     <nav aria-label="Guides">
       {% for key, s in live.items() %}<a href="{{ section_url(key) }}">{{ s.title }}</a>{% endfor %}
     </nav>
     <nav aria-label="Lists">
+      <a href="/lists.html">All Top 10 lists</a>
       {% for L in lists.values() %}<a href="/{{ L.url }}">{{ L.title }}</a>{% endfor %}
       <a href="/search.html">Search</a>
     </nav>
@@ -81,6 +82,6 @@
   </div>
   <p class="wrap foot-end">&copy; {{ year }} {{ site.name }}, Thailand</p>
 </footer>
-<script src="/script.js?v={{ v }}" defer></script>
+<script src="/site.js?v={{ v }}" defer></script>
 </body>
 </html>

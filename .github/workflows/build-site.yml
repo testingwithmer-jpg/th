@@ -5,7 +5,7 @@ name: Build the website
 on:
   push:
     branches: [main]
-    paths: ["content/**", "templates/**", "assets/**", "!assets/sizes/**", "tools/**", "styles.css", "script.js"]
+    paths: ["content/**", "templates/**", "assets/**", "!assets/sizes/**", "tools/**", "site.css", "site.js"]
   schedule:
     - cron: "20 17 * * *" # 00:20 in Bangkok
   workflow_dispatch:

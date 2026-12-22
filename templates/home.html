@@ -5,13 +5,13 @@
   <div class="shot">{{ img(site.home_hero.image, site.home_hero.alt, '100vw', eager=True) }}</div>
   <div class="wrap"><div class="splash-text">
     <h1>Thailand, sorted before you land</h1>
-    <p>Entry rules, train fares, temple tickets, tailors and places to eat. We start in Bangkok.</p>
-    <a class="button" href="{{ lead.url }}">Plan three days in Bangkok</a>
+    <p>Entry rules, train fares, temple tickets, and Top 10 lists of places to eat and shop, city by city.</p>
+    <a class="button" href="{{ section_url('travel-tips') }}">Plan your trip</a> <a class="button light" href="/lists.html">Browse the Top 10 lists</a>
   </div></div>
 </section>
 <section class="meter" aria-labelledby="glance"><div class="wrap">
   <h2 id="glance">Know this before you go</h2>
-  <dl>{% for g in site.glance['items'] %}<a href="{{ g.link }}"><dt>{{ g.label }}</dt><dd><b>{{ g.value }}</b>{{ g.note }}</dd></a>{% endfor %}</dl>
+  <ul>{% for g in site.glance['items'] %}<li><a href="{{ g.link }}"><span class="k">{{ g.label }}</span><b>{{ g.value }}</b><span>{{ g.note }}</span></a></li>{% endfor %}</ul>
 </div></section>
 <section class="wrap block tiles" aria-label="Sections">
   {% for t in [('things-to-do', 'photos/grand-palace.jpg'), ('food-drink', 'photos/yaowarat.jpg'), ('shopping', 'chatuchak-market-.webp'), ('hotels', 'photos/riverside.jpg')] %}
@@ -27,24 +27,16 @@
 </section>
 <section class="tinted night">
   <div class="wrap">
-    <div class="block-head"><h2>{{ lists.tailors.title }}</h2><p>Bespoke and made-to-measure shops, with photographs, prices where published and directions.</p></div>
-    {{ parts.strip(lists.tailors) }}
-    <p class="more"><a href="/{{ lists.tailors.url }}">See the full {{ lists.tailors.edition }} list</a></p>
+    <div class="block-head"><h2>Top 10 lists across Thailand</h2><p>Shops and restaurants, city by city, with photographs, directions and contact details.</p></div>
+    {% for L in lists.values() %}{{ parts.listrow(L) }}{% endfor %}
+    <p class="more"><a href="/lists.html">Browse all lists</a></p>
   </div>
 </section>
 {% for ad in ads_for('home') %}<div class="wrap">{{ parts.banner(ad) }}</div>{% endfor %}
 <section class="wrap block">
   <h2>Days out</h2>
   <div class="grid three">
-    {% for a in latest if a.section in ('things-to-do', 'neighbourhoods') %}{% if loop.index <= 6 %}{{ parts.card(a) }}{% endif %}{% endfor %}
-  </div>
-</section>
-{% set malar = lists['indian-restaurants']['items'][3] %}
-<section class="tinted">
-  <div class="wrap">
-    <div class="block-head"><h2>{{ lists['indian-restaurants'].title }}</h2><p>Street food, vegetarian kitchens and neighbourhood favourites across the city.</p></div>
-    {{ parts.strip(lists['indian-restaurants']) }}
-    <p class="more"><a href="/{{ lists['indian-restaurants'].url }}">See the full {{ lists['indian-restaurants'].edition }} list</a></p>
+    {% for a in latest if a.section in ('things-to-do', 'neighbourhoods', 'beyond-bangkok') %}{% if loop.index <= 3 %}{{ parts.card(a) }}{% endif %}{% endfor %}
   </div>
 </section>
 {% for a in articles if a.partner %}{% if loop.first %}
@@ -65,4 +57,5 @@
     {% for s in ['grand-palace', 'wat-pho', 'wat-arun', 'chinatown', 'talat-noi', 'chatuchak-weekend-market', 'iconsiam', 'jay-fai'] %}{{ parts.place(profiles[s]) }}{% endfor %}
   </div>
 </section>
+<div class="wrap">{{ parts.sell() }}</div>
 {% endblock %}

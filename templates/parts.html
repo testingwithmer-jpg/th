@@ -29,9 +29,16 @@
 
 {% macro sell() %}
 <aside class="sell">
-  <p><b>Run a business in Bangkok?</b> Put it in front of travellers while they plan their trip.</p>
-  <a class="button" href="/advertise.html">See advertising options</a>
+  <p><b>Own a business in Thailand?</b> We are adding places in {{ site.cities_open[:-1] | join(', ') }} and {{ site.cities_open[-1] }}, as well as Bangkok.</p>
+  <a class="button" href="/advertise.html">Get listed</a>
 </aside>
+{% endmacro %}
+
+{% macro listrow(L) %}
+<section class="listrow">
+  <div class="listrow-head"><h3><a href="/{{ L.url }}">{{ L.topic }}</a></h3><span class="city">{{ L.city }}</span><a class="all" href="/{{ L.url }}">See the full list</a></div>
+  {{ strip(L) }}
+</section>
 {% endmacro %}
 
 {% macro strip(L) %}
@@ -39,7 +46,7 @@
   {% for it in L['items'] %}
   <li><a href="/{{ L.url }}#{{ it.id }}">
     <div class="shot">{{ img(it.photos[0].file, it.photos[0].alt, '(max-width: 700px) 60vw, 240px') }}<span class="rank">{{ it.rank }}</span></div>
-    <h3>{{ it.name }}</h3>
+    <h4>{{ it.name }}</h4>
   </a></li>
   {% endfor %}
 </ol>

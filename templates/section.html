@@ -9,13 +9,9 @@
   <div class="grid three">{% for a in items %}{{ parts.card(a) }}{% endfor %}</div>
   {% endif %}
 </div>
-{% set L = lists.tailors if key == 'shopping' else lists['indian-restaurants'] if key == 'food-drink' else None %}
-{% if L %}
-<section class="tinted"><div class="wrap">
-  <div class="block-head"><h2>{{ L.title }}</h2></div>{{ parts.strip(L) }}
-  <p class="more"><a href="/{{ L.url }}">See the full {{ L.edition }} list</a></p>
-</div></section>
-{% endif %}
+{% for L in lists.values() if L.section == key %}{% if loop.first %}<section class="tinted"><div class="wrap"><div class="block-head"><h2>Top 10 lists</h2></div>{% endif %}
+{{ parts.listrow(L) }}
+{% if loop.last %}</div></section>{% endif %}{% endfor %}
 {% for ad in ads_for(key) %}<div class="wrap">{{ parts.banner(ad) }}</div>{% endfor %}
 {% if places %}<section class="wrap block"><h2>{% if key == 'hotels' %}Hotels{% elif key == 'wellness' %}Spas{% elif key == 'food-drink' %}Restaurants{% else %}Places{% endif %}</h2><div class="grid four">{% for p in places %}{{ parts.place(p) }}{% endfor %}</div></section>{% endif %}
 {% endblock %}

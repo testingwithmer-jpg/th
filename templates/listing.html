@@ -2,7 +2,7 @@
 {% import 'parts.html' as parts with context %}
 {% block main %}
 <div class="wrap list-page">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a>{% if L.key == 'tailors' %}<a href="{{ section_url('shopping') }}">Shopping</a>{% else %}<a href="{{ section_url('food-drink') }}">Food and drink</a>{% endif %}</nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><a href="/lists.html">Top 10 lists</a></nav>
   <h1>{{ L.title }} ({{ L.edition }})</h1>
   <p class="standfirst">{{ L.intro }}</p>
   <p class="dates">Updated {{ L.updated | nice_date }}. By {{ site.byline }}</p>
@@ -40,12 +40,12 @@
   </article>
   {% endfor %}
   <section class="compare"><h2>{{ L.title }} compared</h2>
-  <div class="table-wrap"><table><thead><tr><th>Name</th><th>Area</th><th>Known for</th>{% if L.key == 'tailors' %}<th>Prices listed</th>{% endif %}</tr></thead><tbody>
-  {% for it in L['items'] %}<tr><td><a href="#{{ it.id }}">{{ it.name }}</a></td><td>{{ it.area }}</td><td>{{ it.headline or it.highlights[2] }}</td>{% if L.key == 'tailors' %}<td>{{ it.price or 'Ask the shop' }}</td>{% endif %}</tr>{% endfor %}
+  <div class="table-wrap"><table><thead><tr><th>Name</th><th>Area</th><th>Known for</th>{% if L.show_prices %}<th>Prices listed</th>{% endif %}</tr></thead><tbody>
+  {% for it in L['items'] %}<tr><td><a href="#{{ it.id }}">{{ it.name }}</a></td><td>{{ it.area }}</td><td>{{ it.headline or it.highlights[2] }}</td>{% if L.show_prices %}<td>{{ it.price or 'Ask the shop' }}</td>{% endif %}</tr>{% endfor %}
   </tbody></table></div></section>
   <section class="prose questions"><h2>Common questions</h2>{% for q in L.faq %}<h3>{{ q.q }}</h3><p>{{ q.a }}</p>{% endfor %}</section>
 </div>
 <section class="wrap block"><h2>Read before you go</h2><div class="grid three">
-{% for s in (['questions-to-ask-a-bangkok-tailor', 'bangkok-tailor-guide', 'three-days-in-bangkok'] if L.key == 'tailors' else ['bangkok-food-guide', 'bangkok-neighbourhoods', 'three-days-in-bangkok']) if s in by_slug %}{{ parts.card(by_slug[s]) }}{% endfor %}
+{% for a in articles if a.section == L.section and not a.partner %}{% if loop.index <= 3 %}{{ parts.card(a) }}{% endif %}{% endfor %}
 </div></section>
 {% endblock %}

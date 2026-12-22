@@ -159,6 +159,7 @@ def read_lists():
     out = {}
     for path in sorted((CONTENT / "listings").glob("*.yml")):
         L = load(path)
+        L.setdefault("show_prices", False)
         for n, item in enumerate(L["items"], 1):
             item["rank"] = n
             item.setdefault("area", item["category"].split(", ", 1)[-1])
@@ -253,7 +254,7 @@ def article_ld(a):
 
 
 def list_ld(L):
-    kind = "Restaurant" if "restaurant" in L["key"] else "Store"
+    kind = L["type"]
     items = []
     for it in L["items"]:
         links = {l["type"]: l["url"] for l in it["links"]}
@@ -264,7 +265,7 @@ def list_ld(L):
         items.append({"@type": "ListItem", "position": it["rank"], "item": biz})
     return ld(ORG, {"@type": "ItemList", "name": f"{L['title']} ({L['edition']})", "numberOfItems": len(items),
                     "itemListElement": items}, faq_ld(L["faq"]), {"@type": "WebPage", "name": L["title"], "description": L["answer"], "dateModified": str(L["updated"]),
-                    "url": f"{DOMAIN}/{L['url']}", "publisher": {"@id": ORG["@id"]}, "inLanguage": "en"}, crumbs((L["title"], "/" + L["url"])))
+                    "url": f"{DOMAIN}/{L['url']}", "publisher": {"@id": ORG["@id"]}, "inLanguage": "en"}, crumbs(("Top 10 lists", "/lists.html"), (L["title"], "/" + L["url"])))
 
 
 def profile_ld(p):
@@ -291,7 +292,7 @@ def main():
         return
 
     live_sections = {k: s for k, s in SITE["sections"].items() if any(a["section"] == k for a in articles)}
-    css_v = hashlib.md5((ROOT / "styles.css").read_bytes() + (ROOT / "script.js").read_bytes()).hexdigest()[:8]
+    css_v = hashlib.md5((ROOT / "site.css").read_bytes() + (ROOT / "site.js").read_bytes()).hexdigest()[:8]
     env = Environment(loader=FileSystemLoader(ROOT / "templates"), autoescape=True, undefined=StrictUndefined,
                       trim_blocks=True, lstrip_blocks=True)
 
@@ -340,7 +341,14 @@ def main():
 
     for key, L in lists.items():
         write("/" + L["url"], "listing.html", day(L["updated"]), title=f"{L['title']} ({L['edition']})", description=L["description"], L=L,
-              nav="tailors" if key == "tailors" else "food-drink", og_image=L["items"][0]["photos"][0]["file"], ld=list_ld(L))
+              nav="lists", og_image=L["items"][0]["photos"][0]["file"], ld=list_ld(L))
+
+    cities = {}
+    for L in lists.values():
+        cities.setdefault(L["city"], []).append(L)
+    write("/lists.html", "lists.html", max(day(L["updated"]) for L in lists.values()), title="Top 10 lists across Thailand", nav="lists", cities=cities,
+          description="Ranked lists of shops, restaurants and services in Thailand, city by city, with photographs, prices, maps and contact details.",
+          og_image=next(iter(lists.values()))["items"][0]["photos"][0]["file"], ld=ld(ORG, crumbs(("Top 10 lists", "/lists.html"))))
 
     for p in profiles.values():
         inside = [a for a in articles if p["slug"] in a["places"]][:3]
@@ -365,7 +373,9 @@ def main():
     write("/reports.html", "reports.html", index=False, title="Reports", description="Visitor and click reports.", catalogue=Markup(json.dumps(catalogue).replace("</", "<\\/")))
 
     # Old addresses that moved
-    moved = {"guides/bangkok-first-timers": "/stories/bangkok-first-time-guide.html", "guides/food-drink": "/sections/food-drink.html",
+    moved = {"sections/index": "/", "stories/index": "/", "places/index": "/sections/things-to-do.html", "businesses/index": "/lists.html",
+             "hotels/index": "/sections/hotels.html", "guides/index": "/",
+             "guides/bangkok-first-timers": "/stories/bangkok-first-time-guide.html", "guides/food-drink": "/sections/food-drink.html",
              "guides/neighbourhoods": "/sections/neighbourhoods.html", "guides/shopping": "/sections/markets-and-malls.html",
              "guides/things-to-do": "/sections/things-to-do.html", "guides/wellness": "/sections/wellness.html",
              "guides/where-to-stay": "/sections/hotels.html"}
@@ -431,7 +441,7 @@ def main():
     for f in SIZES.glob("*.webp"):
         if f.name not in _used:
             f.unlink()
-    live = {a["slug"] for a in articles}
+    live = {a["slug"] for a in articles} | {"index"}
     for f in (ROOT / "stories").glob("*.html"):
         if f.stem not in live:
             f.unlink()
