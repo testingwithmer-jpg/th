@@ -38,8 +38,16 @@ def search(query):
     params = dict(action="query", format="json", generator="search", gsrnamespace=6, gsrlimit=40,
                   gsrsearch=f"filetype:bitmap {query}", prop="imageinfo",
                   iiprop="url|size|extmetadata|mime", iiurlwidth=1920)
-    raw = get(API + urllib.parse.urlencode(params))
-    pages = json.loads(raw or b"{}").get("query", {}).get("pages", {}).values()
+    pages = []
+    for attempt in range(4):
+        reply = json.loads(get(API + urllib.parse.urlencode(params)) or b"{}")
+        pages = reply.get("query", {}).get("pages", {}).values()
+        if pages:
+            break
+        print("no results for", query, json.dumps(reply)[:200])
+        if "error" not in reply:
+            break
+        time.sleep(20 * (attempt + 1))
     for page in sorted(pages, key=lambda p: p.get("index", 0)):
         info = page["imageinfo"][0]
         meta = info.get("extmetadata", {})
