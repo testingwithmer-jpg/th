@@ -374,7 +374,9 @@ def main():
     write("/reports.html", "reports.html", index=False, title="Reports", description="Visitor and click reports.", catalogue=Markup(json.dumps(catalogue).replace("</", "<\\/")))
 
     # Old addresses that moved
-    moved = {"sections/index": "/", "stories/index": "/", "places/index": "/sections/things-to-do.html", "businesses/index": "/lists.html",
+    moved = {"businesses/admire-bespoke-tailor": "/sections/shopping.html", "businesses/gulati-bespoke": "/sections/shopping.html", "businesses/martys-new-fashion": "/sections/shopping.html", "businesses/pinky-tailor": "/sections/shopping.html", "businesses/rajawongse-clothier": "/sections/shopping.html", "businesses/tailor-on-ten": "/sections/shopping.html",
+             "stories/bangkok-tailor-guide": "/sections/shopping.html",
+             "sections/index": "/", "stories/index": "/", "places/index": "/sections/things-to-do.html", "businesses/index": "/lists.html",
              "hotels/index": "/sections/hotels.html", "guides/index": "/",
              "guides/bangkok-first-timers": "/stories/bangkok-first-time-guide.html", "guides/food-drink": "/sections/food-drink.html",
              "guides/neighbourhoods": "/sections/neighbourhoods.html", "guides/shopping": "/sections/markets-and-malls.html",
@@ -442,7 +444,7 @@ def main():
     for f in SIZES.glob("*.webp"):
         if f.name not in _used:
             f.unlink()
-    live = {a["slug"] for a in articles} | {"index"}
+    live = {a["slug"] for a in articles} | {"index", "bangkok-tailor-guide"}
     for f in (ROOT / "stories").glob("*.html"):
         if f.stem not in live:
             f.unlink()

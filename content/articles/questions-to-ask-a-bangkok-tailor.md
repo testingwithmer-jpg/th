@@ -6,8 +6,8 @@ section: shopping
 author: Mark
 date: '2026-12-09'
 updated: '2026-12-22'
-image: gulati.webp
-image_alt: Tailoring fabrics and suits in Bangkok
+image: om fashion.jpeg
+image_alt: A tailor adjusting a jacket during a fitting at Om Fashion in Bangkok
 answer: Ask how the pattern is made, how many fittings are included, what the fabric is made of, when
   each fitting happens, and what happens if the fit is wrong. Get the answers on a written order before
   you pay a deposit.
@@ -18,12 +18,12 @@ places:
 sources:
 - title: Nathan Tailors, what to ask before ordering a suit
   url: https://www.nathantailors.com/en/blog/what-to-ask-a-tailor-before-ordering-a-suit
-- title: Tailor On Ten, official FAQs
-  url: https://www.tailoronten.com/pages/faqs
 - title: Chiang Rai Times, ordering custom-made clothing in Thailand
   url: https://www.chiangraitimes.com/travel-guide/custom-made-clothing-thailand/
 - title: Time Out Bangkok, getting a bespoke suit tailored
   url: https://www.timeout.com/bangkok/news/bangkok-tailoring-experience-class-bespoke-tailor-090626
+- title: View from the Wing, ordering custom suits in Southeast Asia
+  url: https://viewfromthewing.com/get-cheap-custom-suits-made-southeast-asia/
 faq:
 - q: How much deposit do Bangkok tailors ask for?
   a: It varies. Some ask for about half, and some ask for the full price before they start. Ask if it
@@ -50,11 +50,11 @@ The best time to find a problem is before anyone cuts the cloth. Take this list 
 
 **Cloth.** "Italian" is not an answer. You want a fibre content, such as 100 percent wool, and a weight that suits your climate.
 
-**Construction.** Inside a jacket front there is either a layer of canvas that moulds to you, or a layer glued to the cloth. Glued jackets are quicker and cheaper. Half canvas is a good middle choice. Tailor On Ten, for example, says half canvas is its standard.
+**Construction.** Inside a jacket front there is either a layer of canvas that moulds to you, or a layer glued to the cloth. Glued jackets are quicker and cheaper. Half canvas is a good middle choice.
 
 **Fittings.** Two is the minimum for a suit. If a shop offers one, ask what happens when the first try is wrong.
 
-**Deposit.** Policies differ a lot. Some shops ask for half. Tailor On Ten asks for the full amount before it starts and does not refund it. Neither is a problem if you know in advance and trust the shop.
+**Deposit.** Policies differ a lot. Some shops ask for half. Others ask for the full amount before they start and do not refund it. Neither is a problem if you know in advance and trust the shop.
 
 ## Get it in writing
 
