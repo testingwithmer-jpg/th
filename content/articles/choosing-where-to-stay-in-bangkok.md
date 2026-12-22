@@ -1,44 +1,68 @@
 ---
 title: 'Where to stay in Bangkok: choose the neighbourhood before the hotel'
-description: >-
-  A neighbourhood-first guide to choosing a Bangkok base, comparing the riverside, Old Town, Siam, Silom
-  and Sukhumvit.
+description: A neighbourhood-first guide to choosing a Bangkok base, comparing the riverside, Old Town,
+  Siam, Silom and Sukhumvit.
 section: hotels
 author: Nop
 date: '2026-12-09'
-updated: '2026-12-09'
+updated: '2026-12-22'
 image: photos/riverside.jpg
 image_alt: Towers beside the Chao Phraya River in Bangkok
-answer: >-
-  Sukhumvit suits first visits that mix food, nightlife and easy trains. Choose Siam for shopping, Silom
-  for a central base by Lumphini Park, the riverside for views, and the Old Town for temples.
+answer: Sukhumvit suits first visits that mix food, nightlife and easy trains. Choose Siam for shopping,
+  Silom for a central base by Lumphini Park, the riverside for views, and the Old Town for temples.
 places:
 - capella-bangkok
 - mandarin-oriental-bangkok
+sources:
+- title: AirAsia, where to stay in Bangkok, checked October 2026
+  url: https://www.airasia.com/blog/thailand/bangkok/where-to-stay-in-bangkok/
+- title: Rough Guides, where to stay in Bangkok
+  url: https://www.roughguides.com/thailand/where-to-stay-in-bangkok/
+- title: Royal Caribbean, neighbourhoods in Bangkok
+  url: https://www.royalcaribbean.com/inspire/best-neighborhoods-in-bangkok
+faq:
+- q: Where should I stay in Bangkok for the first time?
+  a: Sukhumvit between Asok and Thong Lo. It has the BTS, plenty of hotels and restaurants, and the MRT
+    at Asok for the Old Town.
+- q: Is it better to stay in Siam or Sukhumvit?
+  a: Siam is better for shopping and short stays. Sukhumvit has more choice of hotels, food and nightlife.
 ---
 
-## Start with the shape of your trip
+Two Bangkok hotels at the same price can give you completely different trips. Choose the area first, then the hotel.
 
-Bangkok is spread out, and two hotels with similar prices can create very different days depending on where they sit. Before comparing room photographs, decide what matters most: quick access to shopping, evenings out, historic sights, river views, business meetings or a quieter retreat.
+## Best areas to stay in Bangkok
 
-## Sukhumvit: connected and varied
+| Area | Best for | Transport | Main drawback |
+|---|---|---|---|
+| Sukhumvit | First visits, food, nightlife | BTS and MRT | Traffic and crowds |
+| Siam | Shopping, families | BTS interchange | Hectic |
+| Silom and Sathorn | Central base, dining | BTS and MRT | Quiet in parts at night |
+| Riverside | Views, couples | Boats, limited rail | Higher prices |
+| Old Town | Temples, history | Boats, buses, MRT at the edge | Far from the BTS |
 
-Sukhumvit is a broad area rather than one single neighbourhood. Staying near a BTS station can make it easier to reach shopping districts, restaurants and nightlife. Check the exact walking route from the hotel to the station; a map pin can look close while a busy road or awkward crossing makes the walk less convenient.
+## Sukhumvit: the easy first choice
 
-## Siam and central shopping districts
+Stay between Asok and Thong Lo and nearly everything is a train ride away. Asok is the most practical, because the BTS and MRT meet there. It is also a good base if you are having clothes made, with several shops from our [Top 10 tailors](/sections/shopping.html) nearby.
 
-Siam and nearby central districts suit travellers who want major shopping centres, city connections and a busy urban base. It is a practical choice for a short stay built around retail, dining and moving between central areas. Check recent room-specific feedback and the exact location of the room category you are booking.
+## Siam: for shopping and short stays
 
-## Silom and the green-space connection
+Both BTS lines meet at Siam, so it is the fastest place to get anywhere from. Expect crowds and mall prices. Families like the covered walkways.
 
-Silom combines offices, restaurants, nightlife and access to Lumphini Park. It can work well for visitors who want a central base without staying directly inside the busiest shopping district. Check whether your hotel is closer to the BTS, MRT or both, and consider how you will travel back late in the evening.
+## Silom and Sathorn: the middle ground
 
-## The riverside and the Old Town
+You have the BTS, the MRT, Lumphini Park and a quick run to the river. It is calmer than Sukhumvit and closer to the Old Town, and the MRT goes straight to Sanam Chai for the temples.
 
-The riverside is appealing if you value views, boat journeys and a slower hotel-centred stay. The Old Town places historic landmarks closer, but transport options and late-night convenience can differ from modern central districts. Think about how often you will cross the city and whether you are happy to use boats, taxis or a combination.
+## The riverside: for the view
 
-## Compare the details
+Good for a special trip or a second visit. Read our [riverside hotel notes](/stories/bangkok-hotels-guide.html) before you pay for a view.
 
-Look beyond star ratings. Check recent room photographs, breakfast arrangements, cancellation terms, pool access, construction notices and the exact location of the room you are booking. If accessibility matters, ask the hotel directly about step-free routes, lifts and bathroom layouts.
+## The Old Town: for early temple mornings
 
-> **Our rule of thumb.** Choose the area first, then shortlist hotels within a comfortable walk of the transport or sights you will use most. Reconfirm facilities and policies directly with the property before paying.
+You can walk to the Grand Palace before the buses arrive. Evenings are quiet away from Khao San Road, and late taxis back from Sukhumvit add up.
+
+## Check these before you book
+
+1. Walk the route from the hotel to the station on a street map. Ten minutes in the heat with bags feels like twenty.
+2. Look at recent guest photos, not only the hotel's own.
+3. Ask about building work next door. Bangkok always has some.
+4. If you need step-free access, ask about lifts at your nearest station as well as in the hotel.

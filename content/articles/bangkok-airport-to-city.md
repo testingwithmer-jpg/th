@@ -1,20 +1,26 @@
 ---
-title: "Bangkok airport to the city: train, taxi, bus and what each one costs"
-description: "How to get from Suvarnabhumi or Don Mueang into central Bangkok, with current fares, operating hours and the exact doors to look for."
+title: 'Bangkok airport to the city: train, taxi, bus and what each one costs'
+description: How to get from Suvarnabhumi or Don Mueang into central Bangkok, with current fares, operating
+  hours and the exact doors to look for.
 section: travel-tips
 author: Mark
 date: '2026-12-22'
 updated: '2026-12-22'
-image: photos/tuktuk.jpg
-image_alt: A tuk-tuk parked beside street stalls in Bangkok
-answer: "From Suvarnabhumi, the Airport Rail Link costs 45 baht to Phaya Thai and takes under 30 minutes, running from 05:30 to midnight. A metered taxi usually comes to 400 to 600 baht including the 50 baht airport surcharge and tolls. Late at night or with heavy bags, take the taxi."
+image: photos/airport.jpg
+image_alt: Inside Suvarnabhumi Airport at dusk
+answer: From Suvarnabhumi, the Airport Rail Link costs 45 baht to Phaya Thai and takes under 30 minutes,
+  running from 05:30 to midnight. A metered taxi usually comes to 400 to 600 baht including the 50 baht
+  airport surcharge and tolls. Late at night or with heavy bags, take the taxi.
 faq:
 - q: Is the Airport Rail Link open all night?
-  a: "No. It runs from 05:30 to midnight. After that, use the official taxi queue on Level 1, which is open 24 hours."
+  a: No. It runs from 05:30 to midnight. After that, use the official taxi queue on Level 1, which is
+    open 24 hours.
 - q: How much is a taxi from Suvarnabhumi to Sukhumvit?
-  a: "Budget 400 to 600 baht in total. That covers the meter, the 50 baht airport surcharge and expressway tolls. Traffic changes the meter reading."
+  a: Budget 400 to 600 baht in total. That covers the meter, the 50 baht airport surcharge and expressway
+    tolls. Traffic changes the meter reading.
 - q: How do I get between Suvarnabhumi and Don Mueang?
-  a: "A free shuttle runs every 30 minutes from 05:00 to midnight, from Level 2, Gate 3 at Suvarnabhumi. It is only for passengers with an onward flight, so have your ticket and passport ready."
+  a: A free shuttle runs every 30 minutes from 05:00 to midnight, from Level 2, Gate 3 at Suvarnabhumi.
+    It is only for passengers with an onward flight, so have your ticket and passport ready.
 sources:
 - title: Suvarnabhumi Airport, official transport page
   url: https://suvarnabhumi.airportthai.co.th/service/airport-guide/detail/Transportation_BKK

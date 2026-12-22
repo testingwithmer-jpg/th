@@ -1,12 +1,11 @@
 name: The Grand Palace & Wat Phra Kaew
 kind: places
 category: Things to do, Rattanakosin
-summary: >-
-  Bangkok's royal landmark complex, home to Wat Phra Kaew and the revered Emerald Buddha. Check the official
-  visitor information before setting out.
+summary: Bangkok's royal landmark complex, home to Wat Phra Kaew and the revered Emerald Buddha. Check
+  the official visitor information before setting out.
 photo:
-  file: the grand palace 1.webp
-  alt: The Grand Palace in Bangkok
+  file: photos/grand-palace.jpg
+  alt: Golden chedis at Wat Phra Kaew in the Grand Palace
 body: 'The Grand Palace complex is one of Bangkok''s major historic landmarks and includes Wat Phra Kaew,
   the Temple of the Emerald Buddha. The official visitor site lists an admission fee of THB 500 for foreign
   visitors, including access to Wat Phra Kaew and the Queen Sirikit Museum of Textiles.
@@ -21,5 +20,4 @@ facts:
   Hours: 'Official visitor information: daily 08:30 to 15:30. Ticket sales listed 08:30 to 15:30.'
 source: https://www.royalgrandpalace.th/en/visit/practical-information
 website: https://www.royalgrandpalace.th/en/visit/practical-information
-map: >-
-  https://www.google.com/maps/search/?api=1&query=Na%20Phra%20Lan%20Road%2C%20Phra%20Nakhon%2C%20Bangkok%2010200%2C%20Thailand
+map: https://www.google.com/maps/search/?api=1&query=Na%20Phra%20Lan%20Road%2C%20Phra%20Nakhon%2C%20Bangkok%2010200%2C%20Thailand

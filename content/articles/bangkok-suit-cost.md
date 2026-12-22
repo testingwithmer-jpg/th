@@ -7,14 +7,14 @@ date: '2026-12-22'
 updated: '2026-12-22'
 image: nordic 2.jpeg
 image_alt: Rolls of suit fabric inside a Bangkok tailor shop
-answer: "A tailored suit in Bangkok starts at about ฿6,000 to ฿8,000 at shops that publish prices. Better cloth and canvassed construction usually cost ฿12,000 or more. Allow three to five days and at least two fittings. Some shops offer a 24-hour service, but there is little time to correct the fit."
+answer: "A tailored suit in Bangkok starts at about ฿6,000 to ฿8,000 at shops that publish prices. Nordic Bespoke lists premium cloth from ฿11,900, and well-made canvassed suits often cost more. Allow three to five days and at least two fittings. Some shops offer a 24-hour service, but there is little time to correct the fit."
 faq:
 - q: Is ฿4,000 a realistic price for a suit in Bangkok?
   a: "Be careful. Very low prices usually mean synthetic cloth, glued construction or extra charges later. Ask for the cloth content, construction and total price in writing before you pay."
 - q: How many fittings do I need for a suit?
   a: "At least two. The first checks the basic shape and the second checks the corrections. A more complex suit may need three."
-- q: Should I tip or pay in full up front?
-  a: "Pay a deposit and settle the balance after the final fitting. Tipping is not expected at a tailor."
+- q: Do I pay for a suit up front in Bangkok?
+  a: "Policies differ. Some shops take about half as a deposit. Others, such as Tailor On Ten, ask for full payment before they start. Get the payment dates and refund terms in writing."
 sources:
 - title: Nathan Tailors, getting a suit made in Bangkok, prices checked June 2026
   url: https://www.nathantailors.com/en/tailoring/bangkok
@@ -22,6 +22,8 @@ sources:
   url: https://www.suitcube.com/en/how-much-does-a-tailored-suit-cost-in-thailand/
 - title: Chiang Rai Times, ordering custom-made clothing in Thailand
   url: https://www.chiangraitimes.com/travel-guide/custom-made-clothing-thailand/
+- title: Tailor On Ten, official FAQs on construction and payment
+  url: https://www.tailoronten.com/pages/faqs
 - title: The BKK Guide, Top 10 Tailors in Bangkok
   url: https://thebkkguide.com/sections/shopping.html
 ---

@@ -1,45 +1,72 @@
 ---
 title: 'Booking a tailor in Bangkok: the questions worth asking first'
-description: >-
-  A practical checklist for discussing fabric, construction, fittings, timing and aftercare before commissioning
-  a made-to-measure or bespoke garment.
+description: A practical checklist for discussing fabric, construction, fittings, timing and aftercare
+  before commissioning a made-to-measure or bespoke garment.
 section: shopping
 author: Mark
 date: '2026-12-09'
-updated: '2026-12-09'
+updated: '2026-12-22'
 image: gulati.webp
 image_alt: Tailoring fabrics and suits in Bangkok
-answer: >-
-  Ask how the pattern is made, how many fittings are included, what the fabric is made of, when each fitting
-  happens, and what happens if the fit is wrong. Get the answers on a written order before you pay a deposit.
+answer: Ask how the pattern is made, how many fittings are included, what the fabric is made of, when
+  each fitting happens, and what happens if the fit is wrong. Get the answers on a written order before
+  you pay a deposit.
 places:
 - admire-bespoke-tailor
 - gulati-bespoke
 - rajawongse-clothier
+sources:
+- title: Nathan Tailors, what to ask before ordering a suit
+  url: https://www.nathantailors.com/en/blog/what-to-ask-a-tailor-before-ordering-a-suit
+- title: Tailor On Ten, official FAQs
+  url: https://www.tailoronten.com/pages/faqs
+- title: Chiang Rai Times, ordering custom-made clothing in Thailand
+  url: https://www.chiangraitimes.com/travel-guide/custom-made-clothing-thailand/
+- title: Time Out Bangkok, getting a bespoke suit tailored
+  url: https://www.timeout.com/bangkok/news/bangkok-tailoring-experience-class-bespoke-tailor-090626
+faq:
+- q: How much deposit do Bangkok tailors ask for?
+  a: It varies. Some ask for about half, and some ask for the full price before they start. Ask if it
+    is refundable and get the answer in writing.
+- q: How many fittings should a suit have?
+  a: At least two. The first checks the shape and the second checks the corrections.
 ---
 
-## Be clear about what you need
+The best time to find a problem is before anyone cuts the cloth. Take this list with you.
 
-Before visiting a tailor, decide what the garment is for and when you need it. A suit for frequent business travel may call for different fabric and construction choices from a lightweight jacket for occasional events. Bring reference photographs if they help explain the silhouette, but be open about what you like and what you do not want.
+## Nine questions to ask a tailor
 
-## Ask about the process
+1. What is the cloth made of, in percentages, and where was it woven?
+2. Is the jacket fused, half canvas or full canvas?
+3. How many fittings are included, and on which days?
+4. Who makes the garment, and where?
+5. What is the total price, with everything included?
+6. How much is the deposit, and is it refundable?
+7. Which alterations are free, and for how long?
+8. What happens if it is not ready before my flight?
+9. Can you keep my measurements and ship a repeat order?
 
-“Bespoke”, “made to measure” and “custom” can describe different levels of pattern work and fitting. Ask how your pattern is created, which measurements are taken, how many fittings are included and what happens if the fit needs adjustment. A clear explanation is more useful than a label alone.
+## What the answers should sound like
 
-## Understand the fabric
+**Cloth.** "Italian" is not an answer. You want a fibre content, such as 100 percent wool, and a weight that suits your climate.
 
-Ask to see the fabric composition, weight and origin where known. Consider how often you will wear the garment, the climate you will use it in and how much care it needs. A fabric that looks impressive on a swatch may not be the best choice for a hot-weather daily suit. Request a written description of the selected cloth on your order.
+**Construction.** Inside a jacket front there is either a layer of canvas that moulds to you, or a layer glued to the cloth. Glued jackets are quicker and cheaper. Half canvas is a good middle choice. Tailor On Ten, for example, says half canvas is its standard.
 
-## Discuss construction and details
+**Fittings.** Two is the minimum for a suit. If a shop offers one, ask what happens when the first try is wrong.
 
-Talk through jacket structure, lining, buttons, pockets, trouser rise and leg shape. If you have an existing garment that fits well, bring it along as a reference. Ask what can realistically be changed at a fitting and which choices are difficult to alter after construction.
+**Deposit.** Policies differ a lot. Some shops ask for half. Tailor On Ten asks for the full amount before it starts and does not refund it. Neither is a problem if you know in advance and trust the shop.
 
-## Plan fittings and delivery realistically
+## Get it in writing
 
-Do not leave the first appointment until the final day of your trip. Ask for a written schedule covering measurement, fitting stages, final alterations and collection. If the garment will be shipped, confirm delivery method, destination, tracking, insurance and who handles any alteration required after arrival.
+Your order should show the garment, cloth reference, price, deposit, fitting dates, collection date and alteration terms. Take a photo of it, and of the roll of cloth you chose.
 
-## Get the order in writing
+## Red flags
 
-Before paying a deposit, make sure the order records the garment type, fabric, design details, price, payment schedule, fitting dates and delivery expectations. Keep a copy of the receipt and any fabric reference.
+- A driver or stranger brought you there. Someone is earning commission.
+- The price drops by half when you stand up to leave.
+- Nobody will tell you what the cloth is made of.
+- The shop promises a complex suit tomorrow with no fitting.
 
-> **A useful test.** A good first consultation should leave you clearer about the process, not pressured into ordering immediately. Take time to compare options.
+## When to go
+
+Visit on your first or second day. A suit usually takes three to five days. Compare shops in our [Top 10 Tailors in Bangkok](/sections/shopping.html), and see [what a suit should cost](/stories/bangkok-suit-cost.html).

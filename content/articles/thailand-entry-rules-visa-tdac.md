@@ -1,20 +1,27 @@
 ---
-title: "Thailand entry rules: the 30-day visa exemption and the digital arrival card"
-description: "Most visitors now get 30 days in Thailand without a visa, not 60, and everyone must file a free arrival card online before landing. Here is what changed on 15 September 2026 and what to have ready."
+title: 'Thailand entry rules: the 30-day visa exemption and the digital arrival card'
+description: Most visitors now get 30 days in Thailand without a visa, not 60, and everyone must file
+  a free arrival card online before landing. Here is what changed on 15 September 2026 and what to have
+  ready.
 section: travel-tips
 author: Alex
 date: '2026-12-22'
 updated: '2026-12-22'
-image: photos/taxis.jpg
-image_alt: Taxis and a Skytrain line in Bangkok at sunset
-answer: "Since 15 September 2026, passport holders from 60 countries and territories can visit Thailand for tourism for up to 30 days without a visa. The old 60-day exemption has ended. Every foreign visitor must also file the free Thailand Digital Arrival Card (TDAC) online in the three days before arrival."
+image: photos/airport-hall.jpg
+image_alt: The departures hall at Suvarnabhumi Airport
+answer: Since 15 September 2026, passport holders from 60 countries and territories can visit Thailand
+  for tourism for up to 30 days without a visa. The old 60-day exemption has ended. Every foreign visitor
+  must also file the free Thailand Digital Arrival Card (TDAC) online in the three days before arrival.
 faq:
 - q: Can I still stay in Thailand for 60 days without a visa?
-  a: "No. The 60-day exemption ended on 15 September 2026. The standard visa-free stay for tourism is now up to 30 days for the 60 countries and territories on the list."
+  a: No. The 60-day exemption ended on 15 September 2026. The standard visa-free stay for tourism is now
+    up to 30 days for the 60 countries and territories on the list.
 - q: How much does the TDAC cost?
-  a: "Nothing. The official form at tdac.immigration.go.th is free. Any site that charges you a fee to file it is a reseller, not the Thai government."
+  a: Nothing. The official form at tdac.immigration.go.th is free. Any site that charges you a fee to
+    file it is a reseller, not the Thai government.
 - q: When should I fill in the TDAC?
-  a: "Within the three days before you land in Thailand. You cannot file it weeks ahead, so set a reminder for the day you pack."
+  a: Within the three days before you land in Thailand. You cannot file it weeks ahead, so set a reminder
+    for the day you pack.
 sources:
 - title: Thailand Digital Arrival Card, Thai Immigration Bureau
   url: https://tdac.immigration.go.th/

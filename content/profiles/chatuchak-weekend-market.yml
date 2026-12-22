@@ -3,8 +3,8 @@ kind: places
 category: Shopping, Chatuchak
 summary: A huge Bangkok market for clothing, crafts, vintage finds, plants, homewares and street food.
 photo:
-  file: chatuchak-market-.webp
-  alt: Crowds browsing outdoor stalls at Chatuchak Weekend Market
+  file: photos/chatuchak-street.jpg
+  alt: Shops at Chatuchak Weekend Market
 body: 'Chatuchak Market is one of Bangkok''s largest shopping destinations, with thousands of stalls spread
   across multiple sections. The Tourism Authority of Thailand lists clothing, plants, food, crafts and
   homewares among the market''s varied offerings.
@@ -16,10 +16,8 @@ body: 'Chatuchak Market is one of Bangkok''s largest shopping destinations, with
 facts:
   Address: Kamphaeng Phet Road, Chatuchak, Bangkok 10900, Thailand
   Phone: No single central visitor telephone confirmed.
-  Hours: >-
-    Main weekend market: Saturday to Sunday, generally 09:00 to 18:00. Individual sections and shops may
-    vary.
+  Hours: 'Main weekend market: Saturday to Sunday, generally 09:00 to 18:00. Individual sections and shops
+    may vary.'
 source: https://www.tourismthailand.org/Shop/chatuchak-market
 website: https://www.tourismthailand.org/Shop/chatuchak-market
-map: >-
-  https://www.google.com/maps/search/?api=1&query=Kamphaeng%20Phet%20Road%2C%20Chatuchak%2C%20Bangkok%2010900%2C%20Thailand
+map: https://www.google.com/maps/search/?api=1&query=Kamphaeng%20Phet%20Road%2C%20Chatuchak%2C%20Bangkok%2010900%2C%20Thailand

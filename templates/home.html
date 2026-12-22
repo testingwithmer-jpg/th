@@ -14,7 +14,7 @@
   <ul>{% for g in site.glance['items'] %}<li><a href="{{ g.link }}"><span class="k">{{ g.label }}</span><b>{{ g.value }}</b><span>{{ g.note }}</span></a></li>{% endfor %}</ul>
 </div></section>
 <section class="wrap block tiles" aria-label="Sections">
-  {% for t in [('things-to-do', 'photos/grand-palace.jpg'), ('food-drink', 'photos/yaowarat.jpg'), ('shopping', 'chatuchak-market-.webp'), ('hotels', 'photos/riverside.jpg')] %}
+  {% for t in [('things-to-do', 'photos/grand-palace.jpg'), ('food-drink', 'photos/yaowarat.jpg'), ('shopping', 'photos/chatuchak-street.jpg'), ('hotels', 'photos/riverside.jpg')] %}
   <a href="{{ section_url(t[0]) }}">{{ img(t[1], '', '(max-width: 900px) 50vw, 25vw') }}<span>{{ sections[t[0]].title }}</span></a>
   {% endfor %}
 </section>

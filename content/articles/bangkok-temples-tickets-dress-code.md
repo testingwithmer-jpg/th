@@ -54,6 +54,10 @@ Loose cotton trousers and a T-shirt with sleeves are the simple answer. Bring a 
 
 Someone friendly and well dressed outside the walls may tell you the palace is shut for a holiday, then offer a cheap tuk-tuk tour. The tour ends at a gem shop or a shop paying commission. Walk past and check at the ticket gate yourself.
 
+## How to get there
+
+The MRT Blue Line stops at Sanam Chai, about five minutes on foot from Wat Pho and fifteen from the Grand Palace. By river, use Tha Chang pier for the palace and Tha Tien pier for Wat Pho.
+
 ## A good order for the day
 
 Do the Grand Palace first, at opening. Walk south to Wat Pho for the Reclining Buddha. Cross the river on the ferry from Tha Tien Pier, which costs under 10 baht, and finish at Wat Arun in the late afternoon.

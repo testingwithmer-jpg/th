@@ -1,40 +1,69 @@
 ---
 title: 'A day in Bangkok’s Old Town: palaces, temples and the river'
-description: >-
-  A considered route through Rattanakosin, pairing Bangkok’s landmark temples with a slower afternoon
-  beside the Chao Phraya.
+description: A considered route through Rattanakosin, pairing Bangkok’s landmark temples with a slower
+  afternoon beside the Chao Phraya.
 section: things-to-do
 author: Steve
 date: '2026-12-09'
-updated: '2026-12-09'
+updated: '2026-12-22'
 image: photos/old-town.jpg
 image_alt: Wat Phra Kaew seen from outside the palace walls
-answer: >-
-  Start at the Grand Palace when it opens at 08:30, walk to Wat Pho, then take the cross-river ferry from
-  Tha Tien to Wat Arun and stay by the river for the evening. Cover shoulders and knees at all three.
+answer: Start at the Grand Palace when it opens at 08:30, walk to Wat Pho, then take the cross-river ferry
+  from Tha Tien to Wat Arun and stay by the river for the evening. Cover shoulders and knees at all three.
 places:
 - grand-palace
 - wat-pho
 - wat-arun
 sources:
-- title: Official visitor information
+- title: Grand Palace, official visitor information
   url: https://www.royalgrandpalace.th/en/visit/practical-information
+- title: Wat Pho, official website
+  url: https://www.watpho.com/en/home/
+- title: Wat Arun, official website
+  url: https://www.wat-arun.com/
+- title: DDA, Bangkok museum hours and how to get there
+  url: https://dda-realestate.com/posts/1399
+faq:
+- q: Can you see the Grand Palace, Wat Pho and Wat Arun in one day?
+  a: Yes. Start at the Grand Palace at 08:30, walk to Wat Pho, then take the ferry from Tha Tien pier
+    to Wat Arun. Tickets for all three cost 1,000 baht.
+- q: What is the nearest MRT station to the Grand Palace?
+  a: Sanam Chai on the Blue Line. Wat Pho is about five minutes from the station and the palace about
+    fifteen.
 ---
 
-## Start with the palace quarter
+Three of Bangkok's most important sights stand within walking or ferry distance of each other. With an early start you can see all of them in one day without a single taxi.
 
-Rattanakosin is a natural starting point for a first encounter with Bangkok’s historic centre. The Grand Palace and Wat Phra Kaew form a major landmark complex. Check the [official visitor information](https://www.royalgrandpalace.th/en/visit/practical-information) for current opening arrangements, tickets and dress requirements before setting out. The palace is a place of deep cultural and religious significance, so dress respectfully and allow time for security and the scale of the grounds.
+## The day at a glance
 
-## Continue to Wat Pho
+| Time | Where | Ticket |
+|---|---|---|
+| 08:30 | Grand Palace and Wat Phra Kaew | 500 baht |
+| 11:00 | Wat Pho | 300 baht |
+| 12:30 | Lunch and a rest near Tha Tien | |
+| 14:30 | Ferry to Wat Arun | 200 baht, plus the ferry |
+| 17:00 | Back across the river for sunset | |
 
-Wat Pho is close enough to make a natural second stop. Its reclining Buddha is one of Bangkok’s best-known sights, but the temple complex is more than a single photograph: courtyards, chedis and quieter corners reward an unhurried visit. Follow signs around active worship areas and remove shoes wherever requested. See our [Wat Pho profile](/places/wat-pho.html) for an introduction, then confirm visitor details with the temple.
+## Morning: the Grand Palace
 
-## Cross the river for Wat Arun
+Take the MRT Blue Line to Sanam Chai and walk about fifteen minutes, or arrive by boat at Tha Chang pier. Be at the gate for 08:30. Tour groups build up from about 09:30, and there is little shade.
 
-The Chao Phraya is part of the experience, not simply a backdrop. A short cross-river ferry journey from the Tha Tien area brings you to Wat Arun, whose central prang is one of the city’s defining silhouettes. The crossing offers a different perspective on the old city and its relationship with the water.
+The ticket covers Wat Phra Kaew, home of the Emerald Buddha, and the Queen Sirikit Museum of Textiles, which is air-conditioned and a good place to cool down. Tickets are sold until 15:30. The dress code is strict, so read [what you can and cannot wear](/stories/bangkok-temples-tickets-dress-code.html) first.
 
-## Finish at the water’s edge
+## Late morning: Wat Pho
 
-As the day cools, find a riverside place to pause, have a drink or watch boats move between piers. The best ending is often a simple one: a seat with a view and enough time to notice the city changing colour.
+Walk south along the palace wall for about ten minutes. The Reclining Buddha is 46 metres long and fills its hall. Afterwards, wander the courtyards behind it, which most groups skip.
 
-> **A practical note.** Temple access, ticketing and opening arrangements can change, particularly around official ceremonies. Check each attraction’s own visitor information on the day. Bring water, sun protection and comfortable shoes.
+Wat Pho is also the home of Thai massage teaching, and you can have a massage in the grounds. Put your name down when you arrive, because the wait can be over an hour.
+
+## Afternoon: cross to Wat Arun
+
+Walk to Tha Tien pier and take the small ferry. It costs under 10 baht and takes about three minutes. Wat Arun's central tower is covered in pieces of Chinese porcelain, best seen up close. The temple closes at 18:00, with last entry around 17:30.
+
+## Evening: stay by the river
+
+Return to the Tha Tien side before sunset. The view back to Wat Arun, lit after dark, is the one on the postcards. Rooftop bars on this side fill up, so book if you want a front seat.
+
+## If you have more time
+
+Museum Siam, beside Sanam Chai station, explains Thai history without glass cases full of pots. It is closed on Mondays.

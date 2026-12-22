@@ -1,44 +1,62 @@
 ---
 title: 'A rainy day in Bangkok: galleries, cafés and indoor escapes'
-description: >-
-  When the weather turns, make a flexible city day around art spaces, covered shopping areas, cafés and
-  a slower meal.
+description: When the weather turns, make a flexible city day around art spaces, covered shopping areas,
+  cafés and a slower meal.
 section: things-to-do
 author: Alex
 date: '2026-12-09'
-updated: '2026-12-09'
-image: iconsiam.jpg
-image_alt: ICONSIAM riverside shopping and lifestyle complex
-answer: >-
-  Pick one indoor anchor such as a gallery or a mall connected to the BTS, leave room for a long meal,
-  and avoid crossing the city during a downpour. Most heavy showers pass.
+updated: '2026-12-22'
+image: photos/iconsiam.jpg
+image_alt: ICONSIAM shopping centre on the river in Bangkok
+answer: Pick one indoor anchor such as a gallery or a mall connected to the BTS, leave room for a long
+  meal, and avoid crossing the city during a downpour. Most heavy showers pass.
+sources:
+- title: Bangkok Art and Culture Centre, plan your visit
+  url: https://www.bacc.or.th/en/plan-your-visit
+- title: Jim Thompson House Museum, official site
+  url: https://jimthompsonhouse.org/
+- title: ICONSIAM, official directions
+  url: https://iconsiam.com/en/getting-here
+- title: Visit Thailand Today, best museums in Bangkok
+  url: https://www.visitthailandtoday.com/top-lists/best-museums-bangkok
+faq:
+- q: What can you do in Bangkok when it rains?
+  a: Visit Jim Thompson House and the Bangkok Art and Culture Centre, both by BTS National Stadium, then
+    eat in the Siam malls or have a massage. All are a short walk from a station.
+- q: Is the Bangkok Art and Culture Centre free?
+  a: Yes. Entry and most exhibitions are free. It opens Tuesday to Sunday, 10:00 to 20:00.
 ---
 
-## Let the weather set the pace
+From June to October a storm can arrive in minutes and stop just as fast. The trick is to be near a station, with something good to do indoors, when it does.
 
-Bangkok rain can arrive quickly, and heavy showers can make a tightly timed itinerary frustrating. Keep your plans flexible: choose one indoor anchor, leave space for a meal and avoid building the day around several cross-city journeys. If the rain is intense, wait it out rather than rushing through flooded or slippery streets.
+## Indoor places that work in the rain
 
-## Make time for art and design
+| Place | Hours | Cost | Station |
+|---|---|---|---|
+| Bangkok Art and Culture Centre | Tue to Sun, 10:00 to 20:00 | Free | BTS National Stadium |
+| Jim Thompson House | Daily, 10:00 to 17:00 | About 250 baht | BTS National Stadium |
+| ICONSIAM | Daily, 10:00 to 22:00 | Free | Charoen Nakhon, Gold Line |
+| Museum Siam | Tue to Sun, 10:00 to 18:00 | Check on the day | MRT Sanam Chai |
 
-Indoor cultural spaces offer a useful change of pace from temples and outdoor markets. Check current exhibitions, opening days and ticket arrangements before setting out; galleries and museums may change their programmes, and some exhibitions have separate admission rules. Choose one or two shows to spend time with rather than trying to cover an entire district.
+## A rainy day plan around Siam
 
-## Use shopping centres as practical bases
+**10:00.** Start at Jim Thompson House, the teak home of the American who built up the Thai silk trade. You see it on a guided tour, so you stay dry for most of it.
 
-Bangkok’s large retail centres can be useful on a wet afternoon because they combine food, shops, services and sheltered circulation. ICONSIAM is one option by the river, while central shopping districts offer others. Look for local designers, Thai products and food options you might otherwise miss.
+**12:00.** Walk or hop one stop to Siam. Covered walkways link the station to the malls, and each one has a food hall in the basement or on an upper floor.
 
-## Build in a café stop
+**14:00.** Spend an hour or two at the Bangkok Art and Culture Centre. The exhibitions are free, and the building's spiral ramps are full of small shops and cafes. It is closed on Mondays.
 
-A long café break can be the best part of a rainy day. Choose somewhere near your next stop so you are not forced into another long transfer once the weather changes. If you are meeting someone, agree on a specific entrance or landmark; large complexes can have multiple levels and entrances.
+**16:00.** Have a massage. Rain is the best excuse for it. See [how to choose one](/stories/bangkok-massage-guide.html).
 
-## Keep the return journey in mind
+## A rainy day plan by the river
 
-Rain can slow road traffic and make short taxi journeys take much longer. Check public transport routes and allow extra time if you have a dinner booking or flight later in the day. Avoid walking through standing water where you cannot see the pavement, and keep electronics protected.
+Go to ICONSIAM on the Gold Line, not by boat, because the piers are exposed. The ground floor has SookSiam, an indoor version of a Thai floating market with cooked food from every region.
 
-> **Before leaving.** Check the day’s weather, venue opening information and transport updates. This guide is a flexible framework, not a live event listing.
+## Getting around in a storm
 
-## Indoor ideas
+- **Use the BTS and MRT.** Road traffic can stop completely after heavy rain.
+- **Wait it out.** Most downpours ease within an hour or two.
+- **Expect surge prices.** Grab costs more, and drivers may cancel.
+- **Avoid flooded streets.** You cannot see broken paving or open drains under the water.
 
-- [ICONSIAM](/places/iconsiam.html)
-- [Things to do in Bangkok](/sections/things-to-do.html)
-- [Food and drink](/sections/food-drink.html)
-- [Shopping in Bangkok](/sections/markets-and-malls.html)
+Bring a small umbrella and shoes you do not mind getting wet. Keep a thin layer for the malls, which are very cold when you are damp.

@@ -31,7 +31,7 @@ Bangkok's traffic is slow and its trains are not. Learn two train systems and on
 | Service | Fare | How to pay |
 |---|---|---|
 | BTS Sukhumvit and Silom lines | From 17 baht, up to about 65 | Paper ticket, Rabbit card or One-Day Pass |
-| BTS Gold Line, for ICONSIAM | 16 baht flat | Paper ticket or Rabbit card |
+| BTS Gold Line, for ICONSIAM | About 17 baht | Paper ticket or Rabbit card |
 | MRT Blue Line | 17 to 45 baht | Contactless bank card or token |
 | Airport Rail Link | 15 to 45 baht | Contactless bank card or token |
 | Blue-flag tourist boat | 40 baht a trip, 150 for the day | Cash at the pier |

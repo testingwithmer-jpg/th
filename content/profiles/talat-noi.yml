@@ -1,12 +1,11 @@
 name: Talat Noi
 kind: places
 category: Neighbourhoods, Charoen Krung
-summary: >-
-  A riverside neighbourhood of old shophouses, workshops, shrines and creative cafés, offering a slower
-  counterpoint to central Bangkok.
+summary: A riverside neighbourhood of old shophouses, workshops, shrines and creative cafés, offering
+  a slower counterpoint to central Bangkok.
 photo:
-  file: talad noi.jpg
-  alt: Historic Talat Noi lane with old shophouses
+  file: photos/talat-noi.jpg
+  alt: Street art on a building in Talat Noi
 body: 'Talat Noi sits near the Chao Phraya River and Chinatown. Its small lanes reveal old shophouses,
   auto-part workshops, shrines, cafés and details from the neighbourhood''s trading history.
 
@@ -19,5 +18,4 @@ facts:
   Hours: Individual shops and cafés keep their own hours; check before visiting.
 source: https://visit.bangkok.go.th/
 website: https://visit.bangkok.go.th/
-map: >-
-  https://www.google.com/maps/search/?api=1&query=Talat%20Noi%2C%20Samphanthawong%2C%20Bangkok%2C%20Thailand
+map: https://www.google.com/maps/search/?api=1&query=Talat%20Noi%2C%20Samphanthawong%2C%20Bangkok%2C%20Thailand

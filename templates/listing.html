@@ -5,7 +5,7 @@
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><a href="/lists.html">Top 10 lists</a></nav>
   <h1>{{ L.title }} ({{ L.edition }})</h1>
   <p class="standfirst">{{ L.intro }}</p>
-  <p class="dates">Updated {{ L.updated | nice_date }}. By {{ site.byline }}</p>
+  <p class="dates">Updated {{ L.updated | nice_date }}. By {{ site.byline }}. Some businesses on this list are advertisers.</p>
   <div class="answer"><h2>The short answer</h2><p>{{ L.answer }}</p></div>
   <ol class="jump">{% for it in L['items'] %}<li><a href="#{{ it.id }}"><b>{{ it.rank }}</b>{{ it.name }}</a></li>{% endfor %}</ol>
   {% for it in L['items'] %}
