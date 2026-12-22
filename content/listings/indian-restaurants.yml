@@ -9,6 +9,21 @@ description: >-
 intro: >-
   From Indian street-food favourites and vegetarian kitchens to neighbourhood restaurants across Sukhumvit,
   Pratunam and the Old Town, here are ten places to explore when you’re craving Indian food in Bangkok.
+answer: >-
+  Ten Indian restaurants to try in Bangkok are Achyut Bhavan, Amritsr, Bombay Masala, Malar Thai-Indian Cuisine, Chowpati,
+  English Rasoi, Herbs & Spices, India Gate, Madras Darbar and Zafran Eatery. Malar is near Khao San Road, where the owner
+  recommends the Butter Chicken and Chicken Tikka Masala. Achyut Bhavan near Asok is fully vegetarian.
+faq:
+- q: Where can I eat Indian food near Khao San Road?
+  a: "Malar Thai-Indian Cuisine is at 360/15 Samsen 4 Alley, near Khao San Road, and serves curries, tandoori dishes and vegetarian options. Herbs & Spices is nearby at 37 Chakkraphong Road."
+- q: What should I order at Malar Thai-Indian Cuisine?
+  a: "The owner recommends the Butter Chicken and the Chicken Tikka Masala. You can call the restaurant on +66 81 247 3595."
+- q: Is there a pure vegetarian Indian restaurant in Bangkok?
+  a: "Yes. Achyut Bhavan in Ocean Tower 2, Sukhumvit Soi 19, serves South and North Indian vegetarian food near Asok."
+- q: Where can I find Indian street food in Bangkok?
+  a: "Chowpati on Sukhumvit Soi 13 serves chaat, pani puri, pav bhaji and dosa, inspired by Mumbai's Chowpati beach."
+- q: Which Indian restaurant is near Pratunam?
+  a: "Madras Darbar is on Ratchaprarop Road, close to the Pratunam shopping district, and serves North and South Indian dishes."
 items:
 - name: Achyut Bhavan
   id: achyut-bhavan
@@ -149,7 +164,7 @@ items:
       https://www.google.com/maps/search/?api=1&query=Malar%20Thai-Indian%20Cuisine%20360%2F15%20Samsen%204%20Alley%20Bangkok
   - type: call
     label: Call +66 81 247 3595
-    url: tel:+66958253581
+    url: tel:+66812473595
 - name: Chowpati Indian Street Food
   id: chowpati-indian-street-food
   old_anchor: restaurant-5

@@ -2,8 +2,8 @@
 name: The BKK Guide
 domain: https://thebkkguide.com
 email: sales@thebkkguide.com
-tagline: Bangkok, planned properly
-description: The BKK Guide is a Bangkok travel guide for visitors, with current entry rules, transport fares, temple tickets, restaurants, tailors, hotels and neighbourhoods.
+byline: The BKK Guide team
+description: The BKK Guide is a Thailand travel guide that starts in Bangkok, with current entry rules, transport fares, temple tickets, restaurants, tailors, hotels and neighbourhoods.
 
 # Visitor and click counting. This is your code at goatcounter.com.
 goatcounter: thebkkguide
@@ -45,6 +45,11 @@ sections:
     heading: Bangkok neighbourhoods
     intro: Chinatown, Talat Noi, Sukhumvit and the districts that are worth your time.
 
+  beyond-bangkok:
+    title: Beyond Bangkok
+    heading: Thailand beyond Bangkok
+    intro: Day trips, islands and cities across Thailand.
+
 # The yellow board on the homepage. Check these when rules or prices change.
 glance:
   checked: 22 December 2026
@@ -57,3 +62,4 @@ glance:
 
 # Lead stories on the homepage, in order. Leave empty to show the newest.
 home_lead: three-days-in-bangkok
+home_hero: {image: photos/entry.jpg, alt: The Grand Palace walls in Bangkok reflected in water}

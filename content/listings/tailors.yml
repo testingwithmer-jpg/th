@@ -10,6 +10,21 @@ intro: >-
   Looking to have a suit made in Bangkok? These ten tailoring houses offer bespoke or made-to-measure
   clothing, from classic business suits and shirts to tuxedos and custom garments. Browse the shops, check
   their locations and go directly to their official websites for the latest details.
+answer: >-
+  Ten Bangkok tailors to consider are Nordic Bespoke Tailor, Om Fashion, Urban Bespoke, Apex Bespoke, S&M Bespoke,
+  Bangrak Bespoke, Siphraya Bespoke, Oxford Custom Tailor, Carlos Bespoke and Fashion Galleria. Listed starting prices for a
+  suit are ฿6,000 at Om Fashion, ฿7,000 at Bangrak Bespoke and ฿7,900 at Nordic Bespoke. Nordic lists a 24-hour express service.
+faq:
+- q: How much does a tailored suit cost in Bangkok?
+  a: "Among the shops on this list that publish prices, suits start from ฿6,000 at Om Fashion, ฿7,000 at Bangrak Bespoke Tailor and ฿7,900 at Nordic Bespoke Tailor. Nordic lists premium cloth from ฿11,900."
+- q: Which Bangkok tailors can make a suit in 24 hours?
+  a: "Nordic Bespoke Tailor lists a 24-hour express service. Om Fashion lists 12 to 24 hours for express orders, depending on the garment, cloth and workshop schedule. Confirm with the shop before you order."
+- q: Which tailors are near BTS Asok and Sukhumvit?
+  a: "Nordic Bespoke Tailor is about two minutes from BTS Asok. Urban Bespoke Tailor is on Sukhumvit Soi 18. Oxford Custom Tailor is on the 2nd floor of Terminal 21 Asok."
+- q: Is there a tailor near Khao San Road?
+  a: "Yes. Apex Bespoke is at 156 Chakrabongse Road in Phra Nakhon, near Khao San Road. It was established in 1995 and offers hotel pickup."
+- q: Which Bangkok tailors ship worldwide?
+  a: "Bangrak Bespoke Tailor and Oxford Custom Tailor both list worldwide shipping."
 items:
 - name: Nordic Bespoke Tailor Bangkok
   id: nordic-bespoke
@@ -78,6 +93,7 @@ items:
     label: WhatsApp
     url: https://wa.me/66864030461
 - name: Urban Bespoke Tailor
+  area: Sukhumvit Soi 18
   id: urban-bespoke-tailor
   category: Bespoke tailoring, Bangkok
   location: Bangkok, custom tailoring
@@ -181,6 +197,7 @@ items:
     label: Visit Instagram
     url: https://www.instagram.com/snmbespoketailor?cnvx=MWpvMHFib21qcHV4Yg==
 - name: Bangrak Bespoke Tailor
+  area: Charoen Krung, Bang Rak
   id: bangrak-bespoke-tailor
   category: Bespoke tailoring, Bangkok
   location: Bangkok, custom tailoring

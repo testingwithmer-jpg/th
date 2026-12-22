@@ -4,8 +4,8 @@ description: "Most visitors now get 30 days in Thailand without a visa, not 60, 
 section: travel-tips
 date: '2026-12-22'
 updated: '2026-12-22'
-image: photos/entry.jpg
-image_alt: The Grand Palace walls in Bangkok reflected in water
+image: photos/taxis.jpg
+image_alt: Taxis and a Skytrain line in Bangkok at sunset
 answer: "Since 15 September 2026, passport holders from 60 countries and territories can visit Thailand for tourism for up to 30 days without a visa. The old 60-day exemption has ended. Every foreign visitor must also file the free Thailand Digital Arrival Card (TDAC) online in the three days before arrival."
 faq:
 - q: Can I still stay in Thailand for 60 days without a visa?

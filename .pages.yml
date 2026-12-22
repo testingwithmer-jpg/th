@@ -13,11 +13,11 @@ content:
     fields:
       - {name: title, label: Title, type: string, required: true}
       - {name: description, label: One or two sentence summary, type: text, required: true}
-      - {name: section, label: Section, type: select, required: true, options: {values: [travel-tips, things-to-do, food-drink, shopping, wellness, hotels, neighbourhoods]}}
+      - {name: section, label: Section, type: select, required: true, options: {values: [travel-tips, things-to-do, food-drink, shopping, wellness, hotels, neighbourhoods, beyond-bangkok]}}
       - {name: date, label: Publish date (a future date waits), type: date, required: true}
       - {name: updated, label: Last updated, type: date}
       - {name: draft, label: Draft (keep it off the site), type: boolean}
-      - {name: partner, label: Paid partner feature, type: boolean}
+      - {name: partner, label: Client feature (links marked sponsored in the code), type: boolean}
       - {name: image, label: Main photo, type: image, required: true}
       - {name: image_alt, label: What the photo shows, type: string, required: true}
       - {name: answer, label: The short answer, type: text}

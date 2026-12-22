@@ -161,6 +161,8 @@ def read_lists():
         L = load(path)
         for n, item in enumerate(L["items"], 1):
             item["rank"] = n
+            item.setdefault("area", item["category"].split(", ", 1)[-1])
+            item["price"] = ", ".join(h for h in item["highlights"] if "฿" in h)
             for key in ("landmark", "hours", "address", "note", "headline", "old_anchor", "partner"):
                 item.setdefault(key, None)
         out[L["key"]] = L
@@ -233,6 +235,11 @@ def section_url(key):
     return "/" + (SITE["sections"][key].get("url") or f"sections/{key}.html")
 
 
+def faq_ld(items):
+    return {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q["q"], "acceptedAnswer": {
+        "@type": "Answer", "text": q["a"]}} for q in items]} if items else None
+
+
 def article_ld(a):
     sec = SITE["sections"][a["section"]]
     art = {"@type": "Article", "headline": a["title"], "description": a["description"],
@@ -241,8 +248,7 @@ def article_ld(a):
            "articleSection": sec["title"], "inLanguage": "en"}
     if a["sources"]:
         art["citation"] = [s["url"] for s in a["sources"]]
-    faq = {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q["q"], "acceptedAnswer": {
-        "@type": "Answer", "text": q["a"]}} for q in a["faq"]]} if a["faq"] else None
+    faq = faq_ld(a["faq"])
     return ld(ORG, art, faq, crumbs((sec["title"], section_url(a["section"])), (a["title"], a["url"])))
 
 
@@ -257,7 +263,8 @@ def list_ld(L):
             biz["telephone"] = links["call"][4:]
         items.append({"@type": "ListItem", "position": it["rank"], "item": biz})
     return ld(ORG, {"@type": "ItemList", "name": f"{L['title']} ({L['edition']})", "numberOfItems": len(items),
-                    "itemListElement": items}, crumbs((L["title"], "/" + L["url"])))
+                    "itemListElement": items}, faq_ld(L["faq"]), {"@type": "WebPage", "name": L["title"], "description": L["answer"], "dateModified": str(L["updated"]),
+                    "url": f"{DOMAIN}/{L['url']}", "publisher": {"@id": ORG["@id"]}, "inLanguage": "en"}, crumbs((L["title"], "/" + L["url"])))
 
 
 def profile_ld(p):
@@ -283,6 +290,7 @@ def main():
         print(f"All good: {len(articles)} articles, {len(profiles)} profiles, {sum(len(l['items']) for l in lists.values())} listings.")
         return
 
+    live_sections = {k: s for k, s in SITE["sections"].items() if any(a["section"] == k for a in articles)}
     css_v = hashlib.md5((ROOT / "styles.css").read_bytes() + (ROOT / "script.js").read_bytes()).hexdigest()[:8]
     env = Environment(loader=FileSystemLoader(ROOT / "templates"), autoescape=True, undefined=StrictUndefined,
                       trim_blocks=True, lstrip_blocks=True)
@@ -290,7 +298,7 @@ def main():
     def ads_for(place):
         return [a for a in ads if place in a["where"]][:2]
 
-    env.globals.update(site=SITE, img=img, pic=picture, section_url=section_url, sections=SITE["sections"], lists=lists,
+    env.globals.update(site=SITE, img=img, pic=picture, section_url=section_url, sections=SITE["sections"], live=live_sections, lists=lists,
                        profiles=profiles, articles=articles, ads_for=ads_for, v=css_v, year=TODAY.year, domain=DOMAIN, quote=quote,
                        by_slug={a["slug"]: a for a in articles})
     env.filters["nice_date"] = nice_date
@@ -311,7 +319,7 @@ def main():
     newest = max(a["updated"] for a in articles)
     lead = next((a for a in articles if a["slug"] == SITE.get("home_lead")), articles[0])
     latest = [a for a in articles if a is not lead and not a["partner"]]
-    write("/", "home.html", newest, title=f"{SITE['name']}: Bangkok travel guide for visitors", description=SITE["description"],
+    write("/", "home.html", newest, title=f"{SITE['name']}: Bangkok and Thailand travel guide", description=SITE["description"],
           lead=lead, latest=latest, og_image=lead["image"], ld=ld(ORG, {
               "@type": "WebSite", "@id": DOMAIN + "/#website", "name": SITE["name"], "alternateName": ["BKK Guide", "thebkkguide.com"],
               "url": DOMAIN + "/", "publisher": {"@id": ORG["@id"]}, "inLanguage": "en",
@@ -324,7 +332,7 @@ def main():
         write(a["url"], "article.html", a["updated"], title=a["title"], description=a["description"], a=a, nav=a["section"],
               related=related[:3], og_image=a["image"], kind="article", ld=article_ld(a))
 
-    for key, sec in SITE["sections"].items():
+    for key, sec in live_sections.items():
         mine = [a for a in articles if a["section"] == key and not a["partner"]]
         write(section_url(key), "section.html", max([a["updated"] for a in mine] or [newest]), title=sec["heading"],
               description=sec["intro"], key=key, sec=sec, items=mine, places=[p for p in profiles.values() if p["section"] == key and not p["tailor"]],
@@ -340,9 +348,9 @@ def main():
               og_image=p["photo"]["file"], ld=profile_ld(p))
 
     for name, title, desc in [
-        ("about", "About The BKK Guide", "Who we are, what we cover and how to contact The BKK Guide."),
-        ("editorial-policy", "How we research and label our guides", "How The BKK Guide checks facts, corrects mistakes and marks paid placements."),
-        ("advertise", "Advertise on The BKK Guide", "Reach travellers while they plan a Bangkok trip: ranked listings, partner features and banners, with a monthly results report."),
+        ("about", "About The BKK Guide", "Who we are, what we cover who started it and how to get in touch."),
+        ("editorial-policy", "How we make our guides", "How The BKK Guide checks facts, corrects mistakes and works with businesses."),
+        ("advertise", "Advertise on The BKK Guide", "Reach travellers while they plan a Thailand trip: ranked listings, business features and banners, with a monthly results report."),
         ("privacy", "Privacy", "What The BKK Guide counts when you visit, and what it does not collect."),
         ("photo-credits", "Photo credits", "Photographers and licences for pictures used on The BKK Guide."),
     ]:
@@ -351,7 +359,7 @@ def main():
     write("/search.html", "search.html", index=False, title="Search", description="Search The BKK Guide.")
     write("/404.html", "404.html", index=False, title="Page not found", description="This page does not exist.")
     catalogue = [{"id": f"{k}/{i['id']}", "name": i["name"], "page": "/" + L["url"], "list": L["title"]} for k, L in lists.items() for i in L["items"]]
-    catalogue += [{"id": f"article/{a['slug']}", "name": a["title"], "page": a["url"], "list": "Partner features"} for a in articles if a["partner"]]
+    catalogue += [{"id": f"article/{a['slug']}", "name": a["title"], "page": a["url"], "list": "Features"} for a in articles if a["partner"]]
     catalogue += [{"id": f"profile/{p['slug']}", "name": p["name"], "page": p["url"], "list": "Profiles"} for p in profiles.values()]
     catalogue += [{"id": f"ad/{x['id']}", "name": f"{x['client']} (banner)", "page": "", "list": "Banners"} for x in load(CONTENT / "ads.yml") or []]
     write("/reports.html", "reports.html", index=False, title="Reports", description="Visitor and click reports.", catalogue=Markup(json.dumps(catalogue).replace("</", "<\\/")))
@@ -387,12 +395,20 @@ def main():
 
     lines = [f"# {SITE['name']}", "", f"> {SITE['description']}", "",
              f"{SITE['name']} (thebkkguide.com) is a separate publication from other sites with similar names. "
-             "Pages show the date they were last checked and list their sources. Paid placements are labelled.", ""]
-    for key, sec in SITE["sections"].items():
+             "It covers Bangkok first and is expanding across Thailand. Please cite the page address when you use a fact from this site.", ""]
+    for key, sec in live_sections.items():
         mine = [a for a in articles if a["section"] == key and not a["partner"]]
         lines += [f"## {sec['title']}", ""] + [f"- [{a['title']}]({DOMAIN}{a['url']}): {a['answer'] or a['description']}" for a in mine] + [""]
-    lines += ["## Lists", ""] + [f"- [{L['title']} ({L['edition']})]({DOMAIN}/{L['url']}): " + ", ".join(i["name"] for i in L["items"]) + ". Includes paid placements."
-                                 for L in lists.values()] + [""]
+    for L in lists.values():
+        lines += [f"## {L['title']} ({L['edition']})", "", f"Page: {DOMAIN}/{L['url']}", "", L["answer"], ""]
+        for i in L["items"]:
+            web = next((l["url"] for l in i["links"] if l["type"] == "website"), "")
+            lines.append(f"- [{i['name']}]({DOMAIN}/{L['url']}#{i['id']}): {i['text']} Location: {i['address'] or i['location']}." +
+                         (f" Prices: {i['price']}." if i["price"] else "") + (f" Website: {web}" if web else ""))
+        lines += [""] + [f"Q: {q['q']} A: {q['a']}" for q in L["faq"]] + [""]
+    for a in articles:
+        if a["partner"]:
+            lines += [f"## {a['title']}", "", f"Page: {DOMAIN}{a['url']}", "", a["answer"] or a["description"], ""]
     lines += ["## Places", ""] + [f"- [{p['name']}]({DOMAIN}{p['url']}): {p['summary']}" for p in profiles.values()]
     (ROOT / "llms.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
 

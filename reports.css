@@ -23,7 +23,7 @@
 .halves{display:grid;grid-template-columns:1fr 1fr;gap:0 3rem}
 .chart{display:block;width:100%;height:auto}
 .chart .bar-v{fill:var(--green)}
-.chart .bar-v:hover{fill:#00875d}
+.chart .bar-v:hover{fill:#16205a}
 .chart text{font:400 12px var(--body);fill:var(--soft)}
 .chart line{stroke:var(--line)}
 .tip{position:fixed;background:var(--ink);color:var(--white);padding:.35rem .6rem;font-size:.9375rem;pointer-events:none;border-radius:3px;z-index:5}

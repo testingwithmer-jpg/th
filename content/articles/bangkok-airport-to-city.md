@@ -4,8 +4,8 @@ description: "How to get from Suvarnabhumi or Don Mueang into central Bangkok, w
 section: travel-tips
 date: '2026-12-22'
 updated: '2026-12-22'
-image: photos/taxis.jpg
-image_alt: Taxis and a Skytrain line in Bangkok at sunset
+image: photos/tuktuk.jpg
+image_alt: A tuk-tuk parked beside street stalls in Bangkok
 answer: "From Suvarnabhumi, the Airport Rail Link costs 45 baht to Phaya Thai and takes under 30 minutes, running from 05:30 to midnight. A metered taxi usually comes to 400 to 600 baht including the 50 baht airport surcharge and tolls. Late at night or with heavy bags, take the taxi."
 faq:
 - q: Is the Airport Rail Link open all night?

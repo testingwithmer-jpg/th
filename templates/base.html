@@ -20,7 +20,7 @@
 <meta property="og:image" content="{{ domain }}{{ pic(og_image).large }}">
 <meta name="twitter:card" content="summary_large_image">
 {% endif %}
-<meta name="theme-color" content="#00563b">
+<meta name="theme-color" content="#16205a">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/icon-180.png">
 <link rel="alternate" type="application/rss+xml" title="{{ site.name }}" href="/feed.xml">
@@ -47,22 +47,25 @@
       {{ item('wellness', section_url('wellness'), 'Massage') }}
       {{ item('hotels', section_url('hotels'), 'Hotels') }}
       {{ item('neighbourhoods', section_url('neighbourhoods'), 'Areas') }}
+      {% if 'beyond-bangkok' in live %}{{ item('beyond-bangkok', section_url('beyond-bangkok'), 'Beyond Bangkok') }}{% endif %}
       <a href="/search.html">Search</a>
     </nav>
   </div>
+  <div class="weave"></div>
 </header>
 <main id="main">
 {% block main %}{% endblock %}
 </main>
 <footer class="site-foot">
+  <div class="weave"></div>
   <div class="wrap foot-grid">
     <div>
       <p class="logo"><span>The</span><b>BKK</b><span>Guide</span></p>
-      <p>A Bangkok travel guide for people planning a trip.</p>
+      <p>Travel guides for Thailand, starting in Bangkok.</p>
       <p><a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
     </div>
     <nav aria-label="Guides">
-      {% for key, s in sections.items() %}<a href="{{ section_url(key) }}">{{ s.title }}</a>{% endfor %}
+      {% for key, s in live.items() %}<a href="{{ section_url(key) }}">{{ s.title }}</a>{% endfor %}
     </nav>
     <nav aria-label="Lists">
       {% for L in lists.values() %}<a href="/{{ L.url }}">{{ L.title }}</a>{% endfor %}
@@ -76,7 +79,7 @@
       <a href="/privacy.html">Privacy</a>
     </nav>
   </div>
-  <p class="wrap foot-end">&copy; {{ year }} {{ site.name }}, Bangkok, Thailand</p>
+  <p class="wrap foot-end">&copy; {{ year }} {{ site.name }}, Thailand</p>
 </footer>
 <script src="/script.js?v={{ v }}" defer></script>
 </body>

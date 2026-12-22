@@ -1,35 +1,31 @@
 {% extends 'base.html' %}
 {% import 'parts.html' as parts with context %}
 {% block main %}
-<div class="wrap">
-  <h1 class="home-title">Your Bangkok trip, sorted before you land</h1>
-  <div class="opening">
-    <article class="lead">
-      <a href="{{ lead.url }}">
-        <div class="shot">{{ img(lead.image, lead.image_alt, '(max-width: 900px) 100vw, 760px', eager=True) }}</div>
-        <h2>{{ lead.title }}</h2>
-      </a>
-      <p>{{ lead.description }}</p>
-    </article>
-    <section class="meter" aria-labelledby="glance">
-      <h2 id="glance">Know this before you go</h2>
-      <dl>
-        {% for g in site.glance['items'] %}
-        <a href="{{ g.link }}"><dt>{{ g.label }}</dt><dd><b>{{ g.value }}</b> <span>{{ g.note }}</span></dd></a>
-        {% endfor %}
-      </dl>
-      <p>Checked {{ site.glance.checked }}</p>
-    </section>
-  </div>
-</div>
+<section class="splash">
+  <div class="shot">{{ img(site.home_hero.image, site.home_hero.alt, '100vw', eager=True) }}</div>
+  <div class="wrap"><div class="splash-text">
+    <h1>Thailand, sorted before you land</h1>
+    <p>Entry rules, train fares, temple tickets, tailors and places to eat. We start in Bangkok.</p>
+    <a class="button" href="{{ lead.url }}">Plan three days in Bangkok</a>
+  </div></div>
+</section>
+<section class="meter" aria-labelledby="glance"><div class="wrap">
+  <h2 id="glance">Know this before you go</h2>
+  <dl>{% for g in site.glance['items'] %}<a href="{{ g.link }}"><dt>{{ g.label }}</dt><dd><b>{{ g.value }}</b>{{ g.note }}</dd></a>{% endfor %}</dl>
+</div></section>
+<section class="wrap block tiles" aria-label="Sections">
+  {% for t in [('things-to-do', 'photos/grand-palace.jpg'), ('food-drink', 'photos/yaowarat.jpg'), ('shopping', 'chatuchak-market-.webp'), ('hotels', 'photos/riverside.jpg')] %}
+  <a href="{{ section_url(t[0]) }}">{{ img(t[1], '', '(max-width: 900px) 50vw, 25vw') }}<span>{{ sections[t[0]].title }}</span></a>
+  {% endfor %}
+</section>
 <section class="wrap block">
-  <h2>Plan the practical things</h2>
+  <h2>Before you fly</h2>
   <div class="grid three">
     {% for a in latest if a.section == 'travel-tips' %}{% if loop.index <= 3 %}{{ parts.card(a) }}{% endif %}{% endfor %}
   </div>
   <p class="more"><a href="{{ section_url('travel-tips') }}">All trip planning guides</a></p>
 </section>
-<section class="tinted">
+<section class="tinted night">
   <div class="wrap">
     <div class="block-head"><h2>{{ lists.tailors.title }}</h2><p>Bespoke and made-to-measure shops, with photographs, prices where published and directions.</p></div>
     {{ parts.strip(lists.tailors) }}
@@ -54,7 +50,7 @@
 {% for a in articles if a.partner %}{% if loop.first %}
 <section class="wrap block partner-row" data-seen="article/{{ a.slug }}">
   <div class="shot"><a href="{{ a.url }}" tabindex="-1" aria-hidden="true">{{ img(a.image, a.image_alt, '(max-width: 900px) 100vw, 55vw') }}</a></div>
-  <div><span class="tag">Partner feature</span><h2><a href="{{ a.url }}">{{ a.title }}</a></h2><p>{{ a.description }}</p><a class="button" href="{{ a.url }}">Read the feature</a></div>
+  <div><h2><a href="{{ a.url }}">{{ a.title }}</a></h2><p>{{ a.description }}</p><a class="button" href="{{ a.url }}">Read the feature</a></div>
 </section>
 {% endif %}{% endfor %}
 <section class="wrap block">
@@ -69,5 +65,4 @@
     {% for s in ['grand-palace', 'wat-pho', 'wat-arun', 'chinatown', 'talat-noi', 'chatuchak-weekend-market', 'iconsiam', 'jay-fai'] %}{{ parts.place(profiles[s]) }}{% endfor %}
   </div>
 </section>
-<div class="wrap">{{ parts.sell() }}</div>
 {% endblock %}

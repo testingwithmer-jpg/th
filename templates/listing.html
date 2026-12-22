@@ -5,7 +5,8 @@
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a>{% if L.key == 'tailors' %}<a href="{{ section_url('shopping') }}">Shopping</a>{% else %}<a href="{{ section_url('food-drink') }}">Food and drink</a>{% endif %}</nav>
   <h1>{{ L.title }} ({{ L.edition }})</h1>
   <p class="standfirst">{{ L.intro }}</p>
-  <p class="paid-note">This list includes paid placements. <a href="/editorial-policy.html">How we label them</a></p>
+  <p class="dates">Updated {{ L.updated | nice_date }}. By {{ site.byline }}</p>
+  <div class="answer"><h2>The short answer</h2><p>{{ L.answer }}</p></div>
   <ol class="jump">{% for it in L['items'] %}<li><a href="#{{ it.id }}"><b>{{ it.rank }}</b>{{ it.name }}</a></li>{% endfor %}</ol>
   {% for it in L['items'] %}
   <article class="listing" id="{{ it.id }}" data-seen="{{ L.key }}/{{ it.id }}">
@@ -19,7 +20,7 @@
           <p>{{ it.location }}</p>
           {% if it.landmark %}<p>{{ it.landmark }}</p>{% endif %}
           {% if it.hours and not it.address %}<p><strong>Opening Hours</strong><br>{{ it.hours[0] }}<br>{{ it.hours[1] }}</p>{% endif %}
-          {% if it.partner %}<span class="tag">Featured partner</span>{% endif %}
+          {% if it.partner %}<span class="tag">Featured</span>{% endif %}
         </div>
       </div>
       <div class="photos">
@@ -38,7 +39,11 @@
     {% if it.address %}<div class="details"><p><strong>Address:</strong> {{ it.address }}</p><p><strong>Opening Hours:</strong><br>{{ it.hours[0] }}<br>{{ it.hours[1] }}</p></div>{% endif %}
   </article>
   {% endfor %}
-  {{ parts.sell() }}
+  <section class="compare"><h2>{{ L.title }} compared</h2>
+  <div class="table-wrap"><table><thead><tr><th>Name</th><th>Area</th><th>Known for</th>{% if L.key == 'tailors' %}<th>Prices listed</th>{% endif %}</tr></thead><tbody>
+  {% for it in L['items'] %}<tr><td><a href="#{{ it.id }}">{{ it.name }}</a></td><td>{{ it.area }}</td><td>{{ it.headline or it.highlights[2] }}</td>{% if L.key == 'tailors' %}<td>{{ it.price or 'Ask the shop' }}</td>{% endif %}</tr>{% endfor %}
+  </tbody></table></div></section>
+  <section class="prose questions"><h2>Common questions</h2>{% for q in L.faq %}<h3>{{ q.q }}</h3><p>{{ q.a }}</p>{% endfor %}</section>
 </div>
 <section class="wrap block"><h2>Read before you go</h2><div class="grid three">
 {% for s in (['questions-to-ask-a-bangkok-tailor', 'bangkok-tailor-guide', 'three-days-in-bangkok'] if L.key == 'tailors' else ['bangkok-food-guide', 'bangkok-neighbourhoods', 'three-days-in-bangkok']) if s in by_slug %}{{ parts.card(by_slug[s]) }}{% endfor %}
