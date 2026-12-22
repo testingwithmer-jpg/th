@@ -6,8 +6,8 @@ section: things-to-do
 author: Alex
 date: '2026-12-09'
 updated: '2026-12-22'
-image: photos/iconsiam.jpg
-image_alt: ICONSIAM shopping centre on the river in Bangkok
+image: photos/bts-station.jpg
+image_alt: A BTS train at a covered station in Bangkok
 answer: Pick one indoor anchor such as a gallery or a mall connected to the BTS, leave room for a long
   meal, and avoid crossing the city during a downpour. Most heavy showers pass.
 sources:

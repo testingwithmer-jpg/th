@@ -16,4 +16,5 @@
 {% if loop.last %}</div></section>{% endif %}{% endfor %}
 {% for ad in ads_for(key) %}<div class="wrap">{{ parts.banner(ad) }}</div>{% endfor %}
 {% if places %}<section class="wrap block"><h2>{% if key == 'hotels' %}Hotels{% elif key == 'wellness' %}Spas{% elif key == 'food-drink' %}Restaurants{% else %}Places{% endif %}</h2><div class="grid four">{% for p in places %}{{ parts.place(p) }}{% endfor %}</div></section>{% endif %}
+{% if key == 'hotels' %}<div class="wrap"><aside class="hotel-offer"><div><h2>Run a hotel in Thailand?</h2><p>Travellers read this page while they are still choosing where to stay. Feature your hotel here with photographs, rooms and a direct booking link.</p></div><a class="button light" href="/advertise.html">Feature your hotel</a></aside></div>{% endif %}
 {% endblock %}

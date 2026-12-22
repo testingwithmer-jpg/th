@@ -1,17 +1,16 @@
 ---
 title: How much does a tailored suit cost in Bangkok, and how long does it take?
-description: Real starting prices from Bangkok tailors, what changes the price, how many days and fittings
-  to allow, and when a 24-hour suit makes sense.
+description: What a suit costs in Bangkok, what changes the price, how many days and fittings to allow,
+  and when a 24-hour suit makes sense.
 section: shopping
 author: Mark
 date: '2026-12-22'
 updated: '2026-12-22'
 image: nordic 2.jpeg
 image_alt: Rolls of suit fabric inside a Bangkok tailor shop
-answer: A tailored suit in Bangkok starts at about ฿6,000 to ฿8,000 at shops that publish prices. Nordic
-  Bespoke lists premium cloth from ฿11,900, and well-made canvassed suits often cost more. Allow three
-  to five days and at least two fittings. Some shops offer a 24-hour service, but there is little time
-  to correct the fit.
+answer: Entry prices for a tailored suit in Bangkok are commonly around ฿6,000 to ฿8,000. A well-made
+  suit with a canvassed jacket is more often US$400 to US$900. Allow three to five days and at least two
+  fittings. Some shops offer a 24-hour service, but there is little time to correct the fit.
 faq:
 - q: Is ฿4,000 a realistic price for a suit in Bangkok?
   a: Be careful. Very low prices usually mean synthetic cloth, glued construction or extra charges later.
@@ -31,19 +30,17 @@ sources:
   url: https://thebkkguide.com/sections/shopping.html
 ---
 
-Bangkok has hundreds of tailors and very few price lists. These are the published starting prices we could find among the shops in our [Top 10 Tailors in Bangkok](/sections/shopping.html), and what you should expect to get for them.
+Bangkok has hundreds of tailors and very few public price lists. Use the ranges below to judge a quote, then ask each shop for its own price.
 
 ## What do Bangkok tailors charge for a suit?
 
-| Tailor | Area | Suit from | Shirt from |
-|---|---|---|---|
-| Om Fashion | Bang Rak riverside | ฿6,000 | ฿1,500 |
-| Bangrak Bespoke Tailor | Charoen Krung | ฿7,000 | ฿1,200 |
-| Nordic Bespoke Tailor | Sukhumvit, near Asok | ฿7,900 | Ask the shop |
+| Level | Rough price | What it usually means |
+|---|---|---|
+| Street package | US$150 to US$350 | Basic cloth, glued jacket, few fittings |
+| Entry level at an established shop | About ฿6,000 to ฿8,000 | Wool blends, simple construction |
+| Well made | US$400 to US$900 | Better cloth, half or full canvas |
 
-These are starting prices for entry cloth, as listed in December 2026. Nordic lists premium cloth from ฿11,900.
-
-A 2026 comparison of tailoring cities puts a genuinely well-made two-piece suit with half or full canvas at about US$400 to US$900 in Bangkok.
+The dollar figures come from a 2026 comparison of tailoring cities. A headline price rarely covers everything, so compare the total for the same cloth and construction. You can contact ten shops directly from our [Top 10 Tailors in Bangkok](/sections/shopping.html).
 
 ## What changes the price?
 

@@ -31,7 +31,7 @@
 {% endif %}
 {{ ld }}
 </head>
-<body data-count="{{ site.goatcounter }}">
+<body{% if url == "/" %} class="home"{% endif %} data-count="{{ site.goatcounter }}">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head">
   <div class="wrap head-row">

@@ -6,8 +6,8 @@ section: shopping
 author: Trang
 date: '2026-12-09'
 updated: '2026-12-22'
-image: photos/chatuchak-street.jpg
-image_alt: Shops along the main road at Chatuchak Weekend Market in Bangkok
+image: photos/iconsiam-day.jpg
+image_alt: The front of ICONSIAM shopping centre in Bangkok
 answer: Go to Chatuchak on a weekend morning for crafts, clothing and plants, and to ICONSIAM for air-conditioned
   shopping by the river. Leave extra time if you want a suit made.
 places:

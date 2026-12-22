@@ -1,25 +1,21 @@
 ---
 title: A closer look at Bangrak Bespoke Tailor
-description: >-
-  From custom suits and leather outerwear to wedding wear and everyday essentials, this Bangkok tailor
-  offers a made-to-measure approach to personal style.
+description: From custom suits and leather outerwear to wedding wear and everyday essentials, this Bangkok
+  tailor offers a made-to-measure approach to personal style.
 section: shopping
 date: '2026-12-14'
 updated: '2026-12-14'
 image: bangrak bespoke 1.webp
 image_alt: Bangrak Bespoke Tailor storefront on Charoen Krung Road
 partner: true
-answer: >-
-  Bangrak Bespoke Tailor is a family-owned tailor on Charoen Krung Road in Bang Rak, Bangkok, with over 15 years of experience.
-  Suits start from ฿7,000, shirts from ฿1,200 and trousers from ฿2,000. It also makes wedding wear and leather jackets, offers
-  hotel fittings and ships worldwide.
+answer: Bangrak Bespoke Tailor is a family-owned tailor on Charoen Krung Road in Bang Rak, Bangkok, with
+  over 15 years of experience. It makes suits, shirts, wedding wear and leather jackets, offers hotel
+  fittings and ships worldwide.
 faq:
-- q: How much is a suit at Bangrak Bespoke Tailor?
-  a: "Bespoke suits start from ฿7,000, shirts from ฿1,200 and trousers from ฿2,000."
 - q: Where is Bangrak Bespoke Tailor?
-  a: "It is at 1346 Charoen Krung Road, near Charoen Krung 42, in Bang Rak, Bangkok 10500."
+  a: It is at 1346 Charoen Krung Road, near Charoen Krung 42, in Bang Rak, Bangkok 10500.
 - q: Does Bangrak Bespoke Tailor ship overseas?
-  a: "Yes. It offers worldwide shipping and keeps your measurements for up to 10 years for repeat orders."
+  a: Yes. It offers worldwide shipping and keeps your measurements for up to 10 years for repeat orders.
 listing: tailors/bangrak-bespoke-tailor
 facts_title: Tailoring & services
 facts:

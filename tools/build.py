@@ -358,7 +358,7 @@ def main():
     for L in lists.values():
         cities.setdefault(L["city"], []).append(L)
     write("/lists.html", "lists.html", max(day(L["updated"]) for L in lists.values()), title="Top 10 lists across Thailand", nav="lists", cities=cities,
-          description="Ranked lists of shops, restaurants and services in Thailand, city by city, with photographs, prices, maps and contact details.",
+          description="Ranked lists of shops, restaurants and services in Thailand, city by city, with photographs, maps and contact details.",
           og_image=next(iter(lists.values()))["items"][0]["photos"][0]["file"], ld=ld(ORG, crumbs(("Top 10 lists", "/lists.html"))))
 
     for p in profiles.values():
@@ -429,7 +429,7 @@ def main():
         for i in L["items"]:
             web = next((l["url"] for l in i["links"] if l["type"] == "website"), "")
             lines.append(f"- [{i['name']}]({DOMAIN}/{L['url']}#{i['id']}): {i['text']} Location: {i['address'] or i['location']}." +
-                         (f" Prices: {i['price']}." if i["price"] else "") + (f" Website: {web}" if web else ""))
+                         (f" Website: {web}" if web else ""))
         lines += [""] + [f"Q: {q['q']} A: {q['a']}" for q in L["faq"]] + [""]
     for a in articles:
         if a["partner"]:
