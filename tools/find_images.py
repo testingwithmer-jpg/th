@@ -4,7 +4,7 @@ Reads image-request.json: [{"id": "wat-arun", "query": "Wat Arun river", "n": 6}
 Writes candidates/<id>/<number>.jpg, candidates/<id>/sheet.jpg and candidates/<id>/meta.json.
 Runs in GitHub Actions on branches named image-request/<anything>.
 """
-import html, io, json, re, time, urllib.parse, urllib.request
+import html, io, json, re, time, urllib.error, urllib.parse, urllib.request
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageOps
 
@@ -14,13 +14,18 @@ OK = re.compile(r"^(cc0|cc by(-sa)? \d|public domain|pd)", re.I)
 
 
 def get(url):
-    for attempt in range(5):
+    """Wikimedia asks clients to slow down with a Retry-After header. Respect it."""
+    for attempt in range(6):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60) as r:
                 return r.read()
+        except urllib.error.HTTPError as exc:
+            wait = int(exc.headers.get("Retry-After") or 0) or 10 * (attempt + 1)
+            print("HTTP", exc.code, "waiting", wait)
+            time.sleep(min(wait, 90))
         except Exception as exc:
             print("retry", attempt, exc)
-            time.sleep(4 * (attempt + 1))
+            time.sleep(5)
     return None
 
 
@@ -59,7 +64,7 @@ for req in json.loads(Path("image-request.json").read_text()):
     kept = []
     for cand in search(req["query"]):
         data = get(cand["src"])
-        time.sleep(0.6)
+        time.sleep(1.5)
         if not data:
             continue
         im = ImageOps.exif_transpose(Image.open(io.BytesIO(data))).convert("RGB")
@@ -69,6 +74,10 @@ for req in json.loads(Path("image-request.json").read_text()):
         kept.append(cand)
         if len(kept) >= req.get("n", 6):
             break
+    time.sleep(3)
+    if not kept:
+        print(req["id"], "nothing found, try a different query")
+        continue
     (out / "meta.json").write_text(json.dumps(kept, indent=1, ensure_ascii=False))
     sheet = Image.new("RGB", (1260, 300 * ((len(kept) + 2) // 3) or 60), "white")
     draw = ImageDraw.Draw(sheet)

@@ -1,24 +1,106 @@
-[{"id":"skyline","query":"Bangkok skyline Chao Phraya river"},
-{"id":"wat-arun","query":"Wat Arun Bangkok river"},
-{"id":"wat-pho","query":"Wat Pho reclining Buddha"},
-{"id":"wat-pho-grounds","query":"Wat Pho chedi Bangkok"},
-{"id":"grand-palace","query":"Grand Palace Bangkok Wat Phra Kaew"},
-{"id":"yaowarat","query":"Yaowarat road Bangkok night"},
-{"id":"street-food","query":"Bangkok street food vendor"},
-{"id":"talat-noi","query":"Talat Noi Bangkok"},
-{"id":"chatuchak","query":"Chatuchak weekend market"},
-{"id":"bts","query":"BTS Skytrain train Bangkok station"},
-{"id":"airport-link","query":"Airport Rail Link Bangkok train"},
-{"id":"airport","query":"Suvarnabhumi airport terminal interior"},
-{"id":"tuktuk","query":"tuk-tuk Bangkok street"},
-{"id":"taxi","query":"Bangkok taxi pink green yellow"},
-{"id":"river-boat","query":"Chao Phraya Express Boat pier"},
-{"id":"lumphini","query":"Lumphini Park Bangkok"},
-{"id":"rain","query":"Bangkok rain street umbrella"},
-{"id":"immigration","query":"Suvarnabhumi airport arrivals immigration"},
-{"id":"sukhumvit","query":"Sukhumvit road Bangkok Asok"},
-{"id":"pad-thai","query":"pad thai Bangkok"},
-{"id":"khaosan","query":"Khao San Road Bangkok"},
-{"id":"thai-massage","query":"Thai massage Bangkok"},
-{"id":"bacc","query":"Bangkok Art and Culture Centre interior"},
-{"id":"tailor","query":"tailor shop suit fabric rolls"}]
+[
+ {
+  "id": "skyline",
+  "query": "Bangkok skyline Chao Phraya"
+ },
+ {
+  "id": "wat-arun",
+  "query": "Wat Arun Bangkok river"
+ },
+ {
+  "id": "wat-pho",
+  "query": "Wat Pho reclining Buddha"
+ },
+ {
+  "id": "wat-pho-grounds",
+  "query": "Wat Pho chedi Bangkok"
+ },
+ {
+  "id": "grand-palace",
+  "query": "Grand Palace Bangkok Wat Phra Kaew"
+ },
+ {
+  "id": "yaowarat",
+  "query": "Yaowarat road Bangkok night"
+ },
+ {
+  "id": "street-food",
+  "query": "Bangkok street food vendor"
+ },
+ {
+  "id": "talat-noi",
+  "query": "Talat Noi Bangkok"
+ },
+ {
+  "id": "chatuchak",
+  "query": "Chatuchak weekend market"
+ },
+ {
+  "id": "bts",
+  "query": "BTS Skytrain train Bangkok station"
+ },
+ {
+  "id": "airport-link",
+  "query": "Airport Rail Link Bangkok"
+ },
+ {
+  "id": "airport",
+  "query": "Suvarnabhumi airport terminal interior"
+ },
+ {
+  "id": "tuktuk",
+  "query": "tuk-tuk Bangkok street"
+ },
+ {
+  "id": "taxi",
+  "query": "Bangkok taxi"
+ },
+ {
+  "id": "river-boat",
+  "query": "Chao Phraya Express"
+ },
+ {
+  "id": "lumphini",
+  "query": "Lumphini Park Bangkok"
+ },
+ {
+  "id": "rain",
+  "query": "rain Bangkok street"
+ },
+ {
+  "id": "immigration",
+  "query": "Suvarnabhumi airport"
+ },
+ {
+  "id": "sukhumvit",
+  "query": "Sukhumvit Bangkok"
+ },
+ {
+  "id": "pad-thai",
+  "query": "pad thai Bangkok"
+ },
+ {
+  "id": "khaosan",
+  "query": "Khao San Road Bangkok"
+ },
+ {
+  "id": "thai-massage",
+  "query": "Thai massage Bangkok"
+ },
+ {
+  "id": "bacc",
+  "query": "Bangkok Art and Culture Centre"
+ },
+ {
+  "id": "tailor",
+  "query": "tailor fabric suit shop"
+ },
+ {
+  "id": "boat-canal",
+  "query": "Khlong Saen Saep boat"
+ },
+ {
+  "id": "icon",
+  "query": "Iconsiam Bangkok"
+ }
+]
