@@ -71,11 +71,16 @@ items:
     url: tel:+66611758486
 - name: Star Tailor House
   id: star-tailor-house
-  area_photo: photos/phuket-patong-3.jpg
   area: Patong Beach
   category: Tailor, Patong Beach
   location: 143/8 Rat Uthit 200 Pi Road, by The Royal Paradise Hotel, Patong, Phuket 83150
-  photos: []
+  photos:
+  - file: star tailor house 1.webp
+    alt: Star Tailor House shopfront in Patong, Phuket, at night
+  - file: star tailor house 2.webp
+    alt: Black double-breasted tuxedo worn inside Star Tailor House
+  - file: star tailor house 3.webp
+    alt: Purple tailored jacket on a mannequin at Star Tailor House
   headline: Suits, Shirts and Dresses Since 1992
   text: Star Tailor House is a Patong tailor by The Royal Paradise Hotel. It opened in 1992 and makes suits, shirts,
     trousers and dresses to measure.
