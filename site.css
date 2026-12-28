@@ -556,6 +556,26 @@ body{font-size:1rem}
 .plate-rail b{display:block;font:400 1.4rem/1.2 var(--show)}
 .plate-rail span{color:var(--soft)}
 
+/* Top 10 lists: one large photograph each, and the names bring up the rest */
+.ranks{background:var(--deep);color:#fff;padding:clamp(3rem,7vw,6rem) 0}
+.ranks-head{display:grid;grid-template-columns:1.2fr 1fr;gap:1rem 3rem;align-items:end;margin-bottom:clamp(1.25rem,3vw,2.5rem)}
+.ranks-head p{margin:0;font-size:1.125rem}
+.home .ranks h2{font:400 clamp(1.9rem,1.3rem + 2.6vw,3.4rem)/1.1 var(--show);letter-spacing:-.01em}
+.rank-rail{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3rem clamp(1.5rem,3.2vw,3rem)}
+.rank-panel .shot{aspect-ratio:4/3;background:#2c3a8c}
+.rank-panel .shot div{position:absolute;inset:0;opacity:0;transition:opacity .8s}
+.rank-panel .shot .on{opacity:1}
+.rank-panel h3{font:400 clamp(1.7rem,2.5vw,2.3rem)/1.12 var(--show);margin:1.2rem 0 1rem}
+.rank-panel h3 a{color:#fff;text-decoration:none}
+.rank-panel h3 a:hover{text-decoration:underline;text-decoration-thickness:3px;text-decoration-color:var(--yellow)}
+.rank-panel h3 span{display:block;color:var(--yellow)}
+.rank-panel ol{list-style:none;margin:0;padding:0}
+.rank-panel li{border-top:1px solid #46518f}
+.rank-panel li a{display:grid;grid-template-columns:2.1rem 1fr;align-items:baseline;color:#fff;text-decoration:none;font:500 1.0625rem/1.35 var(--head);padding:.6rem 0;transition:color .3s}
+.rank-panel i{font:400 1.0625rem/1 var(--show);color:var(--yellow)}
+.rank-panel li a.on,.rank-panel li a:hover{color:var(--yellow)}
+.ranks :focus-visible{outline-color:#fff}
+
 /* Mosaic */
 .mosaic{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(2rem,3.4vw,3rem) 1.5rem}
 .mosaic .card{grid-column:span 2}
@@ -576,10 +596,12 @@ body:has(.pitch) .site-foot{margin-top:0}
 
 @media(max-width:1080px){.over .head-row{padding-top:.9rem}}
 @media(max-width:900px){
-.lead,.atlas .wrap,.pitch .wrap,.plates-head{grid-template-columns:minmax(0,1fr)}
+.lead,.atlas .wrap,.pitch .wrap,.plates-head,.ranks-head{grid-template-columns:minmax(0,1fr)}
 .glance ul{display:flex;overflow-x:auto;scroll-snap-type:x proximity;margin-inline:-1rem;padding-inline:1rem;scrollbar-width:none;gap:1.25rem}
 .glance li{flex:0 0 9.5rem;scroll-snap-align:center}
 .map{max-height:60svh}
+.rank-rail{display:flex;gap:1.25rem;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*clamp(1rem,4.2vw,4rem));padding-inline:clamp(1rem,4.2vw,4rem);scroll-padding-inline:clamp(1rem,4.2vw,4rem);scrollbar-width:none}
+.rank-panel{flex:0 0 min(84%,24rem);scroll-snap-align:start}
 .atlas-side{order:-1}
 .atlas .wrap{display:flex;flex-direction:column;align-items:stretch}
 .atlas-side{display:contents}

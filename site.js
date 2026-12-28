@@ -37,6 +37,21 @@
     if (!still) setInterval(() => { if (!held && !document.hidden && scrollY < innerHeight) show((at + 1) % names.length); }, 5000);
   }
 
+  // Top 10 lists: the photograph follows the name, and moves down the list by itself while it is on screen.
+  $$("[data-ranks]").forEach((panel, n) => {
+    const names = $$("li a", panel), pics = $$(".shot div", panel);
+    let at = 0, held = false, seen = false;
+    const show = i => { at = i; names.forEach((a, k) => a.classList.toggle("on", k === i)); pics.forEach((p, k) => p.classList.toggle("on", k === i)); };
+    names.forEach((a, i) => {
+      a.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") { held = true; show(i); } });
+      a.addEventListener("focus", () => { if (a.matches(":focus-visible")) { held = true; show(i); } });
+      a.addEventListener("blur", () => { held = false; });
+    });
+    panel.addEventListener("pointerleave", () => { held = false; });
+    new IntersectionObserver(([e]) => { seen = e.isIntersecting; }, { threshold: .2 }).observe(panel);
+    if (!still) setTimeout(() => setInterval(() => { if (seen && !held && !document.hidden) show((at + 1) % names.length); }, 3600), n * 1200);
+  });
+
   // Front page map: the month colours the pins, and a pin brings up its card
   const now = String(new Date().getMonth() + 1), atlas = $("[data-seasons]");
   if (atlas) {

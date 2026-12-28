@@ -37,9 +37,15 @@
   <div class="wrap plates-head"><h2>Order these first</h2><p>Nine dishes to start with, and where to try them. <a href="/stories/bangkok-food-guide.html">Read the food guide</a></p></div>
   <ul class="plate-rail" tabindex="0" aria-label="Thai dishes">{% for d in dishes %}<li><a href="/stories/{{ d.link }}.html">{{ img('photos/' ~ d.photo, d.name, '280px') }}<b>{{ d.name }}</b><span>{{ d.where }}</span></a></li>{% endfor %}</ul>
 </section>
-<section class="tinted night"><div class="wrap">
-  <div class="block-head"><h2>Top 10 lists</h2><p>One city at a time, with photographs, directions and contact details.</p></div>
-  {% for L in lists.values() %}{{ parts.listrow(L) }}{% endfor %}
+<section class="ranks"><div class="wrap">
+  <div class="ranks-head"><h2>Top 10 lists</h2><p>Choose a name for photographs, directions and contact details.</p></div>
+  <div class="rank-rail">{% for L in lists.values() %}
+    <article class="rank-panel" data-ranks>
+      <div class="shot" aria-hidden="true">{% for it in L['items'] %}<div{% if loop.first %} class="on"{% endif %}>{% if it.photos %}{{ img(it.photos[0].file, '', '(max-width: 900px) 84vw, 32vw') }}{% elif it.area_photo %}{{ img(it.area_photo, '', '(max-width: 900px) 84vw, 32vw') }}{% endif %}</div>{% endfor %}</div>
+      <h3><a href="/{{ L.url }}">{{ L.topic }}<span>{{ L.city }}</span></a></h3>
+      <ol>{% for it in L['items'] %}<li><a href="/{{ L.url }}#{{ it.id }}"{% if loop.first %} class="on"{% endif %}><i>{{ it.rank }}</i>{{ it.name }}</a></li>{% endfor %}</ol>
+    </article>{% endfor %}
+  </div>
 </div></section>
 <section class="wrap block">
   <h2>Plan it properly</h2>
