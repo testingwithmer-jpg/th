@@ -19,12 +19,9 @@
   </div>
   <p class="more"><a href="{{ section_url('travel-tips') }}">All trip planning guides</a></p>
 </section>
-<section class="tinted night" id="lists">
-  <div class="wrap">
-    <div class="block-head"><h2>Top 10 lists in Bangkok</h2><p>Shops and restaurants with photographs, directions and contact details.</p></div>
-    {% for L in tops %}{{ parts.listrow(L) }}{% endfor %}
-  </div>
-</section>
+<section class="ranks" id="lists"><div class="wrap">
+  <div class="rank-rail n{{ tops | length }}">{% for L in tops %}{{ parts.rank_panel(L, '(max-width: 900px) 84vw, 45vw') }}{% endfor %}</div>
+</div></section>
 <section class="wrap block">
   <h2>Days out</h2>
   <div class="grid three">
@@ -39,7 +36,7 @@
 {% endif %}{% endfor %}
 <section class="wrap block">
   <h2>Eat, shop, stay and rest</h2>
-  <div class="grid three">
+  <div class="grid three" data-more="3">
     {% for a in latest if a.section in ('food-drink', 'shopping', 'hotels', 'wellness') %}{% if loop.index <= 6 %}{{ parts.card(a) }}{% endif %}{% endfor %}
   </div>
 </section>
@@ -49,6 +46,6 @@
     {% for s in ['grand-palace', 'wat-pho', 'wat-arun', 'chinatown', 'talat-noi', 'chatuchak-weekend-market', 'iconsiam', 'jay-fai'] %}{{ parts.place(profiles[s]) }}{% endfor %}
   </div>
 </section>
-{{ boards.season(city) }}
+<section class="wrap block folds">{{ boards.season(city) }}</section>
 {{ boards.onward(city) }}
 {% endblock %}

@@ -27,20 +27,17 @@
 </aside>
 {% endmacro %}
 
-{% macro listrow(L) %}
-<section class="listrow">
-  <div class="listrow-head"><h3><a href="/{{ L.url }}">{{ L.topic }}</a></h3><span class="city">{{ L.city }}</span><a class="all" href="/{{ L.url }}">See the full list</a></div>
-  {{ strip(L) }}
-</section>
+{% macro rank_panel(L, sizes='(max-width: 900px) 84vw, 32vw') %}
+<article class="rank-panel" data-ranks>
+  <div class="shot" aria-hidden="true">{% for it in L['items'] %}<div{% if loop.first %} class="on"{% endif %} data-name="{{ it.rank }}. {{ it.name }}">{% if not loop.first %}<template>{% endif %}{% if it.photos %}{{ img(it.photos[0].file, '', sizes) }}{% elif it.area_photo %}{{ img(it.area_photo, '', sizes) }}{% endif %}{% if not loop.first %}</template>{% endif %}</div>{% endfor %}</div>
+  <div class="rank-names">
+    <h3><a href="/{{ L.url }}">{{ L.topic }}<span>{{ L.city }}</span></a></h3>
+    <ol>{% for it in L['items'] %}<li><a href="/{{ L.url }}#{{ it.id }}"{% if loop.first %} class="on"{% endif %}><i>{{ it.rank }}</i>{{ it.name }}</a></li>{% endfor %}</ol>
+    <button class="show-all" type="button" hidden>Show all {{ L['items'] | length }}</button>
+  </div>
+</article>
 {% endmacro %}
 
-{% macro strip(L) %}
-<ol class="strip">
-  {% for it in L['items'] %}
-  <li><a href="/{{ L.url }}#{{ it.id }}">
-    <div class="shot{% if not it.photos %} no-photo{% endif %}">{% if it.photos %}{{ img(it.photos[0].file, it.photos[0].alt, '(max-width: 700px) 60vw, 240px') }}{% else %}{% if it.area_photo %}{{ img(it.area_photo, it.area ~ ", Phuket" if L.city == "Phuket" else it.area, "(max-width: 700px) 60vw, 240px") }}{% endif %}<span class="where">{{ it.area }}</span>{% endif %}<span class="rank">{{ it.rank }}</span></div>
-    <h4>{{ it.name }}</h4>
-  </a></li>
-  {% endfor %}
-</ol>
+{% macro fold(id, title, hint='', open=False) %}
+<details class="fold" id="{{ id }}"{% if open %} open{% endif %}><summary><h2>{{ title }}</h2>{% if hint %}<span>{{ hint }}</span>{% endif %}</summary><div class="fold-body">{{ caller() }}</div></details>
 {% endmacro %}

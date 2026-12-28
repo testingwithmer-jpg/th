@@ -52,8 +52,12 @@ with sync_playwright() as p:
             if w < 1080:
                 pg.click(".menu-button"); ok = pg.is_visible("#menu a")
                 if not ok: lines.append(f"{engine} {w}: menu does not open"); bad += 1
-            pg.goto("http://127.0.0.1:8199/sections/shopping.html"); pg.click(".photos a"); pg.wait_for_timeout(300)
+            pg.goto("http://127.0.0.1:8199/sections/shopping.html"); pg.click(".entry-photo"); pg.wait_for_timeout(300)
             if not pg.is_visible("dialog.zoom"): lines.append(f"{engine} {w}: photo viewer does not open"); bad += 1
+            pg.goto("http://127.0.0.1:8199/sections/shopping.html#sm-bespoke-tailor"); pg.wait_for_timeout(300)
+            if not pg.is_visible("#sm-bespoke-tailor .actions, #sm-bespoke-tailor .more-body"): lines.append(f"{engine} {w}: a link to a shop does not open it"); bad += 1
+            pg.goto("http://127.0.0.1:8199/phuket/"); pg.click("#season summary"); pg.wait_for_timeout(200)
+            if not pg.is_visible("#season .year"): lines.append(f"{engine} {w}: planning rows do not open"); bad += 1
             pg.goto("http://127.0.0.1:8199/search.html?q=tailor"); pg.wait_for_timeout(600)
             if not pg.locator("#results li").count(): lines.append(f"{engine} {w}: search shows nothing"); bad += 1
             pg.close()

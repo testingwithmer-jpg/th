@@ -43,6 +43,34 @@
     if (!still) setInterval(() => { if (!held && !document.hidden && scrollY < innerHeight) show((at + 1) % names.length); }, 5000);
   }
 
+  // A link to something inside a closed row opens that row first.
+  const reveal = () => {
+    let el = null; try { el = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch {}
+    if (!el) return;
+    const entry = el.closest(".entry");
+    if (el.matches("details")) el.open = true;
+    else if (entry) $(".more", entry).open = true;
+    else { const d = el.closest("details"); if (d) d.open = true; }
+    if (el.closest("details") || entry) (entry || el).scrollIntoView();
+  };
+  addEventListener("hashchange", reveal); reveal();
+  // The same link tapped twice does not change the address, so listen for the tap as well.
+  document.addEventListener("click", e => { const a = e.target.closest('a[href*="#"]'); if (a && a.pathname === location.pathname && a.hash === location.hash) reveal(); });
+
+  // Short lists on phones, with a button for the rest
+  if (matchMedia("(max-width: 700px)").matches) {
+    $$(".show-all").forEach(b => { const ol = b.previousElementSibling; ol.classList.add("short"); b.hidden = false; b.addEventListener("click", () => { ol.classList.remove("short"); b.remove(); }); });
+    $$("[data-more]").forEach(g => {
+      if (g.children.length <= Number(g.dataset.more)) return;
+      g.classList.add("folded");
+      const b = Object.assign(document.createElement("button"), { type: "button", className: "show-cards", textContent: "Show more articles" });
+      b.addEventListener("click", () => { g.classList.remove("folded"); b.remove(); });
+      g.after(b);
+    });
+    // On a phone every planning row starts closed.
+    if (!location.hash) $$(".folds .fold[open]").forEach(d => { d.open = false; });
+  }
+
   // Top 10 lists: the photograph follows the name, and moves down the list by itself while it is on screen.
   $$("[data-ranks]").forEach((panel, n) => {
     const names = $$("li a", panel), pics = $$(".shot div", panel);
@@ -122,7 +150,7 @@
     // One signal per visit, so the owner can see how many people came, not only how many pages they opened.
     let met = false; try { met = sessionStorage.getItem("met"); sessionStorage.setItem("met", "1"); } catch {}
     if (!met) send("viewer", "Viewer", true);
-    const name = el => (el.closest(".listing") ? $("h2", el.closest(".listing")) : $("h1,h2,h3", el) || $("h1"))?.textContent.trim() || document.title;
+    const name = el => (el.closest(".entry") ? $("h2", el.closest(".entry")) : $("h1,h2,h3", el) || $("h1"))?.textContent.trim() || document.title;
     const watcher = new IntersectionObserver(entries => entries.forEach(e => {
       if (!e.isIntersecting) { clearTimeout(e.target.seenTimer); return; }
       // Seen means on screen for one second.

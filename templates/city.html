@@ -8,27 +8,23 @@
   <ul>{% for f in city.facts %}<li><div><span class="k">{{ f.label }}</span><b>{{ f.value }}</b><span>{{ f.note }}</span></div></li>{% endfor %}</ul>
 </div></section>
 {{ boards.sights(city) }}
-{% if tops %}<section class="tinted night" id="lists"><div class="wrap">
-  <div class="block-head"><h2>Top 10 lists in {{ city.name }}</h2><p>With photographs, directions and contact details.</p></div>
-  {% for L in tops %}{{ parts.listrow(L) }}{% endfor %}
+{% if tops %}<section class="ranks" id="lists"><div class="wrap">
+  <div class="rank-rail n{{ tops | length }}">{% for L in tops %}{{ parts.rank_panel(L, '(max-width: 900px) 90vw, 50vw') }}{% endfor %}</div>
 </div></section>{% endif %}
+<section class="wrap block folds">
+  <h2 class="folds-title">Plan your trip</h2>
+  {{ boards.plan(city) }}
+  {{ boards.season(city) }}
+  {% call parts.fold('areas', 'Where to stay', city.areas | map(attribute='name') | join(', ')) %}<dl class="areas">{% for x in city.areas %}<div><dt>{{ x.name }}</dt><dd>{{ x.text }}</dd></div>{% endfor %}</dl>{% endcall %}
+  {{ boards.fares(city) }}
+  {{ boards.food(city) }}
+  {% call parts.fold('questions', 'Common questions', city.faq | length ~ ' answers') %}<div class="prose">{% for q in city.faq %}<h3>{{ q.q }}</h3><p>{{ q.a }}</p>{% endfor %}</div>{% endcall %}
+</section>
 <section class="wrap block" id="guides">
   <h2>{{ city.name }} articles</h2>
-  <div class="grid three">
+  <div class="grid three" data-more="3">
     {% for a in guides if not a.partner %}{% if loop.index <= 9 %}{{ parts.card(a) }}{% endif %}{% endfor %}
   </div>
-</section>
-{{ boards.food(city) }}
-{{ boards.plan(city) }}
-{{ boards.season(city) }}
-<section class="wrap block" id="areas">
-  <h2>Where to stay in {{ city.name }}</h2>
-  <dl class="areas">{% for x in city.areas %}<div><dt>{{ x.name }}</dt><dd>{{ x.text }}</dd></div>{% endfor %}</dl>
-</section>
-{{ boards.fares(city) }}
-<section class="wrap block city-questions" id="questions">
-  <div class="prose"><h2>{{ city.name }} questions</h2>{% for q in city.faq %}<h3>{{ q.q }}</h3><p>{{ q.a }}</p>{% endfor %}</div>
-  {% if thai %}<div class="rules"><h2>For every trip</h2>{% for a in thai %}{% if loop.first %}{{ parts.card(a) }}{% endif %}{% endfor %}</div>{% endif %}
 </section>
 {{ boards.onward(city) }}
 {% endblock %}

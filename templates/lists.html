@@ -5,8 +5,6 @@
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a></nav>
   <h1>Top 10 lists across Thailand</h1>
   <p class="standfirst">Shops, restaurants and services, city by city. Each list has photographs, directions and contact details.</p>
-  {% for name, group in by_city.items() %}
-  <section class="city-block"><h2>{{ name }}</h2>{% for L in group %}{{ parts.listrow(L) }}{% endfor %}</section>
-  {% endfor %}
 </div>
+<section class="ranks"><div class="wrap"><div class="rank-rail">{% for L in lists.values() %}{{ parts.rank_panel(L) }}{% endfor %}</div></div></section>
 {% endblock %}

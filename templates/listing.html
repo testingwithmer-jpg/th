@@ -6,44 +6,39 @@
   <h1>{{ L.title }} ({{ L.edition }})</h1>
   <p class="standfirst">{{ L.intro }}</p>
   <p class="dates">Updated {{ L.updated | nice_date }}. By {{ site.byline }}. Some businesses on this list are advertisers.</p>
-  <div class="answer"><h2>The short answer</h2><p>{{ L.answer }}</p></div>
-  <ol class="jump">{% for it in L['items'] %}<li><a href="#{{ it.id }}"><b>{{ it.rank }}</b>{{ it.name }}</a></li>{% endfor %}</ol>
+  <div class="entries">
   {% for it in L['items'] %}
-  <article class="listing" id="{{ it.id }}" data-seen="{{ L.key }}/{{ it.id }}">
+  {% set q = namespace(types=['website', 'maps']) %}{% set have = it.links | map(attribute='type') | list %}{% set q.types = q.types + (['whatsapp'] if 'whatsapp' in have else ['call'] if 'call' in have else ['instagram'] if 'instagram' in have else ['email']) %}
+  <article class="entry" id="{{ it.id }}" data-seen="{{ L.key }}/{{ it.id }}">
     {% if it.old_anchor %}<span id="{{ it.old_anchor }}" class="anchor"></span>{% endif %}
-    <div class="listing-top{% if not it.photos %} no-photos{% endif %}">
-      <div class="listing-name">
-        <span class="rank">{{ it.rank }}</span>
-        <div>
-          <p class="category">{{ it.category }}</p>
-          <h2>{{ it.name }}</h2>
-          <p>{{ it.location }}</p>
-          {% if it.landmark %}<p>{{ it.landmark }}</p>{% endif %}
-          {% if it.hours and not it.address %}<p><strong>Opening Hours</strong><br>{{ it.hours[0] }}<br>{{ it.hours[1] }}</p>{% endif %}
-          {% if it.partner %}<span class="tag">Featured</span>{% endif %}
-        </div>
+    {% if it.photos %}<a class="entry-photo" href="{{ pic(it.photos[0].file).large }}" data-zoom data-click="{{ L.key }}/{{ it.id }}/photo" aria-label="View larger: {{ it.photos[0].alt }}">{{ img(it.photos[0].file, it.photos[0].alt, '(max-width: 700px) 92vw, 340px', eager=(it.rank == 1)) }}<span class="num" aria-hidden="true">{{ it.rank }}</span></a>{% else %}<div class="entry-photo"><span class="num" aria-hidden="true">{{ it.rank }}</span></div>{% endif %}
+    <div class="entry-main">
+      <h2>{{ it.name }}</h2>
+      <p class="category">{{ it.category }}</p>
+      {% if it.headline %}<p class="line">{{ it.headline }}</p>{% endif %}
+      <div class="quick">{% for l in it.links if l.type in q.types %}<a{% if l.type == 'website' %} class="main"{% endif %} href="{{ l.url }}"{% if l.type not in ('call', 'email') %} target="_blank" rel="sponsored noopener"{% endif %} data-click="{{ L.key }}/{{ it.id }}/{{ l.type }}" aria-label="{{ l.label }}, {{ it.name }}">{{ {'website': 'Website', 'maps': 'Directions', 'whatsapp': 'WhatsApp', 'call': 'Call', 'instagram': 'Instagram', 'email': 'Email'}[l.type] }}</a>{% endfor %}</div>
+    </div>
+    <details class="more"><summary><span class="closed">Show more</span><span class="opened">Show less</span><span class="sr"> about {{ it.name }}</span></summary>
+      <div class="more-body">
+        <p>{{ it.text }}</p>
+        {% if it.photos | length > 1 %}<div class="photos">{% for ph in it.photos[1:] %}<a href="{{ pic(ph.file).large }}" data-zoom data-click="{{ L.key }}/{{ it.id }}/photo" aria-label="View larger: {{ ph.alt }}">{{ img(ph.file, ph.alt, '(max-width: 700px) 45vw, 340px') }}</a>{% endfor %}</div>{% endif %}
+        <ul class="points">{% for h in it.highlights %}<li>{% if '฿' in h %}{{ h.split('฿')[0] }}<b>฿{{ h.split('฿')[1] }}</b>{% else %}{{ h }}{% endif %}</li>{% endfor %}</ul>
+        <p class="where"><strong>Address:</strong> {{ it.address or it.location }}{% if it.landmark %}<br>{{ it.landmark }}{% endif %}</p>
+        {% if it.hours %}<p class="where"><strong>Opening hours:</strong> {{ it.hours | join(', ') }}</p>{% endif %}
+        {% if it.note %}<p class="note">{{ it.note }}</p>{% endif %}
+        <div class="actions">{% for l in it.links if l.type not in q.types %}{% if l.type == 'article' %}<a href="{{ l.url }}" data-click="{{ L.key }}/{{ it.id }}/article">{{ l.label }}</a>{% else %}<a href="{{ l.url }}"{% if l.type not in ('call', 'email') %} target="_blank" rel="sponsored noopener"{% endif %} data-click="{{ L.key }}/{{ it.id }}/{{ l.type }}">{{ l.label }}</a>{% endif %}{% endfor %}</div>
       </div>
-      {% if it.photos %}<div class="photos">
-        {% for ph in it.photos %}<a href="{{ pic(ph.file).large }}" data-zoom data-click="{{ L.key }}/{{ it.id }}/photo" aria-label="View larger: {{ ph.alt }}">{{ img(ph.file, ph.alt, '(max-width: 900px) 33vw, 230px', eager=(it.rank == 1 and loop.first)) }}</a>{% endfor %}
-      </div>{% endif %}
-    </div>
-    {% if it.headline %}<p class="headline">{{ it.headline }}</p>{% endif %}
-    <p class="about">{{ it.text }}</p>
-    <ul class="points">{% for h in it.highlights %}<li>{% if '฿' in h %}{{ h.split('฿')[0] }}<b>฿{{ h.split('฿')[1] }}</b>{% else %}{{ h }}{% endif %}</li>{% endfor %}</ul>
-    {% if it.note %}<p class="note">{{ it.note }}</p>{% endif %}
-    <div class="actions">
-      {% for l in it.links %}{% if l.type == 'article' %}<a href="{{ l.url }}" data-click="{{ L.key }}/{{ it.id }}/article">{{ l.label }}</a>
-      {% else %}<a{% if l.get("primary") %} class="main"{% endif %} href="{{ l.url }}"{% if l.type not in ('call', 'email') %} target="_blank" rel="sponsored noopener"{% endif %} data-click="{{ L.key }}/{{ it.id }}/{{ l.type }}">{{ l.label }}</a>
-      {% endif %}{% endfor %}
-    </div>
-    {% if it.address %}<div class="details"><p><strong>Address:</strong> {{ it.address }}</p><p><strong>Opening Hours:</strong><br>{{ it.hours[0] }}<br>{{ it.hours[1] }}</p></div>{% endif %}
+    </details>
   </article>
   {% endfor %}
-  <section class="compare"><h2>{{ L.title }} compared</h2>
-  <div class="table-wrap"><table><thead><tr><th>Name</th><th>Area</th><th>Known for</th>{% if L.show_prices %}<th>Prices listed</th><th>Time needed</th>{% endif %}</tr></thead><tbody>
+  </div>
+  <div class="folds">
+  {% call parts.fold('short-answer', 'The short answer', 'All ten in one paragraph') %}<div class="prose"><p>{{ L.answer }}</p></div>{% endcall %}
+  {% call parts.fold('compare', 'Compare all ten', 'Areas and specialities side by side') %}<div class="table-wrap"><table><thead><tr><th>Name</th><th>Area</th><th>Known for</th>{% if L.show_prices %}<th>Prices listed</th><th>Time needed</th>{% endif %}</tr></thead><tbody>
   {% for it in L['items'] %}<tr><td><a href="#{{ it.id }}">{{ it.name }}</a></td><td>{{ it.area }}</td><td>{{ it.headline or it.highlights[2] }}</td>{% if L.show_prices %}<td>{{ it.price or 'Ask the shop' }}</td><td>{{ it.turnaround or 'Ask the shop' }}</td>{% endif %}</tr>{% endfor %}
-  </tbody></table></div></section>
-  <section class="prose questions"><h2>Common questions</h2>{% for q in L.faq %}<h3>{{ q.q }}</h3><p>{{ q.a }}</p>{% endfor %}</section>
+  </tbody></table></div>{% endcall %}
+  {% call parts.fold('questions', 'Common questions', L.faq | length ~ ' answers') %}<div class="prose">{% for q in L.faq %}<h3>{{ q.q }}</h3><p>{{ q.a }}</p>{% endfor %}</div>{% endcall %}
+  </div>
 </div>
 <section class="wrap block"><h2>Read before you go</h2><div class="grid three">
 {% for a in articles if not a.archived and not a.partner and (a.city == city.key and (a.section == L.section or city.key != "bangkok") or a.city == "thailand" and city.key != "bangkok") %}{% if loop.index <= 3 %}{{ parts.card(a) }}{% endif %}{% endfor %}

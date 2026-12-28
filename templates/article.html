@@ -21,8 +21,8 @@
       {% for q in a.faq %}<h3>{{ q.q }}</h3><p>{{ q.a }}</p>{% endfor %}
       {% endif %}
       {% if a.sources %}
-      <section class="sources"><h2>Where we checked</h2><ul>{% for s in a.sources %}<li><a href="{{ s.url }}" target="_blank" rel="noopener">{{ s.title }}</a></li>{% endfor %}</ul>
-      <p>Prices and hours change. Spotted a mistake? <a href="mailto:{{ site.email }}?subject=Correction">Tell us</a> and we will fix it.</p></section>
+      <details class="sources"><summary>Where we checked: {{ a.sources | length }} sources</summary><ul>{% for s in a.sources %}<li><a href="{{ s.url }}" target="_blank" rel="noopener">{{ s.title }}</a></li>{% endfor %}</ul>
+      <p>Prices and hours change. Spotted a mistake? <a href="mailto:{{ site.email }}?subject=Correction">Tell us</a> and we will fix it.</p></details>
       {% endif %}
     </div>
     <aside class="side">

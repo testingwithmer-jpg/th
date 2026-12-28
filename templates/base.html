@@ -90,11 +90,11 @@
       <p>Travel guides to {{ city.name ~ " and the rest of Thailand" if city else "cities and islands across Thailand" }}.</p>
       <p><a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
     </div>
-    <nav aria-label="Guides">
+    <nav aria-label="Guides" class="foot-guides">
       {% if city and city.key == 'bangkok' %}{% for key, s in live.items() %}<a href="{{ section_url(key) }}">{{ s.title }}</a>{% endfor %}
       {% else %}{% for c in cities.values() %}<a href="{{ c.url }}">{{ c.name }}</a>{% endfor %}{% endif %}
     </nav>
-    <nav aria-label="Lists">
+    <nav aria-label="Lists" class="foot-lists">
       <a href="/lists.html">All Top 10 lists</a>
       {% for L in lists.values() if not city or L.city_key == city.key %}<a href="/{{ L.url }}">{{ L.title }}</a>{% endfor %}
       <a href="/search.html">Search</a>

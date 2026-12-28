@@ -30,6 +30,7 @@
     <h2>Pick a month, then a place</h2>
     <div class="months" role="group" aria-label="Month">{% for m in MONTHS %}<button type="button" data-month="{{ loop.index }}" aria-label="{{ m }}" aria-pressed="{{ 'true' if loop.index == this_month else 'false' }}">{{ m[:3] }}</button>{% endfor %}</div>
     <p class="key"><span class="good">Go</span><span class="mixed">Mixed weather</span><span class="poor">Avoid</span></p>
+    <ul class="chips">{% for c in cities.values() %}<li><a href="{{ c.url }}" data-pin="{{ c.key }}" class="{{ c.by_month[this_month].level }}{% if loop.first %} on{% endif %}">{{ c.name }}</a></li>{% endfor %}</ul>
     <div class="atlas-cards" aria-live="polite">{% for c in cities.values() %}{% set s = c.by_month[this_month] %}<a href="{{ c.url }}" data-card="{{ c.key }}"{% if loop.first %} class="on"{% endif %}><div class="shot">{% if not loop.first %}<template>{% endif %}{{ img(c.hero, c.alt, '(max-width: 900px) 90vw, 45vw') }}{% if not loop.first %}</template>{% endif %}</div><h3>{{ c.name }}<span class="lv {{ s.level }}">{{ LEVELS[s.level] }}</span></h3><p>{{ s.text }}</p><dl>{% for f in c.facts[:3] %}<div><dt>{{ f.label }}</dt><dd><b>{{ f.value }}</b> {{ f.note }}</dd></div>{% endfor %}</dl></a>{% endfor %}</div>
   </div>
 </div></section>
@@ -39,16 +40,10 @@
 </section>
 <section class="ranks"><div class="wrap">
   <div class="ranks-head"><h2>Top 10 lists</h2><p>Choose a name for photographs, directions and contact details.</p></div>
-  <div class="rank-rail">{% for L in lists.values() %}
-    <article class="rank-panel" data-ranks>
-      <div class="shot" aria-hidden="true">{% for it in L['items'] %}<div{% if loop.first %} class="on"{% endif %}>{% if not loop.first %}<template>{% endif %}{% if it.photos %}{{ img(it.photos[0].file, '', '(max-width: 900px) 84vw, 32vw') }}{% elif it.area_photo %}{{ img(it.area_photo, '', '(max-width: 900px) 84vw, 32vw') }}{% endif %}{% if not loop.first %}</template>{% endif %}</div>{% endfor %}</div>
-      <h3><a href="/{{ L.url }}">{{ L.topic }}<span>{{ L.city }}</span></a></h3>
-      <ol>{% for it in L['items'] %}<li><a href="/{{ L.url }}#{{ it.id }}"{% if loop.first %} class="on"{% endif %}><i>{{ it.rank }}</i>{{ it.name }}</a></li>{% endfor %}</ol>
-    </article>{% endfor %}
-  </div>
+  <div class="rank-rail">{% for L in lists.values() %}{{ parts.rank_panel(L) }}{% endfor %}</div>
 </div></section>
 <section class="wrap block">
   <h2>Plan it properly</h2>
-  <div class="mosaic">{% for a in spread[4:9] %}{{ parts.card(a, '(max-width: 700px) 100vw, 50vw') }}{% endfor %}</div>
+  <div class="mosaic" data-more="3">{% for a in spread[4:9] %}{{ parts.card(a, '(max-width: 700px) 100vw, 50vw') }}{% endfor %}</div>
 </section>
 {% endblock %}

@@ -1,3 +1,4 @@
+{% import 'parts.html' as parts with context %}
 {% macro cover(c, eager=False) %}
 <picture><source media="(max-aspect-ratio: 3/4)" srcset="{{ pic('photos/hero-' ~ c.key ~ '-tall.jpg').srcset }}" sizes="62svh">{{ img('photos/hero-' ~ c.key ~ '.jpg', c.cover_alt, 'max(100vw, 152svh)', eager=eager) }}</picture>
 {% endmacro %}
@@ -29,41 +30,33 @@
 {% endmacro %}
 
 {% macro food(c) %}
-<section class="menu-board" id="food"><div class="wrap{% if c.food.photo is defined %} with-photo{% endif %}">
+{% call parts.fold('food', c.food.title, 'What to order') %}<div class="menu-board{% if c.food.photo is defined %} with-photo{% endif %}">
   {% if c.food.photo is defined %}<div class="shot">{{ img('photos/' ~ c.food.photo, c.food.alt, '(max-width: 900px) 100vw, 40vw') }}</div>{% endif %}
-  <div>
-    <h2>{{ c.food.title }}</h2>
-    <ul>{% for f in c.food['items'] %}<li><b>{{ f.name }}</b><i></i><span class="price">{{ f.price }}</span><span class="what">{{ f.what }}</span></li>{% endfor %}</ul>
-    <a class="button" href="/stories/{{ c.food.link }}.html">Read the local guide</a>
-  </div>
-</div></section>
+  <div><ul>{% for f in c.food['items'] %}<li><b>{{ f.name }}</b><i></i><span class="price">{{ f.price }}</span><span class="what">{{ f.what }}</span></li>{% endfor %}</ul>
+  <a class="button" href="/stories/{{ c.food.link }}.html">Read the local guide</a></div>
+</div>{% endcall %}
 {% endmacro %}
 
 {% macro plan(c) %}
-<section class="wrap block" id="plan">
-  <h2>Three days in {{ c.name }}</h2>
-  <ol class="days">{% for d in c.plan %}<li><span class="day">Day {{ loop.index }}</span><h3>{{ d.title }}</h3><p>{{ d.text }}</p></li>{% endfor %}</ol>
-</section>
+{% call parts.fold('plan', 'Three days in ' ~ c.name, c.plan | map(attribute='title') | join(', '), True) %}<ol class="days">{% for d in c.plan %}<li><span class="day">Day {{ loop.index }}</span><h3>{{ d.title }}</h3><p>{{ d.text }}</p></li>{% endfor %}</ol>{% endcall %}
 {% endmacro %}
 
 {% macro season(c) %}
-<section class="tinted season" id="season"><div class="wrap">
-  <h2>When to go to {{ c.name }}</h2>
+{% call parts.fold('season', 'When to go', 'Month by month, and 2027 festival dates') %}<div class="season">
   <ol class="year">{% for m in MONTHS %}{% set s = c.by_month[loop.index] %}<li class="{{ s.level }}" data-month="{{ loop.index }}"><b>{{ m[:3] }}</b><span>{{ LEVELS[s.level] }}</span></li>{% endfor %}</ol>
   <div class="season-cols">
     <div><h3>Month by month</h3><dl class="why">{% for s in c.season %}<div class="{{ s.level }}"><dt>{{ MONTHS[s.months[0] - 1] }}{% if s.months | length > 1 %}{% if s.months | length == 2 %} and {% else %} to {% endif %}{{ MONTHS[s.months[-1] - 1] }}{% endif %}</dt><dd>{{ s.text }}</dd></div>{% endfor %}</dl></div>
     <div><h3>Dates to know</h3><dl class="dates">{% for r in calendar_for(c.key) %}<div><dt>{{ r.when }}</dt><dd><b>{{ r.name }}.</b> {{ r.text }}</dd></div>{% endfor %}</dl><p class="more"><a href="/stories/thailand-festivals-2027.html">All festival dates for 2027</a></p></div>
   </div>
-</div></section>
+</div>{% endcall %}
 {% endmacro %}
 
 {% macro fares(c) %}
-<section class="fares" id="fares"><div class="wrap">
-  <h2>What it costs to get around</h2>
+{% call parts.fold('fares', 'What it costs to get around', 'Buses, boats, trains and taxis') %}<div class="fares">
   <table><thead><tr><th scope="col">Trip</th><th scope="col">How</th><th scope="col">Price</th></tr></thead>
   <tbody>{% for f in c.fares %}<tr><td>{{ f.trip }}</td><td>{{ f.how }}</td><td>{{ f.price }}</td></tr>{% endfor %}</tbody></table>
   <p>Prices checked in December 2026. <a href="/stories/{{ c.key }}-first-time-guide.html">See routes and times</a></p>
-</div></section>
+</div>{% endcall %}
 {% endmacro %}
 
 {% macro onward(c) %}
