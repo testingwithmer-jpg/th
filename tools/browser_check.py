@@ -11,6 +11,7 @@ srv = http.server.ThreadingHTTPServer(("127.0.0.1", 8199), functools.partial(Qui
 threading.Thread(target=srv.serve_forever, daemon=True).start()
 pages = ["/"] + sorted("/" + p.parent.name + "/" for p in root.glob("*/index.html") if p.parent.name not in ("sections", "stories", "places", "businesses", "hotels", "guides")) + sorted("/" + str(p.relative_to(root)) for d in ("sections", "stories", "places", "businesses", "hotels", ".")
                        for p in (root / d).glob("*.html") if p.name != "index.html")
+pages = [u for u in pages if 'http-equiv="refresh"' not in (root / (u.lstrip("/") + ("index.html" if u.endswith("/") else ""))).read_text(encoding="utf-8")]
 JS = """async () => {
   document.querySelectorAll('img').forEach(i => i.loading = 'eager');
   await Promise.all([...document.images].filter(i => i.src && !i.complete).map(i => new Promise(r => { i.onload = i.onerror = r; setTimeout(r, 8000); })));
