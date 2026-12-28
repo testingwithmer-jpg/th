@@ -209,11 +209,16 @@ items:
     primary: true
 - name: Kata Universal Collection
   id: kata-universal-collection
-  area_photo: photos/phuket-kata-6.jpg
   area: Kata Beach
   category: Tailor, Kata Beach
   location: Kata Palace Hotel, Kata Beach, Karon, Phuket 83100
-  photos: []
+  photos:
+  - file: kata universal 1.webp
+    alt: Kata Universal Collection shopfront in Kata, Phuket, by day
+  - file: kata universal 2.webp
+    alt: Suits and dresses in the lit window at Kata Universal Collection
+  - file: kata universal 3.webp
+    alt: Navy pinstripe suit worn inside Kata Universal Collection
   headline: Suits and Shirts at Kata Palace
   text: Kata Universal Collection is a suit shop at the Kata Palace Hotel in Kata Beach. It makes custom suits,
     jackets and shirts.
