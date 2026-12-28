@@ -22,7 +22,7 @@ JS = """async () => {
     if (!i.naturalWidth) out.push('missing ' + i.src);
     else if (i.offsetParent && (b.width < 20 || b.height < 20)) out.push('collapsed ' + i.src);
   }
-  if (getComputedStyle(document.querySelector('.site-head')).backgroundColor === 'rgba(0, 0, 0, 0)') out.push('styles did not load');
+  if (getComputedStyle(document.querySelector('.site-foot')).backgroundColor === 'rgba(0, 0, 0, 0)') out.push('styles did not load');
   if (!document.fonts.check('600 20px Kanit')) out.push('font missing');
   for (const e of document.querySelectorAll('h1,h2,h3:not(.sr),h4,.button,.actions a,.points li,.tiles span')) if (e.offsetParent && e.scrollWidth > e.clientWidth + 2 && getComputedStyle(e).display !== 'inline') out.push('text cut: ' + e.textContent.trim().slice(0, 40));
   // Anything tappable on a front page must be big enough for a thumb.
