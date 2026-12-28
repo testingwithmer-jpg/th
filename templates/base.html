@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{{ title }}{% if url != '/' %} | {{ site.name }}{% endif %}</title>
+<title>{{ title }}{% if url != '/' and title | length <= 48 and site.name not in title %} | {{ site.name }}{% endif %}</title>
 <meta name="description" content="{{ description }}">
 {% if index %}
 <link rel="canonical" href="{{ domain }}{{ url }}">
@@ -21,6 +21,8 @@
 <meta name="twitter:card" content="summary_large_image">
 {% endif %}
 <meta name="theme-color" content="{{ city.colours.deep if city else '#16205a' }}">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/icon-96.png" type="image/png" sizes="96x96">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/icon-180.png">
 <link rel="alternate" type="application/rss+xml" title="{{ site.name }}" href="/feed.xml">

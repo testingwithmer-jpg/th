@@ -413,7 +413,7 @@ def main():
     # The front page takes the newest article from each city in turn, so that no city fills it.
     piles = [[a for a in fresh if a["city"] == k] for k in ["thailand", *CITIES]]
     spread = [p[i] for i in range(3) for p in piles if len(p) > i][:9]
-    write("/", "home.html", newest, title=f"{SITE['name']}: Bangkok and Thailand travel guide", description=SITE["description"],
+    write("/", "home.html", newest, title=f"{SITE['name']}: Bangkok guide and Thailand travel guide", description=SITE["description"],
           spread=spread, og_image=bkk["hero"], ld=ld(ORG, {
               "@type": "WebSite", "@id": DOMAIN + "/#website", "name": SITE["name"], "alternateName": ["BKK Guide", "thebkkguide.com"],
               "url": DOMAIN + "/", "publisher": {"@id": ORG["@id"]}, "inLanguage": "en",
