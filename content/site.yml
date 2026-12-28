@@ -16,6 +16,9 @@ adsense: ""
 # Bing and other search engines are told about new pages with this key.
 indexnow_key: 7c1f0b9e4a5d4d2f9b36e8a2c50d7f41
 
+# Change this date when you edit the About, Editorial policy or For businesses page, so that search engines look again.
+pages_updated: '2026-12-28'
+
 sections:
   travel-tips:
     title: Plan your trip

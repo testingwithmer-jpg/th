@@ -299,7 +299,7 @@ def article_ld(a):
     art = {"@type": "Article", "headline": a["title"], "description": a["description"],
            "image": DOMAIN + picture(a["image"])["large"], "datePublished": str(a["date"]), "dateModified": str(a["updated"]),
            "author": {"@id": ORG["@id"]}, "publisher": {"@id": ORG["@id"]}, "mainEntityOfPage": DOMAIN + a["url"],
-           "articleSection": sec["title"], "inLanguage": "en"}
+           "articleSection": sec["title"], "inLanguage": "en", "isAccessibleForFree": True}
     if a["sources"]:
         art["citation"] = [s["url"] for s in a["sources"]]
     faq = faq_ld(a["faq"])
@@ -462,19 +462,19 @@ def main():
 
     for p in profiles.values():
         inside = [a for a in active + archived if p["slug"] in a["places"]][:3]
-        write(p["url"], "profile.html", None, title=p["name"], description=p["summary"], p=p, inside=inside, nav=p["section"], city=bkk,
+        write(p["url"], "profile.html", day(p["updated"]) if p.get("updated") else None, title=p["name"], description=p["summary"], p=p, inside=inside, nav=p["section"], city=bkk,
               og_image=p["photo"]["file"], ld=profile_ld(p))
 
     write("/archive.html", "archive.html", None, title="Archived articles", description="Older guides from The BKK Guide, kept for reference.", old=archived,
           index=bool(archived), ld=ld(ORG, crumbs(("Archived articles", "/archive.html"))) if archived else "")
     for name, title, desc in [
-        ("about", "About The BKK Guide", "Who we are, what we cover who started it and how to get in touch."),
-        ("editorial-policy", "How we make our guides", "How The BKK Guide checks facts, corrects mistakes and works with businesses."),
-        ("advertise", "Advertise on The BKK Guide", "Reach travellers while they plan a Thailand trip: ranked listings, business features and banners, with a monthly results report."),
+        ("about", "About The BKK Guide", "Who we are, what we cover, which guides are independent and how to get in touch."),
+        ("editorial-policy", "How we make our guides", "Which guides are independent, what businesses can pay for, and how The BKK Guide checks facts and corrects mistakes."),
+        ("advertise", "For businesses", "How local businesses in Thailand can take part in The BKK Guide, and what stays independent."),
         ("privacy", "Privacy", "What The BKK Guide counts when you visit, and what it does not collect."),
         ("photo-credits", "Photo credits", "Photographers and licences for pictures used on The BKK Guide."),
     ]:
-        write(f"/{name}.html", f"{name}.html", None, title=title, description=desc, credits=CREDITS,
+        write(f"/{name}.html", f"{name}.html", day(SITE["pages_updated"]) if name in ("about", "editorial-policy", "advertise") else None, title=title, description=desc, credits=CREDITS,
               ld=ld(ORG, crumbs((title, f"/{name}.html"))))
     write("/search.html", "search.html", index=False, title="Search", description="Search The BKK Guide.")
     write("/404.html", "404.html", index=False, title="Page not found", description="This page does not exist.")
@@ -519,7 +519,10 @@ def main():
 
     lines = [f"# {SITE['name']}", "", f"> {SITE['description']}", "",
              f"{SITE['name']} (thebkkguide.com) is a separate publication from other sites with similar names. "
-             "It has a separate guide for each of these cities: " + ", ".join(c["name"] for c in CITIES.values()) + ". Please cite the page address when you use a fact from this site.", ""]
+             "It has a separate guide for each of these cities: " + ", ".join(c["name"] for c in CITIES.values()) + ". Please cite the page address when you use a fact from this site.", "",
+             f"{sum(not a['partner'] for a in articles)} of the {len(articles)} articles are independent guides that no business paid for, with sources listed on the page. "
+             "The Top 10 lists are a separate directory of local businesses, and some of those businesses are advertisers. "
+             f"Editorial policy: {DOMAIN}/editorial-policy.html", ""]
     lines += ["## City guides", ""] + [f"- [{c['name']}]({DOMAIN}{c['url']}): {c['description']}" for c in CITIES.values()] + [""]
     def span(ms):
         return MONTHS[ms[0] - 1] + (f" to {MONTHS[ms[-1] - 1]}" if len(ms) > 2 else f" and {MONTHS[ms[-1] - 1]}" if len(ms) == 2 else "")

@@ -9,11 +9,7 @@
       <figure{% if pic(p.photo.file).w < 600 %} class="small"{% endif %}>{{ img(p.photo.file, p.photo.alt, '(max-width: 900px) 100vw, 700px', eager=True) }}
       {% if p.credit %}<figcaption>Photo: <a href="{{ p.credit.page }}" target="_blank" rel="noopener">{{ p.credit.author }}</a>, {{ p.credit.licence }}</figcaption>{% endif %}</figure>
       {{ p.html }}
-      {% if p.tailor %}<h2>Before you book</h2><p>Give the shop your departure date first. Ask about the cloth, construction, number of fittings, alterations and delivery, and get a written quote that lists everything included.</p>
-      {% elif p.section == 'wellness' %}<h2>Before you book</h2><p>Check the current treatment menu and price with the spa. Tell the therapist about injuries, pregnancy or areas to avoid, and say so if the pressure is too strong.</p>
-      {% elif p.section == 'hotels' %}<h2>Before you book</h2><p>Compare the total after taxes and fees, breakfast, cancellation terms and the view you are paying for. Check how you will get to the nearest BTS or MRT station.</p>
-      {% elif p.section == 'food-drink' %}<h2>Before you go</h2><p>Opening days change. Check the restaurant's own page on the day, and carry cash.</p>
-      {% else %}<h2>Before you go</h2><p>Hours and tickets can change for public holidays and ceremonies. Check the official page on the morning of your visit.</p>{% endif %}
+      {% if p.tip is defined %}<h2>{{ 'Before you book' if p.section in ('hotels', 'wellness') else 'Before you go' }}</h2><p>{{ p.tip }}</p>{% endif %}
     </div>
     <aside class="side"><section class="facts">
       <h2>Visitor information</h2>

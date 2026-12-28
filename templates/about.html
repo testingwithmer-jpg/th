@@ -3,7 +3,10 @@
 <div class="wrap prose page">
 <h1>About The BKK Guide</h1>
 <p>The BKK Guide helps people plan a trip to Thailand. We started with Bangkok and now have a separate guide for {% for c in cities.values() if c.key != "bangkok" %}<a href="{{ c.url }}">{{ c.name }}</a>{% if loop.revindex == 2 %} and {% elif not loop.last %}, {% endif %}{% endfor %}. We cover the things you need to settle before you fly, such as entry rules, airport transfers and train fares, and the things you came for: temples, food, markets, tailors, massage and good neighbourhoods to walk around.</p>
-<p>We publish a new article for each city every week and go back to older ones when prices or rules change. Each guide shows when it was last updated and, where we checked facts, a list of sources.</p>
+<p>We go back to older guides when prices or rules change. Each guide shows when it was last updated and, where we checked facts, a list of sources.</p>
+<h2>Independent guides</h2>
+<p>{{ articles | rejectattr('partner') | list | length }} of our {{ articles | length }} articles are independent. No business paid for them. They are free to read, and you do not need an account.</p>
+<p>The site also has Top 10 lists of shops and restaurants, and some of the businesses on those are advertisers. That is how we pay for the guides. Our <a href="/editorial-policy.html">editorial policy</a> explains how we keep the two apart.</p>
 <h2>About the founder</h2>
 <p>The BKK Guide was started by a Malaysian-American expatriate living in Bangkok. It grew from an interest in the city and its food, shopping and hospitality, and a wish to make good places in Thailand easier to find.</p>
 <h2>Not the same as other Bangkok guides</h2>

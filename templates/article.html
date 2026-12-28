@@ -6,7 +6,7 @@
   <header>
     <h1>{{ a.title }}</h1>
     <p class="standfirst">{{ a.description }}</p>
-    <p class="dates">By {{ a.author or site.byline }}. {% if a.updated != a.date %}Updated {{ a.updated | nice_date }}{% else %}Published {{ a.date | nice_date }}{% endif %}</p>
+    <p class="dates">By {{ a.author or site.byline }}. {% if a.updated != a.date %}Updated {{ a.updated | nice_date }}{% else %}Published {{ a.date | nice_date }}{% endif %}{% if not a.partner %}. <a href="/editorial-policy.html#independent">Independent guide, not sponsored</a>{% endif %}</p>
   </header>
   {% if a.archived %}<p class="archived">This guide is in our archive. Prices, hours and rules may have changed since {{ a.updated | nice_date }}.</p>{% endif %}
   <figure class="hero">{{ img(a.image, a.image_alt, '(max-width: 1200px) 100vw, 1160px', eager=True) }}
