@@ -47,3 +47,11 @@ If a topic is already covered, take the next one. Recheck every festival date ag
 ## Monthly search check
 
 On the first Thursday of each month, use six of your web searches for these, one each: `best tailors in Bangkok`, `how much does a suit cost in Bangkok`, `Indian restaurants near Khao San Road`, `Thailand visa free 30 days TDAC`, `Bangkok airport to city`, `The BKK Guide`. Add a dated row to `GROWTH.md` saying if thebkkguide.com appeared and which kinds of page came first. If a guide is missing something the leading pages answer, add it to that guide, with a source, before you write the new article. Report the result in your closing message.
+
+
+## City boards
+
+- Seasons, sights, food, day plans and fares are in `content/city-boards.yml`. When an article finds a new price, change it there too, and in the first-time guide.
+- Festival and closure dates are in `content/calendar.yml`. Rows leave the site after their end date. Add the next year's dates each autumn.
+- City videos are in `assets/video`. `tools/make_loop.py` makes them from footage and photographs, and lists the shots for each city. Credit every source in `content/photo-credits.yml`.
+- The front page picks its articles by itself, one city at a time.

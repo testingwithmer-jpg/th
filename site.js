@@ -15,11 +15,65 @@
   const here = document.body.dataset.city, last = $(".last");
   if (here) memory.set(here);
   if (last) {
-    const door = memory.get() && $(`.doors a[href="/${CSS.escape(memory.get())}/"]`);
-    if (door) { const a = $("a", last); a.href = door.getAttribute("href"); a.textContent = "Back to " + $("h2", door).textContent; last.hidden = false; }
+    const door = memory.get() && $(`.names a[href="/${CSS.escape(memory.get())}/"]`);
+    if (door) { const a = $("a", last); a.href = door.getAttribute("href"); a.textContent = "Back to " + door.dataset.name; last.hidden = false; }
   }
   const tab = $(".citybar [aria-current]");
   if (tab) tab.parentElement.scrollLeft = tab.offsetLeft - 40;
+
+  // City videos. Nothing downloads until the picture is on screen, and people who save data or avoid motion keep the photo.
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches, saver = navigator.connection?.saveData;
+  const pause = $(".pause");
+  let stopped = calm || saver;
+  const play = box => {
+    let v = $("video", box);
+    if (stopped) return;
+    if (!v) {
+      v = document.createElement("video");
+      v.muted = v.loop = v.playsInline = true;
+      v.setAttribute("aria-hidden", "true");
+      v.tabIndex = -1;
+      v.src = box.dataset.loop + (innerWidth <= 800 ? "-small" : "") + ".mp4?v=" + box.dataset.v;
+      v.addEventListener("playing", () => v.classList.add("ready"), { once: true });
+      box.append(v);
+    }
+    v.play().catch(() => {});
+  };
+  const hush = box => $("video", box)?.pause();
+  const board = $(".board"), stage = $(".stage .loop");
+  let resume = () => {}, halt = () => {};
+  if (stage) { resume = () => play(stage); halt = () => hush(stage); }
+  if (board) {
+    const names = $$(".names a"), layers = $$(".layer");
+    let at = 0, timer = null, held = false;
+    const show = i => {
+      at = i;
+      names.forEach((n, k) => n.classList.toggle("on", k === i));
+      layers.forEach((l, k) => { l.classList.toggle("on", k === i); if (k === i) play($(".loop", l)); else setTimeout(() => { if (at !== k) hush($(".loop", l)); }, 700); });
+    };
+    const turn = () => { clearInterval(timer); if (!stopped) timer = setInterval(() => { if (!held) show((at + 1) % names.length); }, 6000); };
+    names.forEach((n, i) => {
+      n.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") { held = true; show(i); } });
+      n.addEventListener("focus", () => { held = true; show(i); });
+      n.addEventListener("blur", () => { held = false; });
+    });
+    $(".names").addEventListener("pointerleave", () => { held = false; turn(); });
+    resume = () => { play($(".loop", layers[at])); turn(); };
+    halt = () => { clearInterval(timer); layers.forEach(l => hush($(".loop", l))); };
+  }
+  const screen1 = board || $(".stage");
+  if (screen1) {
+    new IntersectionObserver(([e]) => e.isIntersecting ? resume() : halt()).observe(screen1);
+    const label = () => { pause.hidden = false; pause.classList.toggle("off", stopped); $("span", pause).textContent = stopped ? "Play video" : "Pause video"; };
+    label();
+    pause.addEventListener("click", () => { stopped = !stopped; label(); stopped ? halt() : resume(); });
+  }
+
+  // Month planner, opened at the visitor's own month
+  const months = $$(".months button"), now = String(new Date().getMonth() + 1);
+  const pick = m => { months.forEach(b => b.setAttribute("aria-pressed", b.dataset.month === m)); $$(".month").forEach(d => { d.hidden = d.dataset.month !== m; }); };
+  if (months.length) { pick(now); months.forEach(b => b.addEventListener("click", () => pick(b.dataset.month))); }
+  $(`.year [data-month="${now}"]`)?.classList.add("now");
 
   // Back returns to the page the visitor came from on this site, or to the section if they arrived from elsewhere.
   const back = $(".back");

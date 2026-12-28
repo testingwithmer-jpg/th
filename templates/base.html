@@ -29,6 +29,8 @@
 {% if site.adsense and url != '/reports.html' %}
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={{ site.adsense }}" crossorigin="anonymous"></script>
 {% endif %}
+{% if url == "/" or (city and url == city.url) %}<link rel="preload" href="/fonts/chonburi-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+{% endif %}
 {% if city %}<style>{{ city_css(city) }}</style>{% endif %}
 {{ ld }}
 </head>
@@ -49,8 +51,11 @@
       {{ item('overview', city.url, city.name ~ ' guide') }}
       {{ item('guides', city.url ~ '#guides', 'Articles') }}
       {% for L in lists.values() if L.city_key == city.key %}<a href="/{{ L.url }}"{% if url == '/' ~ L.url %} aria-current="page"{% endif %}>Top 10 {{ L.topic | lower }}</a>{% endfor %}
+      <a href="{{ city.url }}#sights">What to see</a>
+      <a href="{{ city.url }}#plan">3-day plan</a>
+      <a href="{{ city.url }}#season">When to go</a>
+      <a href="{{ city.url }}#fares">Fares</a>
       <a href="{{ city.url }}#areas">Where to stay</a>
-      <a href="{{ city.url }}#questions">Questions</a>
       <a href="/stories/thailand-entry-rules-visa-tdac.html">Entry rules</a>
       {% else %}
       {{ item('travel-tips', section_url('travel-tips'), 'Plan your trip') }}

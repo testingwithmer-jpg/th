@@ -102,8 +102,7 @@ photos/airport.jpg:
   page: https://commons.wikimedia.org/wiki/File:Suvarnabhumi_Airport_Terminal_E_interior_at_dusk.jpg
 photos/airport-hall.jpg:
   subject: Suvarnabhumi Airport interior
-  author: Supanut Arunoprayote
-    images, but pleas
+  author: Supanut Arunoprayote images, but pleas
   licence: CC BY 4.0
   licence_url: https://creativecommons.org/licenses/by/4.0
   page: https://commons.wikimedia.org/wiki/File:Suvarnabhumi_Airport_Terminal_C_interior_(I).jpg
@@ -227,3 +226,261 @@ photos/hua-hin-beach.jpg:
   licence: CC0
   licence_url: http://creativecommons.org/publicdomain/zero/1.0/deed.en
   page: https://commons.wikimedia.org/wiki/File:02_Hua_Hin_Beach.jpg
+photos/see-phuket-buddha.jpg:
+  subject: Big Buddha, Phuket
+  author: Subhrajyoti07
+  licence: CC BY-SA 4.0
+  licence_url: https://creativecommons.org/licenses/by-sa/4.0
+  page: https://commons.wikimedia.org/wiki/File:The_Big_Buddha,_Phuket.jpg
+photos/see-phuket-james-bond.jpg:
+  subject: Khao Phing Kan, Phang Nga Bay
+  author: Diego Delso
+  licence: CC BY-SA 3.0
+  licence_url: https://creativecommons.org/licenses/by-sa/3.0
+  page: https://commons.wikimedia.org/wiki/File:Isla_Tapu,_Phuket,_Tailandia,_2013-08-20,_DD_36.JPG
+photos/see-phuket-boat.jpg:
+  subject: Tour boat in Phang Nga Bay
+  author: Yap Chin Kuan bergeryap87
+  licence: CC0
+  licence_url: http://creativecommons.org/publicdomain/zero/1.0/deed.en
+  page: https://commons.wikimedia.org/wiki/File:Boat_cruise_in_Phang-nga_(Unsplash).jpg
+photos/see-phuket-hills.jpg:
+  subject: Big Buddha and Chalong Bay from the air
+  author: Roma Neus
+  licence: CC BY 3.0
+  licence_url: https://creativecommons.org/licenses/by/3.0
+  page: https://commons.wikimedia.org/wiki/File:%22Big_Budda%22_Phuket_2014_february_-_panoramio_(1).jpg
+photos/see-samui-plai-laem.jpg:
+  subject: Wat Plai Laem, Koh Samui
+  author: Ozkartman
+  licence: CC BY-SA 4.0
+  licence_url: https://creativecommons.org/licenses/by-sa/4.0
+  page: https://commons.wikimedia.org/wiki/File:Wat_Plai_Laem,_Koh_Samui,_Thailand.jpg
+photos/see-samui-lake.jpg:
+  subject: Lake at Wat Plai Laem, Koh Samui
+  author: Christophe95
+  licence: CC BY-SA 4.0
+  licence_url: https://creativecommons.org/licenses/by-sa/4.0
+  page: https://commons.wikimedia.org/wiki/File:Wat_Plai_Laem_03.jpg
+photos/see-samui-ang-thong.jpg:
+  subject: Ang Thong marine park
+  author: Vyacheslav Argenberg
+  licence: CC BY 4.0
+  licence_url: https://creativecommons.org/licenses/by/4.0
+  page: https://commons.wikimedia.org/wiki/File:Mu_Ko_Ang_Thong,_Islands_in_the_sea_2,_Thailand.jpg
+photos/see-samui-hin-ta.jpg:
+  subject: Hin Ta Hin Yai, Koh Samui
+  author: Balou46
+  licence: CC BY-SA 3.0
+  licence_url: https://creativecommons.org/licenses/by-sa/3.0
+  page: https://commons.wikimedia.org/wiki/File:TH-ko-samui-hin-ta-hin-yai-02.jpg
+photos/see-samui-na-muang.jpg:
+  subject: Na Muang waterfall, Koh Samui
+  author: Koudkeu
+  licence: CC BY-SA 4.0
+  licence_url: https://creativecommons.org/licenses/by-sa/4.0
+  page: https://commons.wikimedia.org/wiki/File:Namuang_waterfall_2.jpg
+photos/see-samui-chaweng.jpg:
+  subject: Chaweng, Koh Samui
+  author: zoomion.ch
+  licence: CC BY-SA 3.0
+  licence_url: https://creativecommons.org/licenses/by-sa/3.0
+  page: https://commons.wikimedia.org/wiki/File:Koh_Samui_Chaweng_Beach_-_panoramio.jpg
+photos/see-pattaya-sanctuary.jpg:
+  subject: Sanctuary of Truth, Pattaya
+  author: Hosseinemami1988
+  licence: CC BY-SA 4.0
+  licence_url: https://creativecommons.org/licenses/by-sa/4.0
+  page: https://commons.wikimedia.org/wiki/File:1K1A4573.jpg
+photos/see-pattaya-koh-larn.jpg:
+  subject: Koh Larn
+  author: Joachim Lutz
+  licence: CC BY-SA 4.0
+  licence_url: https://creativecommons.org/licenses/by-sa/4.0
+  page: https://commons.wikimedia.org/wiki/File:2016111804_Koh_Lan.jpg
+photos/see-pattaya-ferry.jpg:
+  subject: Koh Larn ferry
+  author: Ilya Plekhanov
+  licence: CC BY-SA 3.0
+  licence_url: https://creativecommons.org/licenses/by-sa/3.0
+  page: https://commons.wikimedia.org/wiki/File:Pattaya-Koh_Larn_ferry.JPG
+photos/see-pattaya-buddha.jpg:
+  subject: Wat Phra Yai, Pattaya
+  author: Ruslik0
+  licence: CC BY-SA 4.0
+  licence_url: https://creativecommons.org/licenses/by-sa/4.0
+  page: https://commons.wikimedia.org/wiki/File:Wat_Khao_Phra_Yai_(Pattaya)_04.JPG
+photos/see-pattaya-chi-chan.jpg:
+  subject: Khao Chi Chan
+  author: Guido Johannes Joerg (Endimione)
+  licence: CC BY-SA 3.0
+  licence_url: http://creativecommons.org/licenses/by-sa/3.0/
+  page: https://commons.wikimedia.org/wiki/File:Khao_Chinchan.JPG
+photos/see-pattaya-view.jpg:
+  subject: View from Pratumnak Hill
+  author: Ruslik0
+  licence: CC BY-SA 4.0
+  licence_url: https://creativecommons.org/licenses/by-sa/4.0
+  page: https://commons.wikimedia.org/wiki/File:Wat_Khao_Phra_Yai_(Pattaya)_07.JPG
+photos/see-pattaya-jomtien.jpg:
+  subject: Jomtien Beach
+  author: Slyronit
+  licence: CC BY-SA 4.0
+  licence_url: https://creativecommons.org/licenses/by-sa/4.0
+  page: https://commons.wikimedia.org/wiki/File:Jomtien_beach_at_sunset.jpg
+photos/see-pattaya-floating.jpg:
+  subject: Pattaya Floating Market
+  author: Jonashtand
+  licence: CC BY-SA 4.0
+  licence_url: https://creativecommons.org/licenses/by-sa/4.0
+  page: https://commons.wikimedia.org/wiki/File:202307_Pattaya_Floating_Market_02.jpg
+photos/see-chiang-mai-chedi-luang.jpg:
+  subject: Wat Chedi Luang, Chiang Mai
+  author: Vyacheslav Argenberg
+  licence: CC BY 4.0
+  licence_url: https://creativecommons.org/licenses/by/4.0
+  page: https://commons.wikimedia.org/wiki/File:Wat_Chedi_Luang,_Buddhist_temple,_Chiang_Mai,_Thailand.jpg
+photos/see-chiang-mai-lanterns.jpg:
+  subject: Lanterns in Chiang Mai
+  author: Random username 083794703875938
+  licence: CC0
+  licence_url: http://creativecommons.org/publicdomain/zero/1.0/deed.en
+  page: https://commons.wikimedia.org/wiki/File:%E0%B9%82%E0%B8%84%E0%B8%A1%E0%B9%81%E0%B8%82%E0%B8%A7%E0%B8%99%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%95%E0%B8%B9%E0%B8%97%E0%B9%88%E0%B8%B2%E0%B9%81%E0%B8%9E_%E0%B9%91_-_Hanging_lanterns_(khom_khwaen)_at_Tha_Phae_Gate_1.jpg
+photos/see-chiang-mai-umong.jpg:
+  subject: Wat Umong, Chiang Mai
+  author: Supanut Arunoprayote
+  licence: CC BY 4.0
+  licence_url: https://creativecommons.org/licenses/by/4.0
+  page: https://commons.wikimedia.org/wiki/File:Wat_Umong_(II).jpg
+photos/see-chiang-mai-khao-soi.jpg:
+  subject: Khao soi
+  author: Takeaway
+  licence: CC BY-SA 3.0
+  licence_url: https://creativecommons.org/licenses/by-sa/3.0
+  page: https://commons.wikimedia.org/wiki/File:Khao_soi_Chiang_Mai.jpg
+photos/see-chiang-mai-market.jpg:
+  subject: Walking street in Chiang Mai
+  author: Christophe95
+  licence: CC BY-SA 4.0
+  licence_url: https://creativecommons.org/licenses/by-sa/4.0
+  page: https://commons.wikimedia.org/wiki/File:Chiang_Mai_Sunday_Night_Market_1.jpg
+photos/see-chiang-mai-tha-phae.jpg:
+  subject: Tha Phae Gate, Chiang Mai
+  author: Christophe95
+  licence: CC BY-SA 4.0
+  licence_url: https://creativecommons.org/licenses/by-sa/4.0
+  page: https://commons.wikimedia.org/wiki/File:Tha_Phae_Gate_1.jpg
+photos/see-krabi-tiger-cave.jpg:
+  subject: Tiger Cave Temple, Krabi
+  author: Stefan Fussan
+  licence: CC BY-SA 4.0
+  licence_url: https://creativecommons.org/licenses/by-sa/4.0
+  page: https://commons.wikimedia.org/wiki/File:Wat_Tham_Suea_SF0001.jpg
+photos/see-krabi-poda.jpg:
+  subject: Poda Island, Krabi
+  author: Jason Hutchens
+  licence: CC BY 2.0
+  licence_url: https://creativecommons.org/licenses/by/2.0
+  page: https://commons.wikimedia.org/wiki/File:Koh_Poda_20041112.jpg
+photos/see-krabi-longtail.jpg:
+  subject: Longtail boats at Poda Island
+  author: kallerna
+  licence: CC BY-SA 3.0
+  licence_url: https://creativecommons.org/licenses/by-sa/3.0
+  page: https://commons.wikimedia.org/wiki/File:Koh_Poda_16.jpg
+photos/see-krabi-hong.jpg:
+  subject: Hong Islands
+  author: Wolfgang Holzem
+  licence: CC BY-SA 4.0
+  licence_url: https://creativecommons.org/licenses/by-sa/4.0
+  page: https://commons.wikimedia.org/wiki/File:16.Ko_Hong_Island_-_Andaman_Sea_-_Krabi_Province,_Thailand.jpg
+photos/see-krabi-maya.jpg:
+  subject: Maya Bay
+  author: Diego Delso
+  licence: CC BY-SA 3.0
+  licence_url: https://creativecommons.org/licenses/by-sa/3.0
+  page: https://commons.wikimedia.org/wiki/File:Playa_Maya,_Ko_Phi_Phi,_Tailandia,_2013-08-19,_DD_13.JPG
+photos/see-krabi-pool.jpg:
+  subject: Forest near the Emerald Pool, Krabi
+  author: Karelj
+  licence: CC BY-SA 4.0
+  licence_url: https://creativecommons.org/licenses/by-sa/4.0
+  page: https://commons.wikimedia.org/wiki/File:Emerald_pool_park,_Krabi_provicne,_Thailand_2018_4.jpg
+photos/see-hua-hin-cave.jpg:
+  subject: Phraya Nakhon Cave
+  author: BerryJ
+  licence: CC BY-SA 4.0
+  licence_url: https://creativecommons.org/licenses/by-sa/4.0
+  page: https://commons.wikimedia.org/wiki/File:01-%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B8%99%E0%B8%B1%E0%B9%88%E0%B8%87%E0%B8%84%E0%B8%B9%E0%B8%AB%E0%B8%B2%E0%B8%84%E0%B8%A4%E0%B8%AB%E0%B8%B2%E0%B8%AA%E0%B8%99%E0%B9%8C.jpg
+photos/see-hua-hin-pavilion.jpg:
+  subject: Royal pavilion in Phraya Nakhon Cave
+  author: Niels Mickers
+  licence: CC BY 3.0 nl
+  licence_url: https://creativecommons.org/licenses/by/3.0/nl/deed.en
+  page: https://commons.wikimedia.org/wiki/File:Phraya_Nakhon_Cave.jpg
+photos/see-hua-hin-palace.jpg:
+  subject: Mrigadayavan Palace
+  author: Supanut Arunoprayote
+  licence: CC BY 4.0
+  licence_url: https://creativecommons.org/licenses/by/4.0
+  page: https://commons.wikimedia.org/wiki/File:Maruekkhathayawan_(III).jpg
+photos/see-hua-hin-marsh.jpg:
+  subject: Khao Sam Roi Yot
+  author: Cletusfrombkk
+  licence: CC0
+  licence_url: http://creativecommons.org/publicdomain/zero/1.0/deed.en
+  page: https://commons.wikimedia.org/wiki/File:Khao_Sam_Roi_Yot_Water_Lilly.jpg
+photos/see-hua-hin-village.jpg:
+  subject: Fishing village, Khao Sam Roi Yot
+  author: Jérémy Toma
+  licence: CC BY-SA 4.0
+  licence_url: https://creativecommons.org/licenses/by-sa/4.0
+  page: https://commons.wikimedia.org/wiki/File:Village_Bang_Pu,_Khao_Sam_Roi_Yod_national_park.jpg
+photos/see-hua-hin-cicada.jpg:
+  subject: Cicada Market, Hua Hin
+  author: Wutthichai Charoenburi from Bangkok
+  licence: CC BY 2.0
+  licence_url: https://creativecommons.org/licenses/by/2.0
+  page: https://commons.wikimedia.org/wiki/File:Cicada_Hua_Hin_Night_Market.jpg
+photos/see-hua-hin-night-market.jpg:
+  subject: Hua Hin night market
+  author: Slyronit
+  licence: CC BY-SA 4.0
+  licence_url: https://creativecommons.org/licenses/by-sa/4.0
+  page: https://commons.wikimedia.org/wiki/File:Hua_Hin_Night_Market_01.jpg
+photos/see-hua-hin-takiab.jpg:
+  subject: Khao Takiap, Hua Hin
+  author: Athikhun.suw
+  licence: CC BY-SA 4.0
+  licence_url: https://creativecommons.org/licenses/by-sa/4.0
+  page: https://commons.wikimedia.org/wiki/File:Khao_Takiab_2018.jpg
+video/bangkok-1:
+  subject: Wat Arun from the river (video, shortened)
+  author: Nesnad
+  licence: CC BY-SA 4.0
+  licence_url: https://creativecommons.org/licenses/by-sa/4.0
+  page: https://commons.wikimedia.org/wiki/File:Wat_Arun_from_the_river_-_2018_Aug_11.ogv
+video/bangkok-2:
+  subject: Chao Phraya River (video, shortened)
+  author: Deror avi
+  licence: CC BY-SA 4.0
+  licence_url: https://creativecommons.org/licenses/by-sa/4.0
+  page: https://commons.wikimedia.org/wiki/File:Chao_Phraya_River_in_Bangkok_MVI_4931.webm
+video/pattaya-1:
+  subject: Jomtien from the water (video, shortened)
+  author: Don Ramey Logan
+  licence: CC BY-SA 4.0
+  licence_url: https://creativecommons.org/licenses/by-sa/4.0
+  page: https://commons.wikimedia.org/wiki/File:Pattaya_Jomtien_private_beach_at_Birds_and_Bees_resort_in_Pattaya_Thailand_by_Don_Ramey_Logan.webm
+video/krabi-1:
+  subject: Maya Bay lagoon (video, shortened)
+  author: Deror Avi
+  licence: CC BY-SA 3.0
+  licence_url: https://creativecommons.org/licenses/by-sa/3.0
+  page: https://commons.wikimedia.org/wiki/File:Maya_Bay_P1120628.ogv
+video/krabi-2:
+  subject: Railay at sunset (video, shortened)
+  author: deror_avi
+  licence: CC BY-SA 3.0
+  licence_url: https://creativecommons.org/licenses/by-sa/3.0
+  page: https://commons.wikimedia.org/wiki/File:Railay_Beach_P1120784.ogv

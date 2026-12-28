@@ -1,34 +1,35 @@
 {% extends 'base.html' %}
 {% import 'parts.html' as parts with context %}
+{% import 'boards.html' as boards with context %}
 {% block main %}
-<section class="chooser"><div class="wrap">
-  <h1>Where in Thailand are you going?</h1>
-  <p>Choose a city. Each one has its own guide, with fares, areas to stay and local articles.</p>
-  <p class="last" hidden><a class="button light" href="/">Back to your last city</a></p>
-  <ul class="doors">
-    {% for c in cities.values() %}<li><a href="{{ c.url }}" style="--c:{{ c.colours.accent }};--d:{{ c.colours.deep }};--s:{{ c.colours.sun }}" data-click="city/{{ c.key }}/open">
-      <div class="shot">{{ img(c.hero, '', '(max-width: 620px) 50vw, (max-width: 1080px) 33vw, 300px' if loop.index > 1 else '(max-width: 620px) 100vw, 600px', eager=loop.first) }}</div>
-      <div class="door-name"><h2>{{ c.name }}</h2><p>{{ c.line }}</p></div>
-    </a></li>{% endfor %}
-  </ul>
+<section class="board" aria-labelledby="where">
+  <div class="layers">{% for c in cities.values() %}<div class="layer{% if loop.first %} on{% endif %}" data-city="{{ c.key }}">{{ boards.loop(c, loop.first) }}</div>{% endfor %}</div>
+  <div class="wrap">
+    <h1 id="where">Where in Thailand are you going?</h1>
+    <ul class="names">{% for c in cities.values() %}<li><a href="{{ c.url }}"{% if loop.first %} class="on"{% endif %} data-city="{{ c.key }}" data-name="{{ c.name }}" data-click="city/{{ c.key }}/open" style="--s:{{ c.colours.sun }}"><b>{{ c.name }}</b><span lang="th" aria-hidden="true">{{ c.thai }}</span><em>{{ c.line }}</em></a></li>{% endfor %}</ul>
+    <p class="last" hidden><a class="button light" href="/">Back to your last city</a></p>
+  </div>
+  {{ boards.pause() }}
+</section>
+<section class="when" id="when"><div class="wrap">
+  <div class="block-head"><h2>When are you going?</h2><p>Pick a month to see which cities have the weather for it.</p></div>
+  <div class="months" role="group" aria-label="Month">{% for m in MONTHS %}<button type="button" data-month="{{ loop.index }}" aria-label="{{ m }}" aria-pressed="{{ 'true' if loop.index == this_month else 'false' }}">{{ m[:3] }}</button>{% endfor %}</div>
+  {% for m in MONTHS %}{% set n = loop.index %}
+  <div class="month" data-month="{{ n }}"{% if n != this_month %} hidden{% endif %}>
+    <h3 class="sr">{{ m }}</h3>
+    <ul>{% for lv in ['good', 'mixed', 'poor'] %}{% for c in cities.values() if c.by_month[n].level == lv %}<li class="{{ lv }}"><a href="{{ c.url }}#season"><b>{{ c.name }}</b><span class="lv">{{ LEVELS[lv] }}</span><span class="t">{{ c.by_month[n].text }}</span></a></li>{% endfor %}{% endfor %}</ul>
+  </div>{% endfor %}
 </div></section>
 <section class="wrap block">
-  <div class="block-head"><h2>Start planning</h2><p>The entry rules for Thailand, and our first guide to each new city.</p></div>
+  <div class="block-head"><h2>New on the guide</h2><p>Prices, hours and boat times from across the country.</p></div>
   <div class="grid three">
-    {% for a in fresh if a.city == 'thailand' %}{% if loop.index <= 1 %}{{ parts.card(a) }}{% endif %}{% endfor %}
-    {% for a in fresh if a.city != 'thailand' and a.city != 'bangkok' %}{% if loop.index <= 5 %}{{ parts.card(a) }}{% endif %}{% endfor %}
+    {% for a in spread %}{{ parts.card(a) }}{% endfor %}
   </div>
 </section>
 {% for ad in ads_for('home') %}<div class="wrap">{{ parts.banner(ad) }}</div>{% endfor %}
-{% for a in articles if a.partner %}{% if loop.first %}
-<section class="wrap block partner-row" data-seen="article/{{ a.slug }}">
-  <div class="shot"><a href="{{ a.url }}" tabindex="-1" aria-hidden="true">{{ img(a.image, a.image_alt, '(max-width: 900px) 100vw, 55vw') }}</a></div>
-  <div><h2><a href="{{ a.url }}">{{ a.title }}</a></h2><p>{{ a.description }}</p><a class="button" href="{{ a.url }}">Read the feature</a></div>
-</section>
-{% endif %}{% endfor %}
-<section class="tinted"><div class="wrap">
+<section class="tinted night"><div class="wrap">
   <div class="block-head"><h2>Top 10 lists</h2><p>One city at a time, with photographs, directions and contact details.</p></div>
-  <ul class="listlinks">{% for L in lists.values() %}<li><a href="/{{ L.url }}">{{ L.title }}</a></li>{% endfor %}</ul>
+  {% for L in lists.values() %}{{ parts.listrow(L) }}{% endfor %}
 </div></section>
 <div class="wrap">{{ parts.sell() }}</div>
 {% endblock %}

@@ -1,0 +1,209 @@
+# The boards on each city page: seasons, sights, food, day plans and fares.
+# season: every month from 1 to 12 appears once. level: good, mixed or poor.
+# sights: photo and link are optional. Check prices when the matching article is updated.
+bangkok:
+  thai: กรุงเทพฯ
+  season:
+  - {months: [11, 12, 1, 2], level: good, text: Cooler and mostly dry. The best weather for walking.}
+  - {months: [3, 4, 5], level: mixed, text: "Very hot. Start early, rest at midday and use the river."}
+  - {months: [6, 7, 8], level: mixed, text: "Afternoon storms, but the mornings are often dry."}
+  - {months: [9, 10], level: poor, text: The wettest weeks. Plan indoor places for the afternoon.}
+phuket:
+  thai: ภูเก็ต
+  season:
+  - {months: [11, 12, 1, 2, 3, 4], level: good, text: Dry days and a calmer sea on the west coast.}
+  - {months: [5, 6, 7, 8], level: mixed, text: Cheaper rooms and some sun. Red flags are common on west coast beaches.}
+  - {months: [9, 10], level: poor, text: Heavy rain and rough water. Choose the town over the beach.}
+  sights:
+  - {name: Big Buddha, photo: see-phuket-buddha.jpg, alt: "The white marble Big Buddha in Phuket", price: No fee reported, hours: "09:00 to 18:00", text: "Open again since March 2026, with views over three bays.", link: phuket-things-to-do}
+  - {name: Phang Nga Bay, photo: see-phuket-james-bond.jpg, alt: "The tall rock of Ko Tapu in Phang Nga Bay", price: By day tour, hours: Full day, text: "Limestone towers and sea caves, sheltered enough for most of the year.", link: phuket-things-to-do}
+  - {name: Phuket Old Town, photo: phuket-old-town.jpg, alt: Painted shophouses in Phuket Old Town, price: Free, hours: Early or after 16:00, text: "Shophouses, dim sum and the Sunday walking street.", link: phuket-old-town-walk}
+  - {name: Karon Viewpoint, photo: city-phuket.jpg, alt: "Kata Noi, Kata and Karon beaches from the viewpoint", price: Free, hours: Late afternoon, text: "Three beaches in one view, on the road between Kata and Nai Harn."}
+  - {name: Island boats, photo: see-phuket-boat.jpg, alt: A tour boat in Phang Nga Bay, price: Ask about the park fee, hours: Most leave by 09:00, text: "Phi Phi, Racha and Coral islands, each for a different kind of day.", link: phuket-things-to-do}
+  food:
+    title: Order this in Phuket Town
+    items:
+    - {name: Dim sum, what: Small steamed baskets for breakfast, price: ฿15 to ฿35}
+    - {name: Mee hokkien, what: Thick yellow noodles with pork and seafood, price: ฿50 to ฿80}
+    - {name: Moo hong, what: "Pork belly cooked slowly with soy and pepper", price: ฿60 to ฿80}
+    - {name: O-aew, what: Shaved ice with soft jelly and red beans, price: ฿30 to ฿50}
+    - {name: A-pong, what: "Thin, crisp coconut pancake", price: ฿20 to ฿30}
+    link: phuket-old-town-walk
+  plan:
+  - {title: The south, text: "Big Buddha at 09:00, Wat Chalong before lunch and seafood in Rawai. Finish with the sunset at Promthep Cape."}
+  - {title: The sea, text: "Take a boat to Phang Nga Bay. From November to April, Phi Phi is a good alternative."}
+  - {title: The town, text: "Dim sum, the old streets and a museum. On a Sunday, go in the afternoon and stay for the market."}
+  fares:
+  - {trip: Airport to any west coast stop, how: Smart Bus, price: ฿100}
+  - {trip: Airport to Phuket Town, how: Car counter, price: ฿650}
+  - {trip: Airport to Patong, how: Car counter, price: ฿800}
+  - {trip: Airport to Kata, how: Car counter, price: "฿1,000"}
+  - {trip: Patong to Phuket Town, how: Bus, price: ฿50}
+koh-samui:
+  thai: เกาะสมุย
+  season:
+  - {months: [1], level: good, text: "Good beach weather, though the sea can still be rough early in the month."}
+  - {months: [2, 3, 4], level: good, text: The driest and sunniest weeks of the year.}
+  - {months: [5], level: mixed, text: "Hot, with more showers than April."}
+  - {months: [6, 7, 8, 9], level: good, text: "Warm with the odd shower, while Phuket has its rainy season."}
+  - {months: [10, 11, 12], level: poor, text: "Heavy rain and rough seas. November is usually the wettest month."}
+  sights:
+  - {name: Ang Thong marine park, photo: see-samui-ang-thong.jpg, alt: The islands of Ang Thong marine park from above, price: "Tours from ฿1,200", hours: "Closed 1 Nov to 15 Dec", text: "Forty-two islands, a viewpoint and a hidden saltwater lake.", link: ang-thong-marine-park-day-trip}
+  - {name: Wat Plai Laem, photo: see-samui-plai-laem.jpg, alt: The laughing Buddha at Wat Plai Laem, price: Free, hours: "06:00 to 18:00", text: "A lake, a laughing Buddha and an eighteen-armed Guanyin.", link: koh-samui-things-to-do}
+  - {name: Big Buddha, photo: samui-big-buddha.jpg, alt: "The golden Big Buddha on Koh Samui", price: Free, hours: Early to about 18:00, text: "Twelve metres high, on a small island joined by a causeway.", link: koh-samui-things-to-do}
+  - {name: Na Muang waterfall, photo: see-samui-na-muang.jpg, alt: Water running over rock at Na Muang waterfall, price: "Free, parking ฿20 to ฿60", hours: Daytime, text: The first fall has a pool. The second needs a steep walk., link: koh-samui-things-to-do}
+  - {name: Hin Ta and Hin Yai, photo: see-samui-hin-ta.jpg, alt: The Hin Ta rocks at Lamai, price: Free, hours: Any time, text: "Two rude rocks, a good laugh and coconut caramel for sale.", link: koh-samui-things-to-do}
+  - {name: Chaweng Beach, photo: see-samui-chaweng.jpg, alt: Blue water off Chaweng on Koh Samui, price: Free, hours: Best before 11:00, text: The longest stretch of soft sand on the island.}
+  food:
+    title: Taste the island
+    items:
+    - {name: Kalamae, what: Dark coconut caramel wrapped in leaves, price: Sold near Hin Ta}
+    - {name: Fresh coconut, what: Samui grew coconuts long before hotels, price: Every beach}
+    - {name: Southern curries, what: "Hotter than in Bangkok, with turmeric and fish", price: Local rice shops}
+    - {name: Grilled seafood, what: Chosen from the ice and sold by weight, price: Ask before you order}
+    - {name: Market snacks, what: "Friday night in Fisherman's Village, Bophut", price: "17:00 to 23:00"}
+    link: koh-samui-things-to-do
+  plan:
+  - {title: Around the island, text: "Drive the ring road: Wat Plai Laem, Big Buddha, Hin Ta Hin Yai and Na Muang. End with dinner in Bophut."}
+  - {title: Out to sea, text: Take the big boat to Ang Thong marine park. Bring cash for the park fee and shoes with grip.}
+  - {title: Do very little, text: "Stay on one beach all day. If it is a Friday, go to Fisherman's Village after sunset."}
+  fares:
+  - {trip: Donsak pier to Koh Samui, how: Car ferry on foot, price: ฿150 to ฿280}
+  - {trip: Surat Thani to Koh Samui, how: Coach and car ferry, price: About ฿550}
+  - {trip: Surat Thani to Koh Samui, how: Coach and fast boat, price: "฿600 to ฿1,000"}
+  - {trip: Ang Thong day trip, how: Large boat, price: "From ฿1,200"}
+  - {trip: Ang Thong park fee, how: Cash on the day, price: ฿300}
+pattaya:
+  thai: พัทยา
+  season:
+  - {months: [11, 12, 1, 2], level: good, text: Dry with a light breeze. The best months for Koh Larn.}
+  - {months: [3, 4], level: good, text: "Hot and mostly dry, with calm water."}
+  - {months: [5, 6, 7, 8], level: mixed, text: "Short storms, usually late in the day."}
+  - {months: [9, 10], level: poor, text: The wettest weeks. Boats can be cancelled.}
+  sights:
+  - {name: Koh Larn, photo: see-pattaya-koh-larn.jpg, alt: Clear green water at Koh Larn, price: "Ferry ฿40 each way", hours: Last boat back 18:00, text: The clear water that Pattaya's own beach does not have., link: koh-larn-day-trip}
+  - {name: Sanctuary of Truth, photo: see-pattaya-sanctuary.jpg, alt: The carved wooden Sanctuary of Truth, price: "฿500, or ฿700 at night", hours: Go early, text: "A hall 100 metres high, carved in wood and still unfinished.", link: pattaya-things-to-do}
+  - {name: Khao Chi Chan, photo: see-pattaya-chi-chan.jpg, alt: A golden Buddha outlined on a cliff at Khao Chi Chan, price: Free, hours: To about 18:00, text: A Buddha 130 metres high drawn in gold on a cliff., link: pattaya-things-to-do}
+  - {name: Big Buddha, photo: see-pattaya-buddha.jpg, alt: The golden Buddha at Wat Phra Yai in Pattaya, price: Free, hours: "07:00 to 22:00", text: "On Pratumnak Hill, five minutes from the city viewpoint.", link: pattaya-things-to-do}
+  - {name: Floating market, photo: see-pattaya-floating.jpg, alt: Wooden shops over the water at Pattaya Floating Market, price: "About ฿200", hours: From 09:00, text: "Built for visitors, but pleasant for lunch over the water.", link: pattaya-things-to-do}
+  - {name: Jomtien Beach, photo: see-pattaya-jomtien.jpg, alt: Sunset over Jomtien Beach, price: Free, hours: "Night market from 17:00", text: "A longer, calmer beach with dinner next to the sand.", link: pattaya-things-to-do}
+  food:
+    title: Where to eat tonight
+    items:
+    - {name: Jomtien Night Market, what: "Plates, grills and cold drinks by the beach", price: "Daily, 17:00 to 23:00"}
+    - {name: Thepprasit Night Market, what: The biggest choice of snacks and clothes, price: Friday to Sunday}
+    - {name: Naklua, what: Buy seafood at the market and have it cooked, price: Go before sunset}
+    - {name: Koh Larn, what: "Som tam and grilled fish at Samae Beach", price: Lunch}
+    link: pattaya-things-to-do
+  plan:
+  - {title: Koh Larn, text: Take the 08:00 ferry and swim at Tien or Samae. Be on the pier well before the last boat.}
+  - {title: South of the city, text: "See Nong Nooch garden, then Khao Chi Chan. Have dinner at Jomtien Night Market."}
+  - {title: The north, text: "Visit the Sanctuary of Truth early. Eat seafood in Naklua and watch the sunset from Pratumnak Hill."}
+  fares:
+  - {trip: Ekkamai to Pattaya, how: "Bus, hourly", price: ฿144}
+  - {trip: Suvarnabhumi to North Pattaya, how: Bus, price: ฿135}
+  - {trip: Suvarnabhumi to Jomtien, how: "Bus, hourly", price: ฿158}
+  - {trip: Around town, how: Shared baht bus, price: ฿15 to ฿20}
+  - {trip: Bali Hai Pier to Koh Larn, how: Public ferry, price: ฿40}
+chiang-mai:
+  thai: เชียงใหม่
+  season:
+  - {months: [11, 12, 1], level: good, text: "Dry days, cool evenings and clear hills."}
+  - {months: [2], level: mixed, text: Good at the start of the month. Smoke often builds from the middle.}
+  - {months: [3, 4], level: poor, text: Burning season. The air is often unhealthy.}
+  - {months: [5, 6, 7, 8, 9, 10], level: mixed, text: Green hills and cheaper rooms. Rain comes in bursts.}
+  sights:
+  - {name: Doi Suthep, photo: city-chiang-mai.jpg, alt: The golden chedi of Wat Phra That Doi Suthep, price: ฿30, hours: Before 08:30, text: "Three hundred steps, a golden chedi and the city below.", link: chiang-mai-temples}
+  - {name: Wat Chedi Luang, photo: see-chiang-mai-chedi-luang.jpg, alt: The ruined brick chedi of Wat Chedi Luang, price: ฿40 to ฿50, hours: Morning, text: "A giant brick tower, broken since the 16th century.", link: chiang-mai-temples}
+  - {name: Wat Phra Singh, photo: chiang-mai-wat-phra-singh.jpg, alt: Wat Phra Singh in Chiang Mai, price: ฿20 to ฿50, hours: From 07:30, text: "Gold outside, and old wall paintings of northern life inside.", link: chiang-mai-temples}
+  - {name: Wat Umong, photo: see-chiang-mai-umong.jpg, alt: The brick tunnel entrance at Wat Umong, price: Free, hours: Daytime, text: "Brick tunnels in a forest, close to the university.", link: chiang-mai-temples}
+  - {name: Sunday Walking Street, photo: see-chiang-mai-market.jpg, alt: Crowds at the Sunday market in Chiang Mai, price: Free, hours: "Sunday, from 16:00", text: "From Tha Phae Gate to Wat Phra Singh, with food in the temple yards.", link: chiang-mai-food-guide}
+  - {name: Tha Phae Gate, photo: see-chiang-mai-tha-phae.jpg, alt: The brick walls of Tha Phae Gate, price: Free, hours: Any time, text: "The eastern gate of the old wall, and the easiest place to meet."}
+  food:
+    title: A northern menu
+    photo: see-chiang-mai-khao-soi.jpg
+    alt: A bowl of khao soi with pickles and lime
+    items:
+    - {name: Khao soi, what: Curry noodles with crisp noodles on top, price: ฿50 to ฿70}
+    - {name: Sai ua, what: Grilled sausage with lemongrass, price: ฿20 to ฿50}
+    - {name: Khanom jeen nam ngiao, what: Rice noodles in a sour tomato broth, price: ฿40 to ฿50}
+    - {name: Nam prik noom, what: Green chilli dip with pork crackling, price: By the bag}
+    - {name: Gaeng hang lay, what: Mild pork curry with ginger, price: Local kitchens}
+    link: chiang-mai-food-guide
+  plan:
+  - {title: The Old City, text: "Walk from Wat Phra Singh to Wat Chedi Luang and Wat Chiang Man. Have khao soi for lunch and go to a night market."}
+  - {title: The mountain, text: Take a red truck to Doi Suthep before 08:30. Visit Wat Umong on the way back.}
+  - {title: Out of town, text: "Choose a cooking class, a waterfall or Doi Inthanon national park."}
+  fares:
+  - {trip: Airport to the Old City, how: Taxi desk, price: ฿150}
+  - {trip: Airport to the Old City, how: Ride app, price: ฿80 to ฿200}
+  - {trip: Airport to the Old City, how: City bus, price: ฿30 to ฿50}
+  - {trip: City to Doi Suthep, how: Shared red truck, price: ฿50 to ฿100}
+  - {trip: Bangkok to Chiang Mai, how: Second-class sleeper, price: "฿940 to ฿1,200"}
+krabi:
+  thai: กระบี่
+  season:
+  - {months: [12, 1, 2, 3], level: good, text: The calmest sea and clearest water.}
+  - {months: [4, 11], level: good, text: "Mostly dry, with fewer people than at New Year."}
+  - {months: [5, 6, 7, 8], level: mixed, text: "Sun and showers. Boats can be cancelled, so keep a spare day."}
+  - {months: [9, 10], level: poor, text: Heavy rain and rough crossings.}
+  sights:
+  - {name: Railay, photo: krabi-railay.jpg, alt: Railay Beach near Krabi, price: "Boat ฿100 each way", hours: "Boats 08:00 to 18:00", text: Cliffs on three sides and no road in., link: krabi-first-time-guide}
+  - {name: Poda and the 4 Islands, photo: see-krabi-poda.jpg, alt: Longtail boats at Poda Island, price: "Longtail from ฿650", hours: Leave before 09:00, text: "Beaches, a cave shrine and a sandbar at low tide.", link: krabi-island-tours-compared}
+  - {name: Maya Bay, photo: see-krabi-maya.jpg, alt: Longtail boats at Maya Bay, price: "Park fee ฿400", hours: "Closed August and September", text: "Famous, busy and still beautiful.", link: krabi-island-tours-compared}
+  - {name: Hong Islands, photo: see-krabi-hong.jpg, alt: Limestone cliffs around the Hong Islands, price: "Park fee ฿300", hours: Lagoon at high tide, text: "A lagoon inside the cliffs, with fewer boats than the 4 Islands.", link: krabi-island-tours-compared}
+  - {name: Tiger Cave Temple, photo: see-krabi-tiger-cave.jpg, alt: The temple grounds below the cliffs at Wat Tham Suea, price: "Free or ฿50", hours: From 06:00, text: "About 1,260 steps to a golden Buddha and a very wide view.", link: krabi-things-to-do}
+  - {name: Emerald Pool forest, photo: see-krabi-pool.jpg, alt: Forest and shallow water near the Emerald Pool, price: ฿200 to ฿400, hours: Before 10:00, text: "Swim in a clear green spring, then soak at the hot waterfall.", link: krabi-things-to-do}
+  food:
+    title: Eat like the south
+    items:
+    - {name: Weekend market plates, what: "Krabi Town, by the river", price: ฿40 to ฿100}
+    - {name: Hoi chak teen, what: Local wing shells with a sweet and sour dip, price: Seafood shops}
+    - {name: Khao mok gai, what: Yellow rice with chicken and green sauce, price: Muslim kitchens}
+    - {name: Gaeng som, what: "Sour, hot and orange. Ask for less chilli", price: Rice and curry shops}
+    - {name: Roti, what: "Fried to order with egg, banana or curry", price: Carts after dark}
+    link: krabi-things-to-do
+  plan:
+  - {title: The islands, text: "Take the early longtail to the 4 Islands. Ask what time the tide is low, so that you see the sandbar."}
+  - {title: Railay, text: "Cross from Ao Nang after breakfast. Walk to Phra Nang Beach and stay until the day visitors leave."}
+  - {title: Inland, text: "Climb Tiger Cave Temple at 06:30 and swim at the Emerald Pool. From Friday to Sunday, eat at the Krabi Town market."}
+  fares:
+  - {trip: Airport to Ao Nang, how: Airport bus, price: ฿150}
+  - {trip: Airport to Ao Nang, how: Taxi counter, price: ฿600 to ฿800}
+  - {trip: Ao Nang to Railay, how: Shared longtail, price: ฿100}
+  - {trip: 4 Islands, how: Longtail tour, price: "฿650 to ฿1,300"}
+  - {trip: Hong Islands, how: Longtail tour, price: "฿1,200 to ฿1,500"}
+hua-hin:
+  thai: หัวหิน
+  season:
+  - {months: [11, 12, 1, 2], level: good, text: Comfortable evenings for the beach and the markets.}
+  - {months: [3, 4, 5], level: mixed, text: Hot but mostly dry. Busy on Thai holidays.}
+  - {months: [6, 7, 8], level: mixed, text: "Less rain than many beach towns, and cheaper rooms."}
+  - {months: [9, 10], level: poor, text: The rainiest weeks on this coast.}
+  sights:
+  - {name: Phraya Nakhon Cave, photo: see-hua-hin-cave.jpg, alt: Sunlight falling into Phraya Nakhon Cave, price: "Park ฿200, boat ฿400", hours: Light at 10:00 to 11:00, text: "A royal pavilion inside a mountain, lit from a hole in the roof.", link: phraya-nakhon-cave-from-hua-hin}
+  - {name: The old railway station, photo: city-hua-hin.jpg, alt: The red and cream royal waiting room at Hua Hin station, price: Free, hours: Best before 09:00, text: "Red and cream wood, with a waiting room built for a king.", link: hua-hin-things-to-do}
+  - {name: Mrigadayavan Palace, photo: see-hua-hin-palace.jpg, alt: "Mrigadayavan Palace, a teak house on stilts", price: Ask when you call, hours: Phone to check, text: A long teak summer palace built for the sea breeze., link: hua-hin-things-to-do}
+  - {name: Cicada Market, photo: see-hua-hin-cicada.jpg, alt: The entrance to Cicada Market at dusk, price: Free, hours: "Fri to Sun, 16:00 to 23:00", text: "Art, crafts and live music under the trees.", link: hua-hin-things-to-do}
+  - {name: Khao Sam Roi Yot, photo: see-hua-hin-marsh.jpg, alt: The lotus marsh and mountains at Khao Sam Roi Yot, price: "Park ฿200", hours: Morning, text: "Three hundred peaks, a lotus marsh and fishing villages.", link: phraya-nakhon-cave-from-hua-hin}
+  - {name: Khao Takiap, photo: see-hua-hin-takiab.jpg, alt: Khao Takiap hill at low tide, price: Free, hours: Daytime, text: "A temple hill at the end of the beach, run by monkeys.", link: hua-hin-things-to-do}
+  food:
+    title: Dinner by day of the week
+    photo: see-hua-hin-night-market.jpg
+    alt: Stalls at Hua Hin night market after sunset
+    items:
+    - {name: Hua Hin Night Market, what: Seafood and snacks in the centre, price: Every day}
+    - {name: Tamarind Market, what: Mostly dinner, price: Thursday to Sunday}
+    - {name: Cicada Market, what: "Crafts first, food second", price: Friday to Sunday}
+    - {name: Saphan Pla pier, what: Fish and squid grilled in front of you, price: Friday to Sunday}
+    link: hua-hin-things-to-do
+  plan:
+  - {title: Arrive by train, text: "Take the 07:30 from Bangkok. See the old station, walk the beach and eat at Cicada and Tamarind."}
+  - {title: The cave, text: "Leave by 08:00 for Phraya Nakhon Cave, so that you are there for the light. Have lunch by the sea in the park."}
+  - {title: The slow day, text: "Khao Takiap in the morning, a long lunch and an afternoon train back to Bangkok."}
+  fares:
+  - {trip: Bangkok to Hua Hin, how: "Train 43, 07:30", price: ฿330}
+  - {trip: Bangkok to Hua Hin, how: "Rapid 171, third class", price: From ฿94}
+  - {trip: Mo Chit 2 to Hua Hin, how: Van, price: ฿220 to ฿313}
+  - {trip: Sam Roi Yot park, how: Foreign adult, price: ฿200}
+  - {trip: Boat to the cave beach, how: Whole boat return, price: About ฿400}

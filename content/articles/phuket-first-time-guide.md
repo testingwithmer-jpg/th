@@ -6,8 +6,8 @@ section: travel-tips
 author: Steve
 date: '2026-12-28'
 updated: '2026-12-28'
-image: photos/phuket-old-town.jpg
-image_alt: The yellow clock tower building at a crossroads in Phuket Old Town
+image: photos/city-phuket.jpg
+image_alt: Kata Noi, Kata and Karon beaches in Phuket from the viewpoint
 answer: "For a first trip to Phuket, stay in Kata or Karon and travel between November and April. The Phuket Smart Bus costs 100 baht from the airport to any west coast stop. A car from the airport counter is 800 baht to Patong or 1,000 baht to Kata. From May to October, red flags often close the west coast to swimmers."
 faq:
 - q: Is Patong or Kata better for a first trip to Phuket?

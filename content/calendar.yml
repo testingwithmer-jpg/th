@@ -1,0 +1,10 @@
+# Dates for your trip. Rows disappear by themselves after the end date. cities: all, or a list of city keys.
+- {start: '2027-02-06', end: '2027-02-06', when: 6 February 2027, name: Chinese New Year, text: "Red lanterns, lion dances and closed family shops.", cities: [bangkok, phuket]}
+- {start: '2027-02-21', end: '2027-02-21', when: 21 February 2027, name: Makha Bucha, text: Candle walks at temples. Alcohol sales are restricted., cities: all}
+- {start: '2027-04-13', end: '2027-04-15', when: 13 to 15 April 2027, name: Songkran, text: "Thai New Year. Expect to get wet, and book transport early.", cities: all}
+- {start: '2027-04-19', end: '2027-04-19', when: About 19 April 2027, name: Wan Lai, text: "Pattaya's own water day, after the rest of the country has dried off.", cities: [pattaya]}
+- {start: '2027-05-20', end: '2027-05-20', when: 20 May 2027, name: Visakha Bucha, text: The holiest Buddhist day. Temples are at their best after dark., cities: all}
+- {start: '2027-08-01', end: '2027-09-30', when: 1 August to 30 September, name: Maya Bay closure, text: "The beach rests, and boats stop outside the bay.", cities: [krabi, phuket]}
+- {start: '2027-09-30', end: '2027-10-08', when: About 30 September to 8 October 2027, name: Phuket Vegetarian Festival, text: Processions and yellow-flag food stalls in Phuket Town., cities: [phuket]}
+- {start: '2027-11-13', end: '2027-11-13', when: "13 November 2027, to be confirmed", name: Loy Krathong and Yi Peng, text: "Candles on the water. In Chiang Mai, lanterns too.", cities: [bangkok, chiang-mai]}
+- {start: '2027-11-13', end: '2027-11-13', when: "13 November 2027, to be confirmed", name: Loy Krathong, text: Small baskets with candles are floated on the sea and ponds., cities: [phuket, koh-samui, pattaya, krabi, hua-hin]}

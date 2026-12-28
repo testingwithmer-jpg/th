@@ -32,8 +32,21 @@ def load(path):
 SITE = load(CONTENT / "site.yml")
 DOMAIN = SITE["domain"].rstrip("/")
 CITIES = {c["key"]: c for c in load(CONTENT / "cities.yml")}
+BOARDS = load(CONTENT / "city-boards.yml")
+MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+LEVELS = {"good": "Go", "mixed": "Mixed", "poor": "Avoid"}
 for _c in CITIES.values():
     _c["url"] = f"/{_c['key']}/"
+    _c.update(BOARDS[_c["key"]])
+    _c["by_month"] = {m: s for s in _c["season"] for m in s["months"]}
+    if sorted(m for s in _c["season"] for m in s["months"]) != list(range(1, 13)):
+        errors.append(f"city-boards.yml: {_c['key']} needs every month from 1 to 12 exactly once")
+
+
+def calendar_for(key):
+    """Festivals and closures that have not finished yet. Each row leaves by itself after its end date."""
+    rows = [r for r in load(CONTENT / "calendar.yml") if day(r["end"]) >= TODAY and (r["cities"] == "all" or key in r["cities"])]
+    return sorted(rows, key=lambda r: str(r["start"]))
 
 
 # Each city has its own woven band. {a} accent, {d} deep, {s} sun.
@@ -68,6 +81,10 @@ def nice_date(value):
 
 def slugify(text):
     return re.sub(r"[^a-z0-9]+", "-", html.unescape(re.sub("<[^>]+>", "", text)).lower()).strip("-")
+
+
+def video_v(key):
+    return hashlib.md5((ASSETS / f"video/{key}.mp4").read_bytes()).hexdigest()[:6]
 
 
 # ---------------------------------------------------------------- pictures
@@ -325,6 +342,8 @@ def city_ld(c, guides, tops):
             "containedInPlace": {"@type": "Country", "name": "Thailand"}}
     if c.get("areas"):
         dest["containsPlace"] = [{"@type": "Place", "name": a["name"], "description": a["text"]} for a in c["areas"]]
+    if c.get("sights"):
+        dest["includesAttraction"] = [{"@type": "TouristAttraction", "name": x["name"], "description": x["text"], "image": DOMAIN + picture("photos/" + x["photo"])["src"]} for x in c["sights"]]
     items = [(L["title"], "/" + L["url"]) for L in tops] + [(a["title"], a["url"]) for a in guides]
     page = {"@type": "CollectionPage", "name": c["title"], "url": DOMAIN + c["url"], "about": {"@id": dest["@id"]}, "publisher": {"@id": ORG["@id"]}, "inLanguage": "en",
             "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": n, "name": t, "url": DOMAIN + u} for n, (t, u) in enumerate(items, 1)]}}
@@ -365,6 +384,7 @@ def main():
     env.globals.update(site=SITE, img=img, pic=picture, section_url=section_url, sections=SITE["sections"], live=live_sections, lists=lists,
                        profiles=profiles, articles=articles, cities=CITIES, city_css=city_css, ads_for=ads_for, v=css_v, year=TODAY.year, domain=DOMAIN, quote=quote,
                        by_slug={a["slug"]: a for a in articles})
+    env.globals.update(MONTHS=MONTHS, LEVELS=LEVELS, calendar_for=calendar_for, this_month=TODAY.month, video_v=video_v)
     env.filters["nice_date"] = nice_date
     pages = []
 
@@ -392,8 +412,11 @@ def main():
     # Current articles first. Archived ones only fill a homepage row that would otherwise be short.
     latest = [a for a in active + archived if a is not lead and not a["partner"] and a["city"] in ("bangkok", "thailand")]
     fresh = [a for a in active if not a["partner"]]
+    # The front page takes the newest article from each city in turn, so that no city fills it.
+    piles = [[a for a in fresh if a["city"] == k] for k in ["thailand", *CITIES]]
+    spread = [p[i] for i in range(3) for p in piles if len(p) > i][:9]
     write("/", "home.html", newest, title=f"{SITE['name']}: Bangkok and Thailand travel guide", description=SITE["description"],
-          fresh=fresh, og_image=bkk["hero"], ld=ld(ORG, {
+          spread=spread, og_image=bkk["hero"], ld=ld(ORG, {
               "@type": "WebSite", "@id": DOMAIN + "/#website", "name": SITE["name"], "alternateName": ["BKK Guide", "thebkkguide.com"],
               "url": DOMAIN + "/", "publisher": {"@id": ORG["@id"]}, "inLanguage": "en",
               "potentialAction": {"@type": "SearchAction", "target": DOMAIN + "/search.html?q={search_term_string}",

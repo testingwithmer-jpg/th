@@ -55,7 +55,7 @@ You wade out to the boat, so wear shorts and keep your phone in a dry bag. Ask f
 
 The islands are inside national parks, and the fee is often left out of the tour price. Recent guides list these fees for a foreign adult:
 
-- 4 Islands trip: 200 baht
+- 4 Islands trip: 400 baht in most guides, 200 baht in some
 - Hong Islands: 300 baht
 - Phi Phi: 400 baht, or 200 baht for a child
 
