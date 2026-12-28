@@ -141,11 +141,14 @@ items:
     primary: true
 - name: Dev's Fashion
   id: devs-fashion
-  area_photo: photos/phuket-patong-5.jpg
   area: Patong Beach
   category: Tailor, Patong Beach
   location: 24 Prachanukroh Road, Patong, Phuket 83150
-  photos: []
+  photos:
+  - file: devs fashion 1.webp
+    alt: Dev's Fashion shopfront in Patong, Phuket
+  - file: devs fashion 2.webp
+    alt: Suits in the window at Dev's Fashion
   headline: Custom Suits and Shirts in South Patong
   text: Dev's Fashion is a tailor on Prachanukroh Road, towards the southern end of Patong. It makes custom suits,
     jackets and shirts.
