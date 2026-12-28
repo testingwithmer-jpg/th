@@ -13,6 +13,13 @@
   const tab = $(".citybar [aria-current]");
   if (tab) tab.parentElement.scrollLeft = tab.offsetLeft - 40;
 
+  // Photographs wait inside a template until they are needed, so a phone does not download them all at once.
+  const ready = box => {
+    const t = $("template", box);
+    if (t) { box.append(t.content.cloneNode(true)); t.remove(); $$("img", box).forEach(i => { i.loading = "eager"; }); }
+    const i = $("img", box);
+    return i ? i.decode().catch(() => {}) : Promise.resolve();
+  };
   // Front page: each city name brings up its photograph
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const hero = $("[data-hero]");
@@ -22,12 +29,11 @@
     const show = i => {
       at = i;
       names.forEach((n, k) => n.classList.toggle("on", k === i));
-      pics.forEach((p, k) => p.classList.toggle("on", k === i));
+      ready(pics[i]).then(() => { if (at === i) { pics.forEach((p, k) => p.classList.toggle("on", k === i)); ready(pics[(i + 1) % pics.length]); } });
       $("span", line).textContent = names[i].dataset.thai;
       $("b", line).textContent = names[i].dataset.line;
     };
-    // The other photographs load once the page is up, so the first one is not slowed down.
-    addEventListener("load", () => $$("img", hero).forEach(p => { p.loading = "eager"; }));
+    if (!still) addEventListener("load", () => ready(pics[1]));
     names.forEach((n, i) => {
       n.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") { held = true; show(i); } });
       n.addEventListener("focus", () => { if (n.matches(":focus-visible")) { held = true; show(i); } });
@@ -41,7 +47,7 @@
   $$("[data-ranks]").forEach((panel, n) => {
     const names = $$("li a", panel), pics = $$(".shot div", panel);
     let at = 0, held = false, seen = false;
-    const show = i => { at = i; names.forEach((a, k) => a.classList.toggle("on", k === i)); pics.forEach((p, k) => p.classList.toggle("on", k === i)); };
+    const show = i => { at = i; names.forEach((a, k) => a.classList.toggle("on", k === i)); ready(pics[i]).then(() => { if (at === i) pics.forEach((p, k) => p.classList.toggle("on", k === i)); }); };
     names.forEach((a, i) => {
       a.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") { held = true; show(i); } });
       a.addEventListener("focus", () => { if (a.matches(":focus-visible")) { held = true; show(i); } });
@@ -57,7 +63,7 @@
   if (atlas) {
     const seasons = JSON.parse(atlas.dataset.seasons), word = { good: "Go", mixed: "Mixed", poor: "Avoid" };
     const pins = $$("[data-pin]", atlas), cards = $$("[data-card]", atlas), months = $$(".months button", atlas);
-    const pick = id => { cards.forEach(c => c.classList.toggle("on", c.dataset.card === id)); pins.forEach(p => p.classList.toggle("on", p.dataset.pin === id)); };
+    const pick = id => { cards.forEach(c => { if (c.dataset.card === id) ready($(".shot", c)); c.classList.toggle("on", c.dataset.card === id); }); pins.forEach(p => p.classList.toggle("on", p.dataset.pin === id)); };
     const month = m => {
       months.forEach(b => b.setAttribute("aria-pressed", b.dataset.month === m));
       pins.forEach(p => { p.classList.remove("good", "mixed", "poor"); p.classList.add(seasons[p.dataset.pin][m - 1][0]); });

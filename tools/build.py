@@ -108,7 +108,7 @@ def picture(name):
             out = SIZES / f"{base}-{width}.webp"
             if not out.exists():
                 im.convert("RGB").resize((width, round(h * width / w)), Image.Resampling.LANCZOS).save(
-                    out, "WEBP", quality=80, method=5)
+                    out, "WEBP", quality=80 if width < 1000 else 72, method=6)
             files.append((width, f"/assets/sizes/{out.name}"))
             _used.add(out.name)
     mid = next((f for f in files if f[0] >= 960), files[-1])
