@@ -23,7 +23,9 @@ JS = """async () => {
   }
   if (getComputedStyle(document.querySelector('.site-head')).backgroundColor === 'rgba(0, 0, 0, 0)') out.push('styles did not load');
   if (!document.fonts.check('600 20px Kanit')) out.push('font missing');
-  for (const e of document.querySelectorAll('h1,h2,h3,h4,.button,.actions a,.points li,.tiles span')) if (e.offsetParent && e.scrollWidth > e.clientWidth + 2 && getComputedStyle(e).display !== 'inline') out.push('text cut: ' + e.textContent.trim().slice(0, 40));
+  for (const e of document.querySelectorAll('h1,h2,h3:not(.sr),h4,.button,.actions a,.points li,.tiles span')) if (e.offsetParent && e.scrollWidth > e.clientWidth + 2 && getComputedStyle(e).display !== 'inline') out.push('text cut: ' + e.textContent.trim().slice(0, 40));
+  // Anything tappable on a front page must be big enough for a thumb.
+  if (innerWidth < 500) for (const e of document.querySelectorAll('.names a,.months button,.citybar a,.button,.pause,.menu-button')) if (e.offsetParent && e.getBoundingClientRect().height < 36) out.push('small to tap: ' + e.textContent.trim().slice(0, 30));
   return out;
 }"""
 out = root / "browser-check"; out.mkdir(exist_ok=True)
@@ -31,16 +33,21 @@ lines, bad = [], 0
 with sync_playwright() as p:
     for engine in ("webkit", "firefox", "chromium"):
         b = getattr(p, engine).launch()
-        for w, h in ((360, 740), (390, 844), (820, 1180), (1280, 800), (1920, 1080)):
+        for w, h in ((320, 568), (360, 740), (390, 844), (430, 932), (844, 390), (820, 1180), (1280, 800), (1920, 1080)):
             pg = b.new_page(viewport={"width": w, "height": h}); errs = []
             pg.on("pageerror", lambda e: errs.append("script error: " + str(e)[:120]))
             for u in pages:
                 errs.clear(); pg.goto("http://127.0.0.1:8199" + u)
                 found = pg.evaluate(JS) + errs
                 for f in found: lines.append(f"{engine} {w} {u}: {f}"); bad += 1
-                if engine != "chromium" and w in (390, 1280) and u in ("/", "/sections/shopping.html", "/stories/bangrak-bespoke-tailor.html", "/lists.html"):
+                if engine != "chromium" and w in (390, 1280) and u in ("/", "/bangkok/", "/phuket/", "/chiang-mai/", "/sections/phuket-tailors.html", "/sections/shopping.html", "/stories/bangrak-bespoke-tailor.html", "/lists.html"):
                     pg.screenshot(path=str(out / f"{engine}-{w}-{u.strip('/').replace('/', '_') or 'home'}.png"), clip={"x": 0, "y": 0, "width": w, "height": h * 3}, full_page=True)
-            pg.goto("http://127.0.0.1:8199/")
+            pg.goto("http://127.0.0.1:8199/"); pg.wait_for_timeout(1500)
+            lines.append(f"note: {engine} {w}: city video " + str(pg.evaluate("(() => { const v = document.querySelector('.layer.on video'); return v ? (v.classList.contains('ready') ? 'plays' : 'photo shown, video state ' + v.readyState + ' error ' + (v.error && v.error.code)) : 'not started'; })()")))
+            fold = pg.evaluate("Math.round(document.querySelector('.names li:last-child').getBoundingClientRect().bottom) - innerHeight")
+            if fold > 0 and h > w: lines.append(f"{engine} {w}: last city name is {fold}px below the screen"); bad += 1
+            pg.click('.months button[data-month="7"]')
+            if not pg.is_visible('.month[data-month="7"]'): lines.append(f"{engine} {w}: month picker does not change"); bad += 1
             if w < 1080:
                 pg.click(".menu-button"); ok = pg.is_visible("#menu a")
                 if not ok: lines.append(f"{engine} {w}: menu does not open"); bad += 1
@@ -50,5 +57,5 @@ with sync_playwright() as p:
             if not pg.locator("#results li").count(): lines.append(f"{engine} {w}: search shows nothing"); bad += 1
             pg.close()
         b.close()
-lines.insert(0, f"{len(pages)} pages, 3 browsers, 5 screen sizes, {bad} problems")
+lines.insert(0, f"{len(pages)} pages, 3 browsers, 8 screen sizes, {bad} problems")
 (out / "report.txt").write_text("\n".join(lines) + "\n"); print("\n".join(lines[:60]))

@@ -15,8 +15,14 @@ User-agent: ClaudeBot
 User-agent: Claude-User
 User-agent: Claude-SearchBot
 User-agent: Google-Extended
+User-agent: Applebot
 User-agent: Applebot-Extended
 User-agent: Bingbot
+User-agent: DuckAssistBot
+User-agent: MistralAI-User
+User-agent: meta-externalagent
+User-agent: meta-externalfetcher
+User-agent: Amazonbot
 Allow: /
 Disallow: /reports.html
 Disallow: /content/

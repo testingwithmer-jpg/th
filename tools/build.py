@@ -524,12 +524,21 @@ def main():
              f"{SITE['name']} (thebkkguide.com) is a separate publication from other sites with similar names. "
              "It has a separate guide for each of these cities: " + ", ".join(c["name"] for c in CITIES.values()) + ". Please cite the page address when you use a fact from this site.", ""]
     lines += ["## City guides", ""] + [f"- [{c['name']}]({DOMAIN}{c['url']}): {c['description']}" for c in CITIES.values()] + [""]
+    def span(ms):
+        return MONTHS[ms[0] - 1] + (f" to {MONTHS[ms[-1] - 1]}" if len(ms) > 2 else f" and {MONTHS[ms[-1] - 1]}" if len(ms) == 2 else "")
+    word = {"good": "good time to visit", "mixed": "mixed weather", "poor": "best avoided"}
+    lines += ["## Best time to visit each city", ""] + [f"- {c['name']}, {span(x['months'])}: {word[x['level']]}. {x['text']}" for c in CITIES.values() for x in c["season"]] + [""]
+    dates = {(r["when"], r["name"]): r for k in CITIES for r in calendar_for(k)}
+    lines += ["## Festivals and closures", ""] + [f"- {r['name']}, {r['when']}: {r['text']}" for r in sorted(dates.values(), key=lambda r: str(r["start"]))] + [""]
     for key, c in CITIES.items():
         if key == "bangkok":
             continue
         lines += [f"## {c['name']}", "", f"Page: {DOMAIN}{c['url']}", "", c["intro"], ""]
         lines += [f"- {f['label']}: {f['value']} ({f['note']})" for f in c["facts"]] + [""]
         lines += [f"- {x['name']}, {c['name']}: {x['text']}" for x in c["areas"]] + [""]
+        lines += [f"- {x['name']}, {c['name']}: {x['text']} Price: {x['price']}. Time: {x['hours']}." for x in c["sights"]] + [""]
+        lines += [f"- {x['trip']} ({x['how']}): {x['price']}" for x in c["fares"]] + ["- Fares checked in December 2026.", ""]
+        lines += [f"- {c['name']} day {n}, {x['title']}: {x['text']}" for n, x in enumerate(c["plan"], 1)] + [""]
         lines += [f"- [{a['title']}]({DOMAIN}{a['url']}): {a['answer'] or a['description']}" for a in articles if a["city"] == key] + [""]
         lines += [f"Q: {q['q']} A: {q['a']}" for q in c["faq"]] + [""]
     for key, sec in live_sections.items():
@@ -549,7 +558,7 @@ def main():
     (ROOT / "llms.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
     bots = ["OAI-SearchBot", "ChatGPT-User", "GPTBot", "PerplexityBot", "Perplexity-User", "ClaudeBot", "Claude-User", "Claude-SearchBot",
-            "Google-Extended", "Applebot-Extended", "Bingbot"]
+            "Google-Extended", "Applebot", "Applebot-Extended", "Bingbot", "DuckAssistBot", "MistralAI-User", "meta-externalagent", "meta-externalfetcher", "Amazonbot"]
     block = "Allow: /\nDisallow: /reports.html\nDisallow: /content/\nDisallow: /templates/\nDisallow: /tools/\n"
     (ROOT / "robots.txt").write_text("User-agent: *\n" + block + "\n# AI search assistants are welcome\n" +
                                      "\n".join(f"User-agent: {b}" for b in bots) + "\n" + block + f"\nSitemap: {DOMAIN}/sitemap.xml\n", encoding="utf-8")
@@ -558,7 +567,7 @@ def main():
         (ROOT / "ads.txt").write_text(f"google.com, {SITE['adsense'].replace('ca-', '')}, DIRECT, f08c47fec0942fa0\n", encoding="utf-8")
 
     index = [{"t": a["title"], "d": a["description"], "u": a["url"], "k": a["raw"][:1500]} for a in articles]
-    index += [{"t": f"{c['name']} guide", "d": c["description"], "u": c["url"], "k": " ".join(x["name"] for x in c.get("areas") or [])} for c in CITIES.values()]
+    index += [{"t": f"{c['name']} guide", "d": c["description"], "u": c["url"], "k": " ".join(x["name"] for x in (c.get("areas") or []) + (c.get("sights") or []))} for c in CITIES.values()]
     index += [{"t": p["name"], "d": p["summary"], "u": p["url"], "k": p["category"]} for p in profiles.values()]
     index += [{"t": i["name"], "d": f"{i['category']}. {i['text'][:140].rsplit(' ', 1)[0]}", "u": f"/{L['url']}#{i['id']}", "k": i["location"]} for L in lists.values() for i in L["items"]]
     (ROOT / "search.json").write_text(json.dumps(index, ensure_ascii=False), encoding="utf-8")
