@@ -113,6 +113,9 @@
   if (active) {
     const canonical = $('link[rel="canonical"]');
     send(canonical ? new URL(canonical.href).pathname : location.pathname, document.title, false);
+    // One signal per visit, so the owner can see how many people came, not only how many pages they opened.
+    let met = false; try { met = sessionStorage.getItem("met"); sessionStorage.setItem("met", "1"); } catch {}
+    if (!met) later("viewer", "Viewer", true);
     const name = el => (el.closest(".listing") ? $("h2", el.closest(".listing")) : $("h1,h2,h3", el) || $("h1"))?.textContent.trim() || document.title;
     const watcher = new IntersectionObserver(entries => entries.forEach(e => {
       if (!e.isIntersecting) { clearTimeout(e.target.seenTimer); return; }

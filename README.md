@@ -9,7 +9,7 @@ The website is built from the files in `content/`. Edit those, not the `.html` p
 - **Paid lists:** `content/listings/`
 - **Banner adverts:** `content/ads.yml`. They start and stop on the dates you set.
 - **Site settings, AdSense ID, homepage facts:** `content/site.yml`
-- **Visitor and client reports:** https://thebkkguide.com/reports.html
+- **Your private counter and client reports:** https://thebkkguide.com/reports.html (viewers, pages opened and taps to each business)
 - **Leave your own visits out:** open https://thebkkguide.com/?count=off once on each device.
 - **Weekly article instructions:** `WEEKLY.md`
 

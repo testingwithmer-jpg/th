@@ -146,18 +146,61 @@
       $("#status").textContent = e instanceof TypeError ? "Could not reach GoatCounter. Check your connection, and that the account code matches the one in content/site.yml." : e.message;
     }
   }
+  // The counter: people, page views and taps for three periods, refreshed every minute.
+  const SINCE = "2026-12-22";
+  let live = null, span = "today";
+  async function pull() {
+    const today = bkk(new Date()), when = { start: `${SINCE}T00:00:00+07:00`, end: `${today}T23:00:00+07:00` }, hits = [];
+    for (let page = 0; page < 30; page++) {
+      const q = { ...when, limit: 100, group: "day" };
+      if (hits.length) q.exclude_paths = hits.map(h => h.path_id).join(",");
+      const r = await api("/stats/hits", q);
+      hits.push(...(r.hits || []));
+      if (!r.more || !(r.hits || []).length) break;
+      await wait(300);
+    }
+    live = { today, hits };
+  }
+  function paintCounter() {
+    const from = span === "today" ? live.today : span === "week" ? shift(live.today, -6) : SINCE;
+    const n = h => (h.stats || []).reduce((s, d) => s + (d.day >= from && d.day <= live.today ? d.daily : 0), 0);
+    const by = {}; let pages = 0;
+    for (const h of live.hits) { by[h.path] = n(h); if (!h.event) pages += by[h.path]; }
+    const tapsFor = id => CONTACT.reduce((s, k) => s + (by[`click/${id}/${k}`] || 0), 0);
+    const shops = CATALOGUE.filter(c => c.list !== "Features" && c.list !== "Banners").map(c => ({ c, seen: by["seen/" + c.id] || 0, taps: tapsFor(c.id) }));
+    const taps = shops.reduce((s, r) => s + r.taps, 0);
+    $("#big").replaceChildren(...[["Viewers", by.viewer || 0], ["Pages opened", pages], ["Taps to businesses", taps]].map(([k, v]) => el("div", {}, el("b", { textContent: nf.format(v) }), el("span", { textContent: k }))));
+    const lists = [...new Set(shops.map(r => r.c.list))];
+    $("#shops").replaceChildren(...lists.flatMap(l => {
+      const rows = shops.filter(r => r.c.list === l), top = l !== "Profiles";
+      if (!top) rows.sort((a, b) => b.taps - a.taps || b.seen - a.seen);
+      return [el("h2", { textContent: top ? l : "Hotels, spas, restaurants and sights" }), table(["Business", "Seen", "Taps"], rows.map(r => [el("button", { textContent: r.c.name, title: "Open the full report", onclick: () => { $("#who").value = r.c.id; $("#period").value = "30"; go(); $("#board").scrollIntoView(); } }), r.seen, r.taps]))];
+    }));
+    $("#counter-status").textContent = `Updated ${new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })}. Viewers have been counted since 28 December 2026. Pages and taps go back to 22 December. Your own visits on this device are not counted.`;
+  }
+  async function counter() {
+    try { if (!live) $("#counter-status").textContent = "Loading counts"; await pull(); paintCounter(); }
+    catch (e) { $("#counter-status").textContent = e instanceof TypeError ? "Could not reach the counter. Check your connection." : e.message; }
+  }
+  document.querySelectorAll(".spans button").forEach(b => b.addEventListener("click", () => {
+    span = b.dataset.span;
+    document.querySelectorAll(".spans button").forEach(x => x.setAttribute("aria-pressed", x === b));
+    if (live) paintCounter();
+  }));
+  setInterval(() => { if (localStorage.getItem(KEY) && !document.hidden && live) counter(); }, 60000);
+
   function start() {
     const on = !!localStorage.getItem(KEY);
-    $("#connect").hidden = on; $("#board").hidden = !on;
-    if (on) go();
+    $("#connect").hidden = on; $("#board").hidden = $("#counter").hidden = !on;
+    if (on) counter().then(go); else live = null;
   }
 
   for (const list of [...new Set(CATALOGUE.map(c => c.list))]) $("#who").append(el("optgroup", { label: list }, ...CATALOGUE.filter(c => c.list === list).map(c => el("option", { value: c.id, textContent: c.name }))));
   $("#key-form").addEventListener("submit", async e => {
     e.preventDefault(); $("#connect-error").textContent = "";
     localStorage.setItem(KEY, $("#key").value.trim());
-    try { await api("/stats/total"); $("#key").value = ""; start(); }
-    catch (err) { localStorage.removeItem(KEY); $("#connect-error").textContent = err instanceof TypeError ? "Could not reach GoatCounter. Create the account first, with the code shown in step 1." : err.message; }
+    try { await api("/stats/total"); $("#key").value = ""; localStorage.setItem("count", "off"); start(); }
+    catch (err) { localStorage.removeItem(KEY); $("#connect-error").textContent = err instanceof TypeError ? "Could not reach GoatCounter. Check your connection and try again." : err.message; }
   });
   $("#period").addEventListener("change", e => { $("#custom").hidden = e.target.value !== "custom"; });
   $("#range").addEventListener("submit", e => { e.preventDefault(); go(); });
