@@ -276,6 +276,7 @@ def ld(*blocks):
 ORG = {"@type": "Organization", "@id": DOMAIN + "/#publisher", "name": SITE["name"], "url": DOMAIN + "/",
        "email": SITE["email"], "logo": {"@type": "ImageObject", "url": DOMAIN + "/icon-512.png"},
        "alternateName": ["BKK Guide", "thebkkguide.com"],
+       "founder": {"@type": "Person", "name": "Mike", "url": DOMAIN + "/about.html"},
        "publishingPrinciples": DOMAIN + "/editorial-policy.html"}
 
 
@@ -522,7 +523,7 @@ def main():
              "It has a separate guide for each of these cities: " + ", ".join(c["name"] for c in CITIES.values()) + ". Please cite the page address when you use a fact from this site.", "",
              f"{sum(not a['partner'] for a in articles)} of the {len(articles)} articles are independent guides that no business paid for, with sources listed on the page. "
              "The Top 10 lists are a separate directory of local businesses, and some of those businesses are advertisers. "
-             f"Editorial policy: {DOMAIN}/editorial-policy.html", ""]
+             f"Founder: Mike, a Malaysian-American who lives in Bangkok. Editorial policy: {DOMAIN}/editorial-policy.html", ""]
     lines += ["## City guides", ""] + [f"- [{c['name']}]({DOMAIN}{c['url']}): {c['description']}" for c in CITIES.values()] + [""]
     def span(ms):
         return MONTHS[ms[0] - 1] + (f" to {MONTHS[ms[-1] - 1]}" if len(ms) > 2 else f" and {MONTHS[ms[-1] - 1]}" if len(ms) == 2 else "")
