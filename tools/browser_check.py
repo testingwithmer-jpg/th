@@ -45,6 +45,9 @@ with sync_playwright() as p:
                     pg.screenshot(path=str(out / f"{engine}-{w}-{u.strip('/').replace('/', '_') or 'home'}.png"), clip={"x": 0, "y": 0, "width": w, "height": h * 3}, full_page=True)
             pg.goto("http://127.0.0.1:8199/"); pg.wait_for_timeout(1500)
             lines.append(f"note: {engine} {w}: city video " + str(pg.evaluate("(() => { const v = document.querySelector('.layer.on video'); return v ? (v.classList.contains('ready') ? 'plays' : 'photo shown, video state ' + v.readyState + ' error ' + (v.error && v.error.code)) : 'not started'; })()")))
+            if pg.evaluate("document.querySelector('.pause').classList.contains('off')"): lines.append(f"{engine} {w}: video button shows the wrong icon"); bad += 1
+            pg.click(".pause")
+            if pg.inner_text(".pause").strip() != "Play video" or pg.evaluate("[...document.querySelectorAll('video')].some(v => !v.paused)"): lines.append(f"{engine} {w}: video does not pause"); bad += 1
             fold = pg.evaluate("Math.round(document.querySelector('.names li:last-child').getBoundingClientRect().bottom) - innerHeight")
             if fold > 0 and h > w: lines.append(f"{engine} {w}: last city name is {fold}px below the screen"); bad += 1
             pg.click('.months button[data-month="7"]')

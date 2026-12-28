@@ -24,7 +24,7 @@
   // City videos. Nothing downloads until the picture is on screen, and people who save data or avoid motion keep the photo.
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches, saver = navigator.connection?.saveData;
   const pause = $(".pause");
-  let stopped = calm || saver;
+  let stopped = Boolean(calm || saver);
   const play = box => {
     let v = $("video", box);
     if (stopped) return;
