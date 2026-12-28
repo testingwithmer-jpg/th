@@ -163,11 +163,14 @@ items:
     primary: true
 - name: Best Tailor Phuket Patong
   id: best-tailor-phuket-patong
-  area_photo: photos/phuket-patong-8.jpg
   area: Patong Beach
   category: Tailor, Patong Beach
   location: 191/44 Rat Uthit 200 Pi Road, Patong, Phuket 83150
-  photos: []
+  photos:
+  - file: best tailor phuket 1.webp
+    alt: Best Tailor Phuket Patong shop sign and fabric display
+  - file: best tailor phuket 2.webp
+    alt: Jackets and fabric shelves inside Best Tailor Phuket Patong
   headline: Custom Suits on Rat Uthit Road
   text: Best Tailor Phuket Patong is a suit shop on Rat Uthit 200 Pi Road in Patong. It makes custom suits, jackets,
     trousers and shirts.
