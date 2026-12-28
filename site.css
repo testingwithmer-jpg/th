@@ -316,3 +316,4 @@ body{font-size:1rem}
 .listing-top.no-photos{grid-template-columns:1fr}
 .strip .no-photo{background:var(--green)}
 .strip .no-photo .where{position:absolute;right:0;top:0;z-index:1;background:var(--ink);color:var(--white);padding:.35rem .6rem;font:600 .9375rem/1.2 var(--head)}
+.photos:has(a:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}

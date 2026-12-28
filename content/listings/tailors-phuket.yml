@@ -119,11 +119,14 @@ items:
     primary: true
 - name: New David Jone Fashion
   id: new-david-jone-fashion
-  area_photo: photos/phuket-patong-4.jpg
   area: Patong Beach
   category: Tailor, Patong Beach
   location: 237/7 Patong OTOP Shopping Paradise, Rat Uthit 200 Pi Road, Patong, Phuket 83150
-  photos: []
+  photos:
+  - file: new david jone 1.webp
+    alt: New David Jone Fashion shopfront in Patong, Phuket
+  - file: new david jone 2.webp
+    alt: Part-made jacket and fabric shelves at New David Jone Fashion
   headline: Made to Measure at Patong OTOP
   text: New David Jone Fashion is in the Patong OTOP shopping area and has more than 20 years of experience. It
     makes suits, shirts and other clothing for men and women.
