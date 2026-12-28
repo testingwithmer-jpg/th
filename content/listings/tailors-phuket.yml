@@ -185,11 +185,16 @@ items:
     primary: true
 - name: Master Cut Bespoke Tailor
   id: master-cut-bespoke-tailor
-  area_photo: photos/phuket-kata-2.jpg
   area: Kata Beach
   category: Tailor, Kata Beach
   location: 88/29-30 Kata Road, Kata Beach, Karon, Phuket 83100
-  photos: []
+  photos:
+  - file: master cut 1.webp
+    alt: Three-piece suit outside Master Cut Bespoke Tailor in Kata, Phuket
+  - file: master cut 2.webp
+    alt: Four men in tailored suits inside Master Cut Bespoke Tailor
+  - file: master cut 3.webp
+    alt: Two men in tailored suits at Master Cut Bespoke Tailor
   headline: Suits and Dresses in Kata
   text: Master Cut Bespoke Tailor is on Kata Road, close to Kata Beach. It makes suits, shirts, trousers and dresses
     to order.
