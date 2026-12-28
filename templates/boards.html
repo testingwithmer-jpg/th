@@ -1,22 +1,18 @@
-{% macro loop(c, eager=False) %}
-<div class="loop" data-loop="/assets/video/{{ c.key }}" data-v="{{ video_v(c.key) }}">{{ img('photos/loop-' ~ c.key ~ '.jpg', '', '100vw', eager=eager) }}</div>
-{% endmacro %}
-
-{% macro pause() %}
-<button class="pause" type="button" hidden><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path class="p1" d="M5 3h4v14H5zM11 3h4v14h-4z"/><path class="p2" d="M5 3l12 7-12 7z"/></svg><span>Pause video</span></button>
+{% macro cover(c, eager=False) %}
+<picture><source media="(max-aspect-ratio: 3/4)" srcset="{{ pic('photos/hero-' ~ c.key ~ '-tall.jpg').srcset }}" sizes="62svh">{{ img('photos/hero-' ~ c.key ~ '.jpg', c.cover_alt, 'max(100vw, 152svh)', eager=eager) }}</picture>
 {% endmacro %}
 
 {% macro stage(c, heading, intro) %}
 <section class="stage {{ c.layout }}">
-  {{ loop(c, True) }}
+  {{ cover(c, True) }}
   <div class="wrap"><div class="stage-text">
     <h1>{{ c.name }}<span lang="th">{{ c.thai }}</span></h1>
     <p class="big">{{ heading }}</p>
     <p>{{ intro }}</p>
     {{ caller() }}
   </div></div>
-  {{ pause() }}
 </section>
+<div class="weave"></div>
 {% endmacro %}
 
 {% macro sights(c) %}
@@ -73,6 +69,6 @@
 {% macro onward(c) %}
 <section class="wrap block onward">
   <h2>Go on to</h2>
-  <ul>{% for o in cities.values() if o.key != c.key %}<li><a href="{{ o.url }}" data-click="city/{{ o.key }}/open">{{ img('photos/loop-' ~ o.key ~ '.jpg', '', '(max-width: 700px) 45vw, 200px') }}<b>{{ o.name }}</b></a></li>{% endfor %}</ul>
+  <ul>{% for o in cities.values() if o.key != c.key %}<li><a href="{{ o.url }}" data-click="city/{{ o.key }}/open">{{ img('photos/hero-' ~ o.key ~ '.jpg', '', '(max-width: 700px) 45vw, 200px') }}<b>{{ o.name }}</b></a></li>{% endfor %}</ul>
 </section>
 {% endmacro %}

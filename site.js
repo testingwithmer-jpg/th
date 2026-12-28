@@ -10,69 +10,57 @@
     button.textContent = open ? "Close" : "Menu";
   });
 
-  // Remember the last city, and offer it on the front page.
-  const memory = { get() { try { return localStorage.getItem("city"); } catch { return null; } }, set(v) { try { localStorage.setItem("city", v); } catch {} } };
-  const here = document.body.dataset.city, last = $(".last");
-  if (here) memory.set(here);
-  if (last) {
-    const door = memory.get() && $(`.names a[href="/${CSS.escape(memory.get())}/"]`);
-    if (door) { const a = $("a", last); a.href = door.getAttribute("href"); a.textContent = "Back to " + door.dataset.name; last.hidden = false; }
-  }
   const tab = $(".citybar [aria-current]");
   if (tab) tab.parentElement.scrollLeft = tab.offsetLeft - 40;
 
-  // City videos. Nothing downloads until the picture is on screen, and people who save data or avoid motion keep the photo.
-  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches, saver = navigator.connection?.saveData;
-  const pause = $(".pause");
-  let stopped = Boolean(calm || saver);
-  const play = box => {
-    let v = $("video", box);
-    if (stopped) return;
-    if (!v) {
-      v = document.createElement("video");
-      v.muted = v.loop = v.playsInline = true;
-      v.setAttribute("aria-hidden", "true");
-      v.tabIndex = -1;
-      v.src = box.dataset.loop + (innerWidth <= 800 ? "-small" : "") + ".mp4?v=" + box.dataset.v;
-      v.addEventListener("playing", () => v.classList.add("ready"), { once: true });
-      box.append(v);
-    }
-    v.play().catch(() => {});
-  };
-  const hush = box => $("video", box)?.pause();
-  const board = $(".board"), stage = $(".stage .loop");
-  let resume = () => {}, halt = () => {};
-  if (stage) { resume = () => play(stage); halt = () => hush(stage); }
-  if (board) {
-    const names = $$(".names a"), layers = $$(".layer");
-    let at = 0, timer = null, held = false;
+  // Front page: each city name brings up its photograph
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const hero = $("[data-hero]");
+  if (hero) {
+    const names = $$(".names a", hero), pics = $$(".cover-pics > div", hero), line = $(".cover-line", hero);
+    let at = 0, held = false;
     const show = i => {
       at = i;
       names.forEach((n, k) => n.classList.toggle("on", k === i));
-      layers.forEach((l, k) => { l.classList.toggle("on", k === i); if (k === i) play($(".loop", l)); else setTimeout(() => { if (at !== k) hush($(".loop", l)); }, 700); });
+      pics.forEach((p, k) => p.classList.toggle("on", k === i));
+      $("span", line).textContent = names[i].dataset.thai;
+      $("b", line).textContent = names[i].dataset.line;
     };
-    const turn = () => { clearInterval(timer); if (!stopped) timer = setInterval(() => { if (!held) show((at + 1) % names.length); }, 6000); };
+    // The other photographs load once the page is up, so the first one is not slowed down.
+    addEventListener("load", () => $$("img", hero).forEach(p => { p.loading = "eager"; }));
     names.forEach((n, i) => {
       n.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") { held = true; show(i); } });
-      n.addEventListener("focus", () => { held = true; show(i); });
+      n.addEventListener("focus", () => { if (n.matches(":focus-visible")) { held = true; show(i); } });
       n.addEventListener("blur", () => { held = false; });
     });
-    $(".names").addEventListener("pointerleave", () => { held = false; turn(); });
-    resume = () => { play($(".loop", layers[at])); turn(); };
-    halt = () => { clearInterval(timer); layers.forEach(l => hush($(".loop", l))); };
-  }
-  const screen1 = board || $(".stage");
-  if (screen1) {
-    new IntersectionObserver(([e]) => e.isIntersecting ? resume() : halt()).observe(screen1);
-    const label = () => { pause.hidden = false; pause.classList.toggle("off", stopped); $("span", pause).textContent = stopped ? "Play video" : "Pause video"; };
-    label();
-    pause.addEventListener("click", () => { stopped = !stopped; label(); stopped ? halt() : resume(); });
+    $(".names", hero).addEventListener("pointerleave", () => { held = false; });
+    if (!still) setInterval(() => { if (!held && !document.hidden && scrollY < innerHeight) show((at + 1) % names.length); }, 5000);
   }
 
-  // Month planner, opened at the visitor's own month
-  const months = $$(".months button"), now = String(new Date().getMonth() + 1);
-  const pick = m => { months.forEach(b => b.setAttribute("aria-pressed", b.dataset.month === m)); $$(".month").forEach(d => { d.hidden = d.dataset.month !== m; }); };
-  if (months.length) { pick(now); months.forEach(b => b.addEventListener("click", () => pick(b.dataset.month))); }
+  // Front page map: the month colours the pins, and a pin brings up its card
+  const now = String(new Date().getMonth() + 1), atlas = $("[data-seasons]");
+  if (atlas) {
+    const seasons = JSON.parse(atlas.dataset.seasons), word = { good: "Go", mixed: "Mixed", poor: "Avoid" };
+    const pins = $$("[data-pin]", atlas), cards = $$("[data-card]", atlas), months = $$(".months button", atlas);
+    const pick = id => { cards.forEach(c => c.classList.toggle("on", c.dataset.card === id)); pins.forEach(p => p.classList.toggle("on", p.dataset.pin === id)); };
+    const month = m => {
+      months.forEach(b => b.setAttribute("aria-pressed", b.dataset.month === m));
+      pins.forEach(p => { p.classList.remove("good", "mixed", "poor"); p.classList.add(seasons[p.dataset.pin][m - 1][0]); });
+      cards.forEach(c => { const [lv, text] = seasons[c.dataset.card][m - 1], tag = $(".lv", c); tag.className = "lv " + lv; tag.textContent = word[lv]; $("p", c).textContent = text; });
+    };
+    month(now);
+    months.forEach(b => b.addEventListener("click", () => {
+      month(b.dataset.month);
+      // If the open card is a poor choice for this month, move to a better one.
+      const on = $(".on[data-pin]", atlas);
+      if (on.classList.contains("poor")) pick((pins.find(p => p.classList.contains("good")) || on).dataset.pin);
+    }));
+    pins.forEach(p => {
+      ["pointerenter", "focus"].forEach(t => p.addEventListener(t, () => pick(p.dataset.pin)));
+      // On a phone the first tap shows the card, and the card opens the city.
+      p.addEventListener("click", e => { if (matchMedia("(hover: none)").matches) { e.preventDefault(); pick(p.dataset.pin); } });
+    });
+  }
   $(`.year [data-month="${now}"]`)?.classList.add("now");
 
   // Back returns to the page the visitor came from on this site, or to the section if they arrived from elsewhere.

@@ -53,5 +53,5 @@ On the first Thursday of each month, use six of your web searches for these, one
 
 - Seasons, sights, food, day plans and fares are in `content/city-boards.yml`. When an article finds a new price, change it there too, and in the first-time guide.
 - Festival and closure dates are in `content/calendar.yml`. Rows leave the site after their end date. Add the next year's dates each autumn.
-- City videos are in `assets/video`. `tools/make_loop.py` makes them from footage and photographs, and lists the shots for each city. Credit every source in `content/photo-credits.yml`.
-- The front page picks its articles by itself, one city at a time.
+- The opening photograph for each city is `assets/photos/hero-<city>.jpg`, at least 2,560 pixels wide. The round dishes on the front page are at the end of `content/city-boards.yml`.
+- The front page picks its articles by itself, one city at a time. The newest article for all of Thailand, or else the newest from Bangkok, is the large story.

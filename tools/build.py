@@ -15,7 +15,7 @@ from PIL import Image, ImageOps
 
 ROOT = Path(__file__).resolve().parent.parent
 CONTENT, ASSETS, SIZES = ROOT / "content", ROOT / "assets", ROOT / "assets" / "sizes"
-WIDTHS = (480, 960, 1600)
+WIDTHS = (480, 960, 1600, 2560)
 TODAY = dt.date.fromisoformat(os.environ["BUILD_DATE"]) if os.environ.get("BUILD_DATE") else dt.datetime.now(dt.timezone(dt.timedelta(hours=7))).date()
 
 
@@ -81,10 +81,6 @@ def nice_date(value):
 
 def slugify(text):
     return re.sub(r"[^a-z0-9]+", "-", html.unescape(re.sub("<[^>]+>", "", text)).lower()).strip("-")
-
-
-def video_v(key):
-    return hashlib.md5((ASSETS / f"video/{key}.mp4").read_bytes()).hexdigest()[:6]
 
 
 # ---------------------------------------------------------------- pictures
@@ -384,7 +380,8 @@ def main():
     env.globals.update(site=SITE, img=img, pic=picture, section_url=section_url, sections=SITE["sections"], live=live_sections, lists=lists,
                        profiles=profiles, articles=articles, cities=CITIES, city_css=city_css, ads_for=ads_for, v=css_v, year=TODAY.year, domain=DOMAIN, quote=quote,
                        by_slug={a["slug"]: a for a in articles})
-    env.globals.update(MONTHS=MONTHS, LEVELS=LEVELS, calendar_for=calendar_for, this_month=TODAY.month, video_v=video_v)
+    env.globals.update(MONTHS=MONTHS, LEVELS=LEVELS, calendar_for=calendar_for, this_month=TODAY.month, dishes=BOARDS['dishes'], map_path=(ROOT / 'templates/map-path.txt').read_text(),
+                       seasons={k: [[c['by_month'][m]['level'], c['by_month'][m]['text']] for m in range(1, 13)] for k, c in CITIES.items()})
     env.filters["nice_date"] = nice_date
     pages = []
 

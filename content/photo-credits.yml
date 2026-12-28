@@ -454,33 +454,87 @@ photos/see-hua-hin-takiab.jpg:
   licence: CC BY-SA 4.0
   licence_url: https://creativecommons.org/licenses/by-sa/4.0
   page: https://commons.wikimedia.org/wiki/File:Khao_Takiab_2018.jpg
-video/bangkok-1:
-  subject: Wat Arun from the river (video, shortened)
-  author: Nesnad
+photos/hero-bangkok.jpg:
+  subject: Grand Palace and Wat Phra Kaew at dawn
+  author: Nawit science
   licence: CC BY-SA 4.0
   licence_url: https://creativecommons.org/licenses/by-sa/4.0
-  page: https://commons.wikimedia.org/wiki/File:Wat_Arun_from_the_river_-_2018_Aug_11.ogv
-video/bangkok-2:
-  subject: Chao Phraya River (video, shortened)
-  author: Deror avi
-  licence: CC BY-SA 4.0
-  licence_url: https://creativecommons.org/licenses/by-sa/4.0
-  page: https://commons.wikimedia.org/wiki/File:Chao_Phraya_River_in_Bangkok_MVI_4931.webm
-video/pattaya-1:
-  subject: Jomtien from the water (video, shortened)
-  author: Don Ramey Logan
-  licence: CC BY-SA 4.0
-  licence_url: https://creativecommons.org/licenses/by-sa/4.0
-  page: https://commons.wikimedia.org/wiki/File:Pattaya_Jomtien_private_beach_at_Birds_and_Bees_resort_in_Pattaya_Thailand_by_Don_Ramey_Logan.webm
-video/krabi-1:
-  subject: Maya Bay lagoon (video, shortened)
-  author: Deror Avi
+  page: https://commons.wikimedia.org/wiki/File:Temple_of_the_Emerald_Buddha.jpg
+photos/hero-phuket.jpg:
+  subject: Khao Phing Kan, Phang Nga Bay
+  author: Diego Delso
   licence: CC BY-SA 3.0
   licence_url: https://creativecommons.org/licenses/by-sa/3.0
-  page: https://commons.wikimedia.org/wiki/File:Maya_Bay_P1120628.ogv
-video/krabi-2:
-  subject: Railay at sunset (video, shortened)
-  author: deror_avi
+  page: https://commons.wikimedia.org/wiki/File:Isla_Tapu,_Phuket,_Tailandia,_2013-08-20,_DD_36.JPG
+photos/hero-koh-samui.jpg:
+  subject: Ang Thong marine park
+  author: Vyacheslav Argenberg
+  licence: CC BY 4.0
+  licence_url: https://creativecommons.org/licenses/by/4.0
+  page: https://commons.wikimedia.org/wiki/File:Mu_Ko_Ang_Thong,_Islands_in_the_sea_2,_Thailand.jpg
+photos/hero-pattaya.jpg:
+  subject: Sanctuary of Truth, Pattaya
+  author: Hosseinemami1988
+  licence: CC BY-SA 4.0
+  licence_url: https://creativecommons.org/licenses/by-sa/4.0
+  page: https://commons.wikimedia.org/wiki/File:1K1A4573.jpg
+photos/hero-chiang-mai.jpg:
+  subject: Lanterns in Chiang Mai
+  author: Random username 083794703875938
+  licence: CC0
+  licence_url: http://creativecommons.org/publicdomain/zero/1.0/deed.en
+  page: https://commons.wikimedia.org/wiki/File:%E0%B9%82%E0%B8%84%E0%B8%A1%E0%B9%81%E0%B8%82%E0%B8%A7%E0%B8%99%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%95%E0%B8%B9%E0%B8%97%E0%B9%88%E0%B8%B2%E0%B9%81%E0%B8%9E_%E0%B9%91_-_Hanging_lanterns_(khom_khwaen)_at_Tha_Phae_Gate_1.jpg
+photos/hero-krabi.jpg:
+  subject: Maya Bay
+  author: Diego Delso
   licence: CC BY-SA 3.0
   licence_url: https://creativecommons.org/licenses/by-sa/3.0
-  page: https://commons.wikimedia.org/wiki/File:Railay_Beach_P1120784.ogv
+  page: https://commons.wikimedia.org/wiki/File:Playa_Maya,_Ko_Phi_Phi,_Tailandia,_2013-08-19,_DD_13.JPG
+photos/hero-hua-hin.jpg:
+  subject: Phraya Nakhon Cave
+  author: BerryJ
+  licence: CC BY-SA 4.0
+  licence_url: https://creativecommons.org/licenses/by-sa/4.0
+  page: https://commons.wikimedia.org/wiki/File:01-%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B8%99%E0%B8%B1%E0%B9%88%E0%B8%87%E0%B8%84%E0%B8%B9%E0%B8%AB%E0%B8%B2%E0%B8%84%E0%B8%A4%E0%B8%AB%E0%B8%B2%E0%B8%AA%E0%B8%99%E0%B9%8C.jpg
+photos/dish-tom-yum.jpg:
+  subject: Tom yum goong
+  author: Andy Li
+  licence: CC0
+  licence_url: http://creativecommons.org/publicdomain/zero/1.0/deed.en
+  page: https://commons.wikimedia.org/wiki/File:Tom_Yum_Goong_Noodle_Soup_-_Nok_Nok_Kitchen_at_The_Cow_2024-03-28.jpg
+photos/dish-boat-noodles.jpg:
+  subject: Boat noodles
+  author: Zheng Zhou
+  licence: CC BY-SA 4.0
+  licence_url: https://creativecommons.org/licenses/by-sa/4.0
+  page: https://commons.wikimedia.org/wiki/File:Boat_Noodles_with_sliced_beef_round_steak,_beef_ball,_braised_shank_and_tendon.jpg
+photos/dish-massaman.jpg:
+  subject: Massaman curry
+  author: Vee Satayamas
+  licence: CC BY 4.0
+  licence_url: https://creativecommons.org/licenses/by/4.0
+  page: https://commons.wikimedia.org/wiki/File:Masaman-curry.jpg
+photos/dish-green-curry.jpg:
+  subject: Green curry with roti
+  author: Takeaway
+  licence: CC BY-SA 3.0
+  licence_url: https://creativecommons.org/licenses/by-sa/3.0
+  page: https://commons.wikimedia.org/wiki/File:Thai_green_chicken_curry_and_roti.jpg
+photos/dish-chicken-rice.jpg:
+  subject: Khao man gai
+  author: Another Believer
+  licence: CC BY-SA 4.0
+  licence_url: https://creativecommons.org/licenses/by-sa/4.0
+  page: https://commons.wikimedia.org/wiki/File:Nong%27s_Khao_Man_Gai,_Portland,_2026.jpg
+photos/dish-prawns.jpg:
+  subject: Grilled river prawns
+  author: Takeaway
+  licence: CC BY-SA 3.0
+  licence_url: https://creativecommons.org/licenses/by-sa/3.0
+  page: https://commons.wikimedia.org/wiki/File:Kung_yang.JPG
+photos/dish-mango.jpg:
+  subject: Mango sticky rice
+  author: Dennis Wong from Hong Kong, Hong Kong
+  licence: CC BY 2.0
+  licence_url: https://creativecommons.org/licenses/by/2.0
+  page: https://commons.wikimedia.org/wiki/File:Mango_sticy_rice_(3859549574).jpg

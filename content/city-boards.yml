@@ -3,6 +3,12 @@
 # sights: photo and link are optional. Check prices when the matching article is updated.
 bangkok:
   thai: กรุงเทพฯ
+  cover_alt: A monk walks past the Grand Palace in Bangkok, reflected in still water
+  pin: {x: 129, y: 280, label: left}
+  facts:
+  - {label: Best months, value: Nov to Feb, note: cooler and mostly dry}
+  - {label: Airport train, value: ฿45, note: Suvarnabhumi to Phaya Thai}
+  - {label: Grand Palace, value: ฿500, note: "last tickets 15:30"}
   season:
   - {months: [11, 12, 1, 2], level: good, text: Cooler and mostly dry. The best weather for walking.}
   - {months: [3, 4, 5], level: mixed, text: "Very hot. Start early, rest at midday and use the river."}
@@ -10,6 +16,8 @@ bangkok:
   - {months: [9, 10], level: poor, text: The wettest weeks. Plan indoor places for the afternoon.}
 phuket:
   thai: ภูเก็ต
+  cover_alt: A longtail boat passing the tall rock of Ko Tapu in Phang Nga Bay
+  pin: {x: 42, y: 521, label: left}
   season:
   - {months: [11, 12, 1, 2, 3, 4], level: good, text: Dry days and a calmer sea on the west coast.}
   - {months: [5, 6, 7, 8], level: mixed, text: Cheaper rooms and some sun. Red flags are common on west coast beaches.}
@@ -41,6 +49,8 @@ phuket:
   - {trip: Patong to Phuket Town, how: Bus, price: ฿50}
 koh-samui:
   thai: เกาะสมุย
+  cover_alt: Green islands in blue water at Ang Thong marine park
+  pin: {x: 109, y: 455, label: right}
   season:
   - {months: [1], level: good, text: "Good beach weather, though the sea can still be rough early in the month."}
   - {months: [2, 3, 4], level: good, text: The driest and sunniest weeks of the year.}
@@ -75,6 +85,8 @@ koh-samui:
   - {trip: Ang Thong park fee, how: Cash on the day, price: ฿300}
 pattaya:
   thai: พัทยา
+  cover_alt: A horse and carriage outside the Sanctuary of Truth in Pattaya
+  pin: {x: 145, y: 314, label: right}
   season:
   - {months: [11, 12, 1, 2], level: good, text: Dry with a light breeze. The best months for Koh Larn.}
   - {months: [3, 4], level: good, text: "Hot and mostly dry, with calm water."}
@@ -107,6 +119,8 @@ pattaya:
   - {trip: Bali Hai Pier to Koh Larn, how: Public ferry, price: ฿40}
 chiang-mai:
   thai: เชียงใหม่
+  cover_alt: Rows of glowing paper lanterns at Tha Phae Gate in Chiang Mai
+  pin: {x: 68, y: 71, label: right}
   season:
   - {months: [11, 12, 1], level: good, text: "Dry days, cool evenings and clear hills."}
   - {months: [2], level: mixed, text: Good at the start of the month. Smoke often builds from the middle.}
@@ -142,6 +156,8 @@ chiang-mai:
   - {trip: Bangkok to Chiang Mai, how: Second-class sleeper, price: "฿940 to ฿1,200"}
 krabi:
   thai: กระบี่
+  cover_alt: Longtail boats drawn up on the sand at Maya Bay
+  pin: {x: 65, y: 515, label: right}
   season:
   - {months: [12, 1, 2, 3], level: good, text: The calmest sea and clearest water.}
   - {months: [4, 11], level: good, text: "Mostly dry, with fewer people than at New Year."}
@@ -175,6 +191,8 @@ krabi:
   - {trip: Hong Islands, how: Longtail tour, price: "฿1,200 to ฿1,500"}
 hua-hin:
   thai: หัวหิน
+  cover_alt: Sunlight falling on the royal pavilion inside Phraya Nakhon Cave
+  pin: {x: 108, y: 329, label: left}
   season:
   - {months: [11, 12, 1, 2], level: good, text: Comfortable evenings for the beach and the markets.}
   - {months: [3, 4, 5], level: mixed, text: Hot but mostly dry. Busy on Thai holidays.}
@@ -207,3 +225,15 @@ hua-hin:
   - {trip: Mo Chit 2 to Hua Hin, how: Van, price: ฿220 to ฿313}
   - {trip: Sam Roi Yot park, how: Foreign adult, price: ฿200}
   - {trip: Boat to the cave beach, how: Whole boat return, price: About ฿400}
+
+# The round dishes on the front page. link is the article each one opens.
+dishes:
+- {name: Tom yum goong, where: Bangkok, photo: dish-tom-yum.jpg, link: bangkok-food-guide}
+- {name: Khao soi, where: Chiang Mai, photo: see-chiang-mai-khao-soi.jpg, link: chiang-mai-food-guide}
+- {name: Pad thai, where: Everywhere, photo: pad-thai.jpg, link: bangkok-food-guide}
+- {name: Boat noodles, where: Bangkok, photo: dish-boat-noodles.jpg, link: bangkok-food-guide}
+- {name: Massaman curry, where: The south, photo: dish-massaman.jpg, link: krabi-things-to-do}
+- {name: River prawns, where: Ayutthaya, photo: dish-prawns.jpg, link: ayutthaya-day-trip-from-bangkok}
+- {name: Khao man gai, where: Lunch counters, photo: dish-chicken-rice.jpg, link: bangkok-food-guide}
+- {name: Green curry, where: Central Thailand, photo: dish-green-curry.jpg, link: bangkok-food-guide}
+- {name: Mango sticky rice, where: March to June, photo: dish-mango.jpg, link: bangkok-food-guide}
