@@ -95,11 +95,16 @@ items:
     primary: true
 - name: RK Fashions
   id: rk-fashions
-  area_photo: photos/phuket-patong-2.jpg
   area: Patong Beach
   category: Tailor, Patong Beach
   location: 104/34-35 Soi Post Office, Thaweewong Road, Patong, Phuket 83150
-  photos: []
+  photos:
+  - file: rk fashions 1.webp
+    alt: RK Fashions shopfront in Patong, Phuket, at night
+  - file: rk fashions 2.webp
+    alt: RK Fashions sign and window display by day
+  - file: rk fashions 3.webp
+    alt: Fabric shelves and jackets inside RK Fashions
   headline: Third-Generation Family Tailor
   text: RK Fashions is a third-generation tailoring business just off the Patong beach road. The shop dates from
     1994 and makes suits, shirts and dresses.
