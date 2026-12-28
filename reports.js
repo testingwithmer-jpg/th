@@ -3,8 +3,8 @@
   const API = (window.TEST_API || window.COUNTER) + "/api/v0";
   const KEY = "goatcounter-key";
   const nf = new Intl.NumberFormat("en-GB");
-  const ACTIONS = { website: "Website", maps: "Map and directions", call: "Phone", email: "Email", whatsapp: "WhatsApp", instagram: "Instagram", article: "Read the article", photo: "Opened a photo", link: "Link in the article" };
-  const CONTACT = ["website", "maps", "call", "email", "whatsapp", "instagram", "link"];
+  const ACTIONS = { website: "Website", maps: "Map and directions", call: "Phone", email: "Email", whatsapp: "WhatsApp", instagram: "Instagram", facebook: "Facebook", tiktok: "TikTok", article: "Read the article", photo: "Opened a photo", link: "Link in the article" };
+  const CONTACT = ["website", "maps", "call", "email", "whatsapp", "instagram", "facebook", "tiktok", "link"];
   let data = null, csv = [];
 
   const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids.filter(k => k != null)); return n; };

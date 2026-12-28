@@ -73,6 +73,15 @@ items:
   - type: call
     label: Call +66 61 175 8486
     url: tel:+66611758486
+  - type: email
+    label: Email
+    url: mailto:hello@anthonysbespoketailor.com
+  - type: instagram
+    label: Instagram
+    url: https://www.instagram.com/anthonysbespoketailorphuket/
+  - type: facebook
+    label: Facebook
+    url: https://www.facebook.com/anthonysbespoketailor/
 - name: Star Tailor House
   id: star-tailor-house
   area: Patong Beach
@@ -93,10 +102,28 @@ items:
   - Suits & Shirts
   - Dresses
   links:
+  - type: website
+    label: Visit official website
+    url: https://www.startailorphuket.com/
+    primary: true
   - type: maps
     label: Get directions
     url: https://www.google.com/maps/search/?api=1&query=Star+Tailor+House+Bespoke+Tailor+Phuket+Patong
-    primary: true
+  - type: whatsapp
+    label: WhatsApp
+    url: https://wa.me/66818916091
+  - type: call
+    label: Call +66 81 891 6091
+    url: tel:+66818916091
+  - type: email
+    label: Email
+    url: mailto:info@startailorphuket.com
+  - type: instagram
+    label: Instagram
+    url: https://www.instagram.com/startailorhouse/
+  - type: facebook
+    label: Facebook
+    url: https://www.facebook.com/startailorhousephuket/
 - name: RK Fashions
   id: rk-fashions
   area: Patong Beach
@@ -117,10 +144,28 @@ items:
   - Family Business
   - Suits, Shirts & Dresses
   links:
+  - type: website
+    label: Visit official website
+    url: https://rkfashions.com/
+    primary: true
   - type: maps
     label: Get directions
     url: https://www.google.com/maps/search/?api=1&query=RK+Fashions+Bespoke+Tailor+Soi+Post+Office+Patong+Phuket
-    primary: true
+  - type: whatsapp
+    label: WhatsApp
+    url: https://wa.me/66818912273
+  - type: call
+    label: Call +66 81 891 2273
+    url: tel:+66818912273
+  - type: email
+    label: Email
+    url: mailto:info@rkfashions.com
+  - type: instagram
+    label: Instagram
+    url: https://www.instagram.com/inforkfashions.com/
+  - type: facebook
+    label: Facebook
+    url: https://www.facebook.com/rkfashions.phuket/
 - name: New David Jone Fashion
   id: new-david-jone-fashion
   area: Patong Beach
@@ -139,10 +184,28 @@ items:
   - Men's & Women's Clothing
   - Suits & Shirts
   links:
+  - type: website
+    label: Visit official website
+    url: https://newdjtailor.com/
+    primary: true
   - type: maps
     label: Get directions
     url: https://www.google.com/maps/search/?api=1&query=New+David+Jone+Fashion+Patong+OTOP+Phuket
-    primary: true
+  - type: whatsapp
+    label: WhatsApp
+    url: https://wa.me/66816077255
+  - type: call
+    label: Call +66 81 607 7255
+    url: tel:+66816077255
+  - type: email
+    label: Email
+    url: mailto:newdavidjonefashion@gmail.com
+  - type: instagram
+    label: Instagram
+    url: https://www.instagram.com/newdavidjone.fashion/
+  - type: facebook
+    label: Facebook
+    url: https://www.facebook.com/newotopcollection
 - name: Dev's Fashion
   id: devs-fashion
   area: Patong Beach
@@ -161,10 +224,31 @@ items:
   - Jackets & Shirts
   - South Patong
   links:
+  - type: website
+    label: Visit official website
+    url: https://www.devsfashionphuket.com/
+    primary: true
   - type: maps
     label: Get directions
     url: https://www.google.com/maps/search/?api=1&query=Dev%27s+Fashion+Prachanukroh+Road+Patong+Phuket
-    primary: true
+  - type: whatsapp
+    label: WhatsApp
+    url: https://wa.me/66896496401
+  - type: call
+    label: Call +66 89 649 6401
+    url: tel:+66896496401
+  - type: email
+    label: Email
+    url: mailto:info@devsfashionphuket.com
+  - type: instagram
+    label: Instagram
+    url: https://www.instagram.com/devsfashionphuket/
+  - type: facebook
+    label: Facebook
+    url: https://www.facebook.com/Devsfashionbespoketailor
+  - type: tiktok
+    label: TikTok
+    url: https://www.tiktok.com/@devsbespoketailor
 - name: Best Tailor Phuket Patong
   id: best-tailor-phuket-patong
   area: Patong Beach
@@ -187,6 +271,9 @@ items:
     label: Get directions
     url: https://www.google.com/maps/search/?api=1&query=Best+Tailor+Phuket+Patong+Suit+Shop+Rat+Uthit+Road
     primary: true
+  - type: call
+    label: Call +66 80 525 8577
+    url: tel:+66805258577
 - name: Master Cut Bespoke Tailor
   id: master-cut-bespoke-tailor
   area: Kata Beach
@@ -207,10 +294,22 @@ items:
   - Dresses
   - Shirts & Trousers
   links:
+  - type: website
+    label: Visit official website
+    url: https://mastercuttailor.com/
+    primary: true
   - type: maps
     label: Get directions
     url: https://www.google.com/maps/search/?api=1&query=Master+Cut+Bespoke+Tailor+Kata+Beach+Phuket
-    primary: true
+  - type: whatsapp
+    label: WhatsApp
+    url: https://wa.me/66626654772
+  - type: call
+    label: Call +66 62 665 4772
+    url: tel:+66626654772
+  - type: email
+    label: Email
+    url: mailto:info@mastercuttailor.com
 - name: Kata Universal Collection
   id: kata-universal-collection
   area: Kata Beach
@@ -235,6 +334,12 @@ items:
     label: Get directions
     url: https://www.google.com/maps/search/?api=1&query=Kata+Universal+Collection+Tailor+Kata+Beach+Phuket
     primary: true
+  - type: call
+    label: Call +66 83 644 2541
+    url: tel:+66836442541
+  - type: facebook
+    label: Facebook
+    url: https://www.facebook.com/Kata-universal-collection-773350116075920/
 - name: Eleganza Fashion Tailor
   id: eleganza-fashion-tailor
   area: Bang Tao Beach
@@ -255,10 +360,19 @@ items:
   - Sports Jackets
   - Near Laguna Phuket
   links:
+  - type: website
+    label: Visit official website
+    url: https://www.eleganzafashion.net/
+    primary: true
   - type: maps
     label: Get directions
     url: https://www.google.com/maps/search/?api=1&query=Eleganza+Fashion+Tailor+Bangtao+Beach+Phuket
-    primary: true
+  - type: whatsapp
+    label: WhatsApp
+    url: https://wa.me/66958195054
+  - type: call
+    label: Call +66 95 819 5054
+    url: tel:+66958195054
 - name: Chen Bespoke
   id: chen-bespoke
   area: Karon Beach
@@ -289,9 +403,18 @@ items:
   - type: maps
     label: Get directions
     url: https://www.google.com/maps/search/?api=1&query=Chen+Bespoke+Tailor+Karon+Plaza+202%2F1+Karon+Road+Phuket
+  - type: whatsapp
+    label: WhatsApp
+    url: https://wa.me/66835025333
   - type: call
     label: Call +66 83 502 5333
     url: tel:+66835025333
   - type: email
     label: Email Chen Bespoke
     url: mailto:chenbespoke@gmail.com
+  - type: instagram
+    label: Instagram
+    url: https://www.instagram.com/chenbespoketailor/
+  - type: facebook
+    label: Facebook
+    url: https://www.facebook.com/profile.php?id=61583807251347

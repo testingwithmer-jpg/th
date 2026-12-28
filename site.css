@@ -276,6 +276,8 @@ body{font-size:1rem}
 .photos{gap:.4rem}
 .photos img{height:clamp(120px,34vw,190px)}
 .actions a{flex:1 1 100%;text-align:center}
+[data-seen^="phuket-tailors/"] .actions a{flex-basis:calc(50% - .65rem);padding:.72rem .5rem}
+[data-seen^="phuket-tailors/"] .actions .main{flex-basis:100%}
 .details,.banner a{grid-template-columns:1fr}
 .hero{margin-inline:-1rem}
 .hero img{aspect-ratio:3/2}

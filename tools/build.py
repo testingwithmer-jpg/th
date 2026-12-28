@@ -273,6 +273,9 @@ def list_ld(L):
             biz["image"] = DOMAIN + picture(it["photos"][0]["file"])["src"]
         if "call" in links:
             biz["telephone"] = links["call"][4:]
+        same = [links[k] for k in ("instagram", "facebook", "tiktok") if k in links]
+        if same:
+            biz["sameAs"] = same
         items.append({"@type": "ListItem", "position": it["rank"], "item": biz})
     return ld(ORG, {"@type": "ItemList", "name": f"{L['title']} ({L['edition']})", "numberOfItems": len(items),
                     "itemListElement": items}, faq_ld(L["faq"]), {"@type": "WebPage", "name": L["title"], "description": L["answer"], "dateModified": str(L["updated"]),
