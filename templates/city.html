@@ -31,8 +31,4 @@
   {% if thai %}<div class="rules"><h2>For every trip</h2>{% for a in thai %}{% if loop.first %}{{ parts.card(a) }}{% endif %}{% endfor %}</div>{% endif %}
 </section>
 {{ boards.onward(city) }}
-<div class="wrap"><aside class="sell">
-  <p><b>Own a business in {{ city.name }}?</b> Travellers read this page while they plan their trip.</p>
-  <a class="button" href="mailto:{{ site.email }}?subject={{ ('Listing in ' ~ city.name) | urlencode }}" data-click="city/{{ city.key }}/list-business">Get listed in {{ city.name }}</a>
-</aside></div>
 {% endblock %}

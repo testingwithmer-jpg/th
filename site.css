@@ -84,7 +84,6 @@ p{margin:0 0 1em}
 .listrow .all{margin-left:auto;font:500 1rem/1.3 var(--head)}
 .city-block>h2{border-bottom:3px solid var(--yellow);padding-bottom:.5rem;margin:1rem 0 1.5rem}
 .splash .button{margin:0 .5rem .5rem 0}
-.sell{background:var(--tint);border:0!important;border-left:8px solid var(--green)!important}
 .list-page .answer{margin:1.2rem 0 1.5rem;max-width:58rem}
 .compare{margin-top:3rem}
 .questions{max-width:46rem;margin-top:2.5rem}
@@ -114,8 +113,6 @@ p{margin:0 0 1em}
 .partner-row .shot{aspect-ratio:3/2}
 .partner-row h2{margin:.8rem 0}
 .partner-row h2 a{color:var(--ink);text-decoration:none}
-.sell{margin:3.5rem 0 0;padding:1.4rem 1.6rem;border:2px solid var(--green);display:flex;flex-wrap:wrap;gap:.8rem 2rem;align-items:center;justify-content:space-between}
-.sell p{margin:0;font-size:1.125rem}
 .banner{margin:2.5rem 0 0;border:1px solid var(--line)}
 .banner a{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);color:var(--ink);text-decoration:none}
 .banner a>div:last-child{padding:1.2rem 1.4rem}
@@ -285,7 +282,6 @@ body{font-size:1rem}
 .hero img{aspect-ratio:3/2}
 .hero figcaption{padding-inline:1rem}
 .prose{font-size:1.0625rem}
-.sell .button{width:100%;text-align:center}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .profile figure img{width:100%;aspect-ratio:3/2;object-fit:cover}
@@ -314,9 +310,6 @@ body{font-size:1rem}
 .home .places-row{display:flex;overflow-x:auto;gap:.9rem;margin-right:-1rem;padding-bottom:.6rem}
 .home .places-row .card{flex:0 0 42%}
 }
-.hotel-offer{background:var(--deep);color:var(--white);padding:2rem 2.25rem;margin-top:3rem;display:grid;grid-template-columns:minmax(0,1.6fr) auto;gap:1.5rem;align-items:center}
-.hotel-offer p{margin:.5rem 0 0;max-width:55ch}
-@media(max-width:620px){.hotel-offer{grid-template-columns:1fr;padding:1.5rem 1.25rem}}
 .listing-top.no-photos{grid-template-columns:1fr}
 .strip .no-photo{background:var(--green)}
 .strip .no-photo .where{position:absolute;right:0;top:0;z-index:1;background:var(--ink);color:var(--white);padding:.35rem .6rem;font:600 .9375rem/1.2 var(--head)}
@@ -523,7 +516,7 @@ body{font-size:1rem}
 .map a.on .dot,.map a:hover .dot{r:9px;stroke:#fff;stroke-width:3}
 .map a.on text,.map a:hover text{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
 .map a:focus-visible{outline:none}.map a:focus-visible .dot{r:11px;stroke:#fff;stroke-width:4}
-.home .atlas h2,.home .plates h2,.pitch h2{font:400 clamp(1.9rem,1.3rem + 2.6vw,3.4rem)/1.1 var(--show);letter-spacing:-.01em}
+.home .atlas h2,.home .plates h2{font:400 clamp(1.9rem,1.3rem + 2.6vw,3.4rem)/1.1 var(--show);letter-spacing:-.01em}
 .months{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));margin:1.3rem 0 .9rem;border-block:2px solid #fff}
 .months button{appearance:none;background:none;color:#fff;border:0;font:500 1rem/1 var(--head);padding:.95rem 0;cursor:pointer}
 .months button:hover{background:rgba(255,255,255,.16)}
@@ -583,20 +576,15 @@ body{font-size:1rem}
 .mosaic .card .shot{height:auto;aspect-ratio:3/2}
 .mosaic .card:nth-child(-n+2) h3{font-size:clamp(1.35rem,2vw,1.75rem);font-weight:600}
 
-/* For businesses */
-.pitch{background:var(--green);color:#fff;margin-top:clamp(3rem,7vw,6rem);padding:clamp(3rem,6vw,5rem) 0}
-.pitch .wrap{display:grid;grid-template-columns:1.5fr 1fr;gap:1.5rem clamp(2rem,6vw,5rem);align-items:end}
-.pitch p{font-size:1.1875rem}
-.pitch+*{margin-top:0}
-body:has(.pitch) .site-foot{margin-top:0}
-
 /* The name, as wide as the page */
 .wordmark{font:400 11.7vw/1.05 var(--show);letter-spacing:-.03em;color:var(--yellow);text-align:center;white-space:nowrap;margin:2rem 0 0;overflow:hidden}
+.foot-business{display:flex;flex-wrap:wrap;gap:.1rem 1.1rem;border-top:1px solid #46518f;margin-top:2rem;padding-top:1.1rem;font-size:1rem}
+.foot-business p{margin:0}
 .wordmark+.foot-end{border:0;margin-top:1rem}
 
 @media(max-width:1080px){.over .head-row{padding-top:.9rem}}
 @media(max-width:900px){
-.lead,.atlas .wrap,.pitch .wrap,.plates-head,.ranks-head{grid-template-columns:minmax(0,1fr)}
+.lead,.atlas .wrap,.plates-head,.ranks-head{grid-template-columns:minmax(0,1fr)}
 .glance ul{display:flex;overflow-x:auto;scroll-snap-type:x proximity;margin-inline:-1rem;padding-inline:1rem;scrollbar-width:none;gap:1.25rem}
 .glance li{flex:0 0 9.5rem;scroll-snap-align:center}
 .map{max-height:60svh}

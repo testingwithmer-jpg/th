@@ -8,6 +8,5 @@
   {% for name, group in by_city.items() %}
   <section class="city-block"><h2>{{ name }}</h2>{% for L in group %}{{ parts.listrow(L) }}{% endfor %}</section>
   {% endfor %}
-  {{ parts.sell() }}
 </div>
 {% endblock %}

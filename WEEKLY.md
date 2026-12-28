@@ -55,3 +55,7 @@ On the first Thursday of each month, use six of your web searches for these, one
 - Festival and closure dates are in `content/calendar.yml`. Rows leave the site after their end date. Add the next year's dates each autumn.
 - The opening photograph for each city is `assets/photos/hero-<city>.jpg`, at least 2,560 pixels wide. The round dishes on the front page are at the end of `content/city-boards.yml`.
 - The front page picks its articles by itself, one city at a time. The newest article for all of Thailand, or else the newest from Bangkok, is the large story.
+
+## No sales pitches
+
+The invitation to businesses appears once, as the "For businesses" line in the footer. Never add "get listed" or similar wording to a page, menu or article.

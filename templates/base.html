@@ -46,7 +46,6 @@
       {% if not city %}
       {{ item('travel-tips', section_url('travel-tips'), 'Plan your trip') }}
       {{ item('lists', '/lists.html', 'Top 10 lists') }}
-      {{ item('advertise', '/advertise.html', 'List your business') }}
       {{ item('about', '/about.html', 'About') }}
       {% elif city.key != 'bangkok' %}
       {{ item('overview', city.url, city.name ~ ' guide') }}
@@ -99,7 +98,6 @@
       <a href="/search.html">Search</a>
     </nav>
     <nav aria-label="About">
-      <a href="/advertise.html">Advertise</a>
       <a href="/about.html">About and contact</a>
       <a href="/editorial-policy.html">Editorial policy</a>
       <a href="/photo-credits.html">Photo credits</a>
@@ -107,6 +105,7 @@
       <a href="/privacy.html">Privacy</a>
     </nav>
   </div>
+  <div class="wrap foot-business"><p>For businesses</p><a href="/advertise.html">Listings and advertising</a></div>
   <p class="wordmark" aria-hidden="true">The BKK Guide</p>
   <p class="wrap foot-end">&copy; {{ year }} {{ site.name }}, Thailand</p>
 </footer>
