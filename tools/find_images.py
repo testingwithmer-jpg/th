@@ -35,8 +35,10 @@ def clean(value):
 
 
 def search(query):
-    params = dict(action="query", format="json", generator="search", gsrnamespace=6, gsrlimit=40,
-                  gsrsearch=f"filetype:bitmap {query}", prop="imageinfo",
+    # "Category:Name" lists a Commons category, which still works when Commons search is too busy.
+    source = (dict(generator="categorymembers", gcmtitle=query, gcmtype="file", gcmlimit=60) if query.startswith("Category:") else
+              dict(generator="search", gsrnamespace=6, gsrlimit=40, gsrsearch=f"filetype:bitmap {query}"))
+    params = dict(action="query", format="json", **source, prop="imageinfo",
                   iiprop="url|size|extmetadata|mime", iiurlwidth=1920)
     pages = []
     for attempt in range(4):
