@@ -314,6 +314,5 @@ body{font-size:1rem}
 .hotel-offer p{margin:.5rem 0 0;max-width:55ch}
 @media(max-width:620px){.hotel-offer{grid-template-columns:1fr;padding:1.5rem 1.25rem}}
 .listing-top.no-photos{grid-template-columns:1fr}
-.strip .no-photo{background:var(--green);display:grid;place-items:center;padding:.8rem .8rem .8rem 3rem;aspect-ratio:2/1}
-.strip .no-photo .where{color:var(--white);font:600 1.125rem/1.25 var(--head)}
-.strip .no-photo .rank{background:var(--yellow);color:var(--ink)}
+.strip .no-photo{background:var(--green)}
+.strip .no-photo .where{position:absolute;right:0;top:0;z-index:1;background:var(--ink);color:var(--white);padding:.35rem .6rem;font:600 .9375rem/1.2 var(--head)}

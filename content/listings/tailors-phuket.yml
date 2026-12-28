@@ -71,6 +71,7 @@ items:
     url: tel:+66611758486
 - name: Star Tailor House
   id: star-tailor-house
+  area_photo: photos/phuket-patong-3.jpg
   area: Patong Beach
   category: Tailor, Patong Beach
   location: 143/8 Rat Uthit 200 Pi Road, by The Royal Paradise Hotel, Patong, Phuket 83150
@@ -89,6 +90,7 @@ items:
     primary: true
 - name: RK Fashions
   id: rk-fashions
+  area_photo: photos/phuket-patong-2.jpg
   area: Patong Beach
   category: Tailor, Patong Beach
   location: 104/34-35 Soi Post Office, Thaweewong Road, Patong, Phuket 83150
@@ -107,6 +109,7 @@ items:
     primary: true
 - name: New David Jone Fashion
   id: new-david-jone-fashion
+  area_photo: photos/phuket-patong-4.jpg
   area: Patong Beach
   category: Tailor, Patong Beach
   location: 237/7 Patong OTOP Shopping Paradise, Rat Uthit 200 Pi Road, Patong, Phuket 83150
@@ -125,6 +128,7 @@ items:
     primary: true
 - name: Dev's Fashion
   id: devs-fashion
+  area_photo: photos/phuket-patong-5.jpg
   area: Patong Beach
   category: Tailor, Patong Beach
   location: 24 Prachanukroh Road, Patong, Phuket 83150
@@ -143,6 +147,7 @@ items:
     primary: true
 - name: Best Tailor Phuket Patong
   id: best-tailor-phuket-patong
+  area_photo: photos/phuket-patong-8.jpg
   area: Patong Beach
   category: Tailor, Patong Beach
   location: 191/44 Rat Uthit 200 Pi Road, Patong, Phuket 83150
@@ -161,6 +166,7 @@ items:
     primary: true
 - name: Master Cut Bespoke Tailor
   id: master-cut-bespoke-tailor
+  area_photo: photos/phuket-kata-2.jpg
   area: Kata Beach
   category: Tailor, Kata Beach
   location: 88/29-30 Kata Road, Kata Beach, Karon, Phuket 83100
@@ -179,6 +185,7 @@ items:
     primary: true
 - name: Kata Universal Collection
   id: kata-universal-collection
+  area_photo: photos/phuket-kata-6.jpg
   area: Kata Beach
   category: Tailor, Kata Beach
   location: Kata Palace Hotel, Kata Beach, Karon, Phuket 83100
@@ -197,6 +204,7 @@ items:
     primary: true
 - name: Eleganza Fashion Tailor
   id: eleganza-fashion-tailor
+  area_photo: photos/phuket-bangtao-1.jpg
   area: Bang Tao Beach
   category: Tailor, Bang Tao Beach
   location: 72/16 Bang Tao Beach, Choeng Thale, Thalang, Phuket 83110
@@ -215,6 +223,7 @@ items:
     primary: true
 - name: Moda Classic Tailor
   id: moda-classic-tailor
+  area_photo: photos/phuket-bangtao-5.jpg
   area: Bang Tao Beach
   category: Tailor, Bang Tao Beach
   location: 69/113 Moo 3, Srisoonthorn Road, Choeng Thale, Thalang, Phuket 83110

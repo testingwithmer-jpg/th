@@ -45,7 +45,7 @@
 <ol class="strip">
   {% for it in L['items'] %}
   <li><a href="/{{ L.url }}#{{ it.id }}">
-    <div class="shot{% if not it.photos %} no-photo{% endif %}">{% if it.photos %}{{ img(it.photos[0].file, it.photos[0].alt, '(max-width: 700px) 60vw, 240px') }}{% else %}<span class="where">{{ it.area }}</span>{% endif %}<span class="rank">{{ it.rank }}</span></div>
+    <div class="shot{% if not it.photos %} no-photo{% endif %}">{% if it.photos %}{{ img(it.photos[0].file, it.photos[0].alt, '(max-width: 700px) 60vw, 240px') }}{% else %}{% if it.area_photo %}{{ img(it.area_photo, it.area ~ ", Phuket" if L.city == "Phuket" else it.area, "(max-width: 700px) 60vw, 240px") }}{% endif %}<span class="where">{{ it.area }}</span>{% endif %}<span class="rank">{{ it.rank }}</span></div>
     <h4>{{ it.name }}</h4>
   </a></li>
   {% endfor %}

@@ -173,7 +173,7 @@ def read_lists():
             item.setdefault("turnaround", None)
             item.setdefault("area", item["category"].split(", ", 1)[-1])
             item["price"] = ", ".join(h for h in item["highlights"] if "฿" in h)
-            for key in ("landmark", "hours", "address", "note", "headline", "old_anchor", "partner"):
+            for key in ("landmark", "hours", "address", "note", "headline", "old_anchor", "partner", "area_photo"):
                 item.setdefault(key, None)
         out[L["key"]] = L
     return out
