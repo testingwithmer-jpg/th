@@ -2,7 +2,7 @@
 {% import 'parts.html' as parts with context %}
 {% block main %}
 <div class="wrap section-page">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><a href="{{ city.url }}">{{ city.name }}</a></nav>
   <h1>{{ sec.heading }}</h1>
   <p class="standfirst">{{ sec.intro }}</p>
   {% if not items | length %}<p>New guides for this section are on the way.</p>{% endif %}
@@ -11,7 +11,7 @@
   {% endif %}
 </div>
 {% if old %}<p class="wrap more"><a href="/archive.html">See older guides in the archive</a></p>{% endif %}
-{% for L in lists.values() if L.section == key %}{% if loop.first %}<section class="tinted"><div class="wrap"><div class="block-head"><h2>Top 10 lists</h2></div>{% endif %}
+{% for L in lists.values() if L.section == key and L.city_key == city.key %}{% if loop.first %}<section class="tinted"><div class="wrap"><div class="block-head"><h2>Top 10 lists</h2></div>{% endif %}
 {{ parts.listrow(L) }}
 {% if loop.last %}</div></section>{% endif %}{% endfor %}
 {% for ad in ads_for(key) %}<div class="wrap">{{ parts.banner(ad) }}</div>{% endfor %}

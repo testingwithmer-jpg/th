@@ -35,8 +35,10 @@ def clean(value):
 
 
 def search(query):
-    params = dict(action="query", format="json", generator="search", gsrnamespace=6, gsrlimit=40,
-                  gsrsearch=f"filetype:bitmap {query}", prop="imageinfo",
+    # "Category:Name" lists a Commons category, which still works when Commons search is too busy.
+    source = (dict(generator="categorymembers", gcmtitle=query, gcmtype="file", gcmlimit=50) if query.startswith("Category:") else
+              dict(generator="search", gsrnamespace=6, gsrlimit=40, gsrsearch=f"filetype:bitmap {query}"))
+    params = dict(action="query", format="json", **source, prop="imageinfo",
                   iiprop="url|size|extmetadata|mime", iiurlwidth=1920)
     pages = []
     for attempt in range(4):
@@ -49,7 +51,9 @@ def search(query):
             break
         time.sleep(20 * (attempt + 1))
     for page in sorted(pages, key=lambda p: p.get("index", 0)):
-        info = page["imageinfo"][0]
+        info = (page.get("imageinfo") or [None])[0]
+        if not info:
+            continue
         meta = info.get("extmetadata", {})
         licence = clean(meta.get("LicenseShortName", {}).get("value"))
         if info["width"] < 1400 or info["width"] < info["height"] * 1.15 or not OK.match(licence):

@@ -20,7 +20,7 @@
 <meta property="og:image" content="{{ domain }}{{ pic(og_image).large }}">
 <meta name="twitter:card" content="summary_large_image">
 {% endif %}
-<meta name="theme-color" content="#16205a">
+<meta name="theme-color" content="{{ city.colours.deep if city else '#16205a' }}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/icon-180.png">
 <link rel="alternate" type="application/rss+xml" title="{{ site.name }}" href="/feed.xml">
@@ -29,9 +29,10 @@
 {% if site.adsense and url != '/reports.html' %}
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={{ site.adsense }}" crossorigin="anonymous"></script>
 {% endif %}
+{% if city %}<style>{{ city_css(city) }}</style>{% endif %}
 {{ ld }}
 </head>
-<body{% if url == "/" %} class="home"{% endif %} data-count="{{ site.goatcounter }}">
+<body class="{% if url == "/" or (city and url == city.url) %}home {% endif %}{% if city %}in-city city-{{ city.key }}{% endif %}"{% if city %} data-city="{{ city.key }}"{% endif %} data-count="{{ site.goatcounter }}">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head">
   <div class="wrap head-row">
@@ -39,6 +40,19 @@
     <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
     <nav id="menu" class="menu" aria-label="Main">
       {% macro item(key, href, label) %}<a href="{{ href }}"{% if nav == key %} aria-current="page"{% endif %}>{{ label }}</a>{% endmacro %}
+      {% if not city %}
+      {{ item('travel-tips', section_url('travel-tips'), 'Plan your trip') }}
+      {{ item('lists', '/lists.html', 'Top 10 lists') }}
+      {{ item('advertise', '/advertise.html', 'List your business') }}
+      {{ item('about', '/about.html', 'About') }}
+      {% elif city.key != 'bangkok' %}
+      {{ item('overview', city.url, city.name ~ ' guide') }}
+      {{ item('guides', city.url ~ '#guides', 'Articles') }}
+      {% for L in lists.values() if L.city_key == city.key %}<a href="/{{ L.url }}"{% if url == '/' ~ L.url %} aria-current="page"{% endif %}>Top 10 {{ L.topic | lower }}</a>{% endfor %}
+      <a href="{{ city.url }}#areas">Where to stay</a>
+      <a href="{{ city.url }}#questions">Questions</a>
+      <a href="/stories/thailand-entry-rules-visa-tdac.html">Entry rules</a>
+      {% else %}
       {{ item('travel-tips', section_url('travel-tips'), 'Plan your trip') }}
       {{ item('things-to-do', section_url('things-to-do'), 'Things to do') }}
       {{ item('food-drink', section_url('food-drink'), 'Food') }}
@@ -47,14 +61,16 @@
       {{ item('wellness', section_url('wellness'), 'Massage') }}
       {{ item('hotels', section_url('hotels'), 'Hotels') }}
       {{ item('neighbourhoods', section_url('neighbourhoods'), 'Areas') }}
-      {% if 'beyond-bangkok' in live %}{{ item('beyond-bangkok', section_url('beyond-bangkok'), 'Beyond Bangkok') }}{% endif %}
+      {% if 'beyond-bangkok' in live %}{{ item('beyond-bangkok', section_url('beyond-bangkok'), 'Day trips') }}{% endif %}
+      {% endif %}
       <a href="/search.html">Search</a>
     </nav>
   </div>
   <div class="weave"></div>
+  <nav class="citybar" aria-label="Cities"><div class="wrap">{% for c in cities.values() %}<a href="{{ c.url }}"{% if city and city.key == c.key %} aria-current="true"{% endif %}>{{ c.name }}</a>{% endfor %}</div></nav>
 </header>
-{% if url != '/' %}
-<div class="wrap back-row"><a class="back" href="{{ section_url(nav) if nav in sections and url != section_url(nav) else '/lists.html' if nav == 'lists' and url != '/lists.html' else '/' }}"><svg viewBox="0 0 12 20" width="9" height="15" aria-hidden="true"><path d="M10 2 2 10l8 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Back</a></div>
+{% if url != '/' and not (city and url == city.url) %}
+<div class="wrap back-row"><a class="back" href="{{ section_url(nav) if nav in sections and url != section_url(nav) else city.url if city and url != city.url else '/' }}"><svg viewBox="0 0 12 20" width="9" height="15" aria-hidden="true"><path d="M10 2 2 10l8 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Back</a></div>
 {% endif %}
 <main id="main">
 {% block main %}{% endblock %}
@@ -64,15 +80,16 @@
   <div class="wrap foot-grid">
     <div>
       <p class="logo"><span>The</span><b>BKK</b><span>Guide</span></p>
-      <p>Travel guides to Bangkok and the rest of Thailand.</p>
+      <p>Travel guides to {{ city.name ~ " and the rest of Thailand" if city else "cities and islands across Thailand" }}.</p>
       <p><a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
     </div>
     <nav aria-label="Guides">
-      {% for key, s in live.items() %}<a href="{{ section_url(key) }}">{{ s.title }}</a>{% endfor %}
+      {% if city and city.key == 'bangkok' %}{% for key, s in live.items() %}<a href="{{ section_url(key) }}">{{ s.title }}</a>{% endfor %}
+      {% else %}{% for c in cities.values() %}<a href="{{ c.url }}">{{ c.name }}</a>{% endfor %}{% endif %}
     </nav>
     <nav aria-label="Lists">
       <a href="/lists.html">All Top 10 lists</a>
-      {% for L in lists.values() %}<a href="/{{ L.url }}">{{ L.title }}</a>{% endfor %}
+      {% for L in lists.values() if not city or L.city_key == city.key %}<a href="/{{ L.url }}">{{ L.title }}</a>{% endfor %}
       <a href="/search.html">Search</a>
     </nav>
     <nav aria-label="About">

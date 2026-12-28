@@ -2,7 +2,7 @@
 {% import 'parts.html' as parts with context %}
 {% block main %}
 <div class="wrap list-page">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><a href="/lists.html">Top 10 lists</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><a href="{{ city.url }}">{{ city.name }}</a></nav>
   <h1>{{ L.title }} ({{ L.edition }})</h1>
   <p class="standfirst">{{ L.intro }}</p>
   <p class="dates">Updated {{ L.updated | nice_date }}. By {{ site.byline }}. Some businesses on this list are advertisers.</p>
@@ -46,6 +46,6 @@
   <section class="prose questions"><h2>Common questions</h2>{% for q in L.faq %}<h3>{{ q.q }}</h3><p>{{ q.a }}</p>{% endfor %}</section>
 </div>
 <section class="wrap block"><h2>Read before you go</h2><div class="grid three">
-{% for a in articles if not a.archived and a.section == L.section and not a.partner %}{% if loop.index <= 3 %}{{ parts.card(a) }}{% endif %}{% endfor %}
+{% for a in articles if not a.archived and not a.partner and (a.city == city.key and (a.section == L.section or city.key != "bangkok") or a.city == "thailand" and city.key != "bangkok") %}{% if loop.index <= 3 %}{{ parts.card(a) }}{% endif %}{% endfor %}
 </div></section>
 {% endblock %}

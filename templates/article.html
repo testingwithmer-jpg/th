@@ -2,7 +2,7 @@
 {% import 'parts.html' as parts with context %}
 {% block main %}
 <article class="wrap story"{% if a.partner %} data-seen="article/{{ a.slug }}"{% endif %}>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><a href="{{ section_url(a.section) }}">{{ sections[a.section].title }}</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a>{% if city %}<a href="{{ city.url }}">{{ city.name }}</a>{% endif %}{% if a.city in ("bangkok", "thailand") %}<a href="{{ section_url(a.section) }}">{{ sections[a.section].title }}</a>{% endif %}</nav>
   <header>
     <h1>{{ a.title }}</h1>
     <p class="standfirst">{{ a.description }}</p>

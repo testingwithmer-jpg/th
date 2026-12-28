@@ -10,6 +10,17 @@
     button.textContent = open ? "Close" : "Menu";
   });
 
+  // Remember the last city, and offer it on the front page.
+  const memory = { get() { try { return localStorage.getItem("city"); } catch { return null; } }, set(v) { try { localStorage.setItem("city", v); } catch {} } };
+  const here = document.body.dataset.city, last = $(".last");
+  if (here) memory.set(here);
+  if (last) {
+    const door = memory.get() && $(`.doors a[href="/${CSS.escape(memory.get())}/"]`);
+    if (door) { const a = $("a", last); a.href = door.getAttribute("href"); a.textContent = "Back to " + $("h2", door).textContent; last.hidden = false; }
+  }
+  const tab = $(".citybar [aria-current]");
+  if (tab) tab.parentElement.scrollLeft = tab.offsetLeft - 40;
+
   // Back returns to the page the visitor came from on this site, or to the section if they arrived from elsewhere.
   const back = $(".back");
   if (back) back.addEventListener("click", e => {

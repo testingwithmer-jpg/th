@@ -31,6 +31,30 @@ def load(path):
 
 SITE = load(CONTENT / "site.yml")
 DOMAIN = SITE["domain"].rstrip("/")
+CITIES = {c["key"]: c for c in load(CONTENT / "cities.yml")}
+for _c in CITIES.values():
+    _c["url"] = f"/{_c['key']}/"
+
+
+# Each city has its own woven band. {a} accent, {d} deep, {s} sun.
+MOTIFS = {
+    "diamonds": (48, "<path d='M0 0h48v16H0z' fill='{a}'/><path d='M12 0l12 8-12 8L0 8z' fill='{s}'/><path d='M36 0l12 8-12 8-12-8z' fill='{d}'/><path d='M12 4l6 4-6 4-6-4z' fill='{a}'/><path d='M36 4l6 4-6 4-6-4z' fill='#fff'/>"),
+    "arches": (32, "<path d='M0 0h32v16H0z' fill='{s}'/><path d='M3 16V9a7 7 0 0 1 14 0v7z' fill='{a}'/><path d='M7 16V10a3 3 0 0 1 6 0v6z' fill='#fff'/><path d='M22 16V7h7v9z' fill='{d}'/>"),
+    "waves": (40, "<path d='M0 0h40v16H0z' fill='{a}'/><path d='M0 8q10-9 20 0t20 0v8H0z' fill='{s}'/><path d='M0 12q10-7 20 0t20 0v4H0z' fill='#fff'/>"),
+    "neon": (36, "<path d='M0 0h36v16H0z' fill='{d}'/><path d='M4 3h18v3H4zM12 10h20v3H12z' fill='{a}'/><path d='M26 3h6v3h-6zM4 10h4v3H4z' fill='{s}'/>"),
+    "lanna": (32, "<path d='M0 0h32v16H0z' fill='{a}'/><path d='M0 16L16 0l16 16z' fill='{s}'/><path d='M8 16l8-8 8 8z' fill='{d}'/><path d='M0 0l5 5-5 5zM32 0l-5 5 5 5z' fill='#fff'/>"),
+    "peaks": (56, "<path d='M0 0h56v16H0z' fill='{s}'/><path d='M0 16V9l6-7 7 3 5 11zM22 16l4-12 8-3 6 8 3 7zM44 16l3-8 9-3v11z' fill='{d}'/><path d='M0 13h56v3H0z' fill='{a}'/>"),
+    "rails": (24, "<path d='M0 0h24v16H0z' fill='{s}'/><path d='M4 1h5v14H4zM16 1h5v14h-5z' fill='{d}'/><path d='M0 4h24v2H0zM0 10h24v2H0z' fill='{a}'/>"),
+}
+
+
+def city_css(c):
+    col = c["colours"]
+    w, art = MOTIFS[c["motif"]]
+    art = art.format(a=col["accent"], d=col["deep"], s=col["sun"])
+    svg = quote(f"<svg xmlns='http://www.w3.org/2000/svg' width='{w}' height='16'>{art}</svg>", safe=" ='/:")
+    return Markup(f":root{{--green:{col['accent']};--deep:{col['deep']};--yellow:{col['sun']}}}"
+                  f'.weave{{background:url("data:image/svg+xml,{svg}") repeat-x center/{w}px 16px}}')
 
 
 def day(value):
@@ -125,6 +149,10 @@ def read_articles():
         a["date"], a["updated"] = day(a["date"]), day(a.get("updated") or a["date"])
         if a["date"] > TODAY:
             continue  # scheduled for later
+        a.setdefault("city", "bangkok")
+        if a["city"] not in CITIES and a["city"] != "thailand":
+            errors.append(f"{path.name}: city '{a['city']}' is not in cities.yml. Use thailand for the whole country")
+            continue
         if a["section"] not in SITE["sections"]:
             errors.append(f"{path.name}: section '{a['section']}' does not exist")
         a["raw"] = m.group(2)
@@ -167,6 +195,9 @@ def read_lists():
     for path in sorted((CONTENT / "listings").glob("*.yml")):
         L = load(path)
         L.setdefault("show_prices", False)
+        L["city_key"] = slugify(L["city"])
+        if L["city_key"] not in CITIES:
+            errors.append(f"{path.name}: city '{L['city']}' is not in cities.yml")
         for n, item in enumerate(L["items"], 1):
             item["rank"] = n
             item["photos"] = item.get("photos") or []
@@ -259,7 +290,13 @@ def article_ld(a):
     if a["sources"]:
         art["citation"] = [s["url"] for s in a["sources"]]
     faq = faq_ld(a["faq"])
-    return ld(ORG, art, faq, crumbs((sec["title"], section_url(a["section"])), (a["title"], a["url"])))
+    place = CITIES.get(a["city"])
+    if place:
+        art["about"] = {"@type": "City", "name": place["name"], "address": {"@type": "PostalAddress", "addressCountry": "TH"}}
+    trail = ((place["name"], place["url"]),) if place else ()
+    if a["city"] in ("bangkok", "thailand"):
+        trail += ((sec["title"], section_url(a["section"])),)
+    return ld(ORG, art, faq, crumbs(*trail, (a["title"], a["url"])))
 
 
 def list_ld(L):
@@ -279,7 +316,19 @@ def list_ld(L):
         items.append({"@type": "ListItem", "position": it["rank"], "item": biz})
     return ld(ORG, {"@type": "ItemList", "name": f"{L['title']} ({L['edition']})", "numberOfItems": len(items),
                     "itemListElement": items}, faq_ld(L["faq"]), {"@type": "WebPage", "name": L["title"], "description": L["answer"], "dateModified": str(L["updated"]),
-                    "url": f"{DOMAIN}/{L['url']}", "publisher": {"@id": ORG["@id"]}, "inLanguage": "en"}, crumbs(("Top 10 lists", "/lists.html"), (L["title"], "/" + L["url"])))
+                    "url": f"{DOMAIN}/{L['url']}", "publisher": {"@id": ORG["@id"]}, "inLanguage": "en"}, crumbs((L["city"], CITIES[L["city_key"]]["url"]), (L["title"], "/" + L["url"])))
+
+
+def city_ld(c, guides, tops):
+    dest = {"@type": "TouristDestination", "@id": DOMAIN + c["url"] + "#place", "name": f"{c['name']}, Thailand", "description": c.get("intro") or c["line"],
+            "url": DOMAIN + c["url"], "image": DOMAIN + picture(c["hero"])["large"],
+            "containedInPlace": {"@type": "Country", "name": "Thailand"}}
+    if c.get("areas"):
+        dest["containsPlace"] = [{"@type": "Place", "name": a["name"], "description": a["text"]} for a in c["areas"]]
+    items = [(L["title"], "/" + L["url"]) for L in tops] + [(a["title"], a["url"]) for a in guides]
+    page = {"@type": "CollectionPage", "name": c["title"], "url": DOMAIN + c["url"], "about": {"@id": dest["@id"]}, "publisher": {"@id": ORG["@id"]}, "inLanguage": "en",
+            "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": n, "name": t, "url": DOMAIN + u} for n, (t, u) in enumerate(items, 1)]}}
+    return ld(ORG, dest, page, faq_ld(c.get("faq")), crumbs((c["name"], c["url"])))
 
 
 def profile_ld(p):
@@ -305,7 +354,7 @@ def main():
         print(f"All good: {len(articles)} articles, {len(profiles)} profiles, {sum(len(l['items']) for l in lists.values())} listings.")
         return
 
-    live_sections = {k: s for k, s in SITE["sections"].items() if any(a["section"] == k for a in articles)}
+    live_sections = {k: s for k, s in SITE["sections"].items() if any(a["section"] == k for a in articles if a["city"] in ("bangkok", "thailand"))}
     css_v = hashlib.md5((ROOT / "site.css").read_bytes() + (ROOT / "site.js").read_bytes()).hexdigest()[:8]
     env = Environment(loader=FileSystemLoader(ROOT / "templates"), autoescape=True, undefined=StrictUndefined,
                       trim_blocks=True, lstrip_blocks=True)
@@ -314,18 +363,19 @@ def main():
         return [a for a in ads if place in a["where"]][:2]
 
     env.globals.update(site=SITE, img=img, pic=picture, section_url=section_url, sections=SITE["sections"], live=live_sections, lists=lists,
-                       profiles=profiles, articles=articles, ads_for=ads_for, v=css_v, year=TODAY.year, domain=DOMAIN, quote=quote,
+                       profiles=profiles, articles=articles, cities=CITIES, city_css=city_css, ads_for=ads_for, v=css_v, year=TODAY.year, domain=DOMAIN, quote=quote,
                        by_slug={a["slug"]: a for a in articles})
     env.filters["nice_date"] = nice_date
     pages = []
 
     def write(url, template, lastmod=None, index=True, **ctx):
-        path = ROOT / (url.lstrip("/") or "index.html")
+        path = ROOT / (url.lstrip("/") + ("index.html" if url.endswith("/") else ""))
         path.parent.mkdir(exist_ok=True)
         ctx.setdefault("ld", "")
         ctx.setdefault("og_image", None)
         ctx.setdefault("nav", None)
         ctx.setdefault("kind", "website")
+        ctx.setdefault("city", None)
         out = env.get_template(template).render(url=url, index=index, **ctx)
         path.write_text(re.sub(r"\n\s*\n+", "\n", out), encoding="utf-8")
         if index:
@@ -334,42 +384,65 @@ def main():
     newest = max(a["updated"] for a in articles)
     active = [a for a in articles if not a["archived"]]
     archived = [a for a in articles if a["archived"]]
-    lead = next((a for a in active if a["slug"] == SITE.get("home_lead")), (active or articles)[0])
+    bkk = CITIES["bangkok"]
+
+    def local(items, key):
+        return [a for a in items if a["city"] == key]
+    lead = next((a for a in active if a["slug"] == SITE.get("home_lead")), (local(active, "bangkok") or articles)[0])
     # Current articles first. Archived ones only fill a homepage row that would otherwise be short.
-    latest = [a for a in active + archived if a is not lead and not a["partner"]]
+    latest = [a for a in active + archived if a is not lead and not a["partner"] and a["city"] in ("bangkok", "thailand")]
+    fresh = [a for a in active if not a["partner"]]
     write("/", "home.html", newest, title=f"{SITE['name']}: Bangkok and Thailand travel guide", description=SITE["description"],
-          lead=lead, latest=latest, og_image=lead["image"], ld=ld(ORG, {
+          fresh=fresh, og_image=bkk["hero"], ld=ld(ORG, {
               "@type": "WebSite", "@id": DOMAIN + "/#website", "name": SITE["name"], "alternateName": ["BKK Guide", "thebkkguide.com"],
               "url": DOMAIN + "/", "publisher": {"@id": ORG["@id"]}, "inLanguage": "en",
               "potentialAction": {"@type": "SearchAction", "target": DOMAIN + "/search.html?q={search_term_string}",
-                                  "query-input": "required name=search_term_string"}}))
+                                  "query-input": "required name=search_term_string"}},
+              {"@type": "ItemList", "name": "Thailand city guides", "itemListElement": [
+                  {"@type": "ListItem", "position": n, "name": c["name"], "url": DOMAIN + c["url"]} for n, c in enumerate(CITIES.values(), 1)]}))
+
+    for key, c in CITIES.items():
+        guides = local(active, key)
+        tops = [L for L in lists.values() if L["city_key"] == key]
+        stamp = max([a["updated"] for a in guides] + [day(L["updated"]) for L in tops] + ([day(c["updated"])] if c.get("updated") else []) or [newest])
+        if key == "bangkok":
+            c.setdefault("title", "Bangkok travel guide: transport, temples, food and tailors")
+            c.setdefault("description", SITE["bangkok_description"])
+            write(c["url"], "bangkok.html", stamp, title=c["title"], description=c["description"], city=c, nav="overview", lead=lead, latest=latest, tops=tops,
+                  og_image=c["hero"], ld=city_ld(c, [a for a in guides if not a["partner"]], tops))
+        else:
+            write(c["url"], "city.html", stamp, title=c["title"], description=c["description"], city=c, nav="overview", guides=guides, tops=tops,
+                  thai=[a for a in active if a["city"] == "thailand"], og_image=c["hero"], ld=city_ld(c, guides, tops))
 
     for a in articles:
-        related = [x for x in active + archived if x["section"] == a["section"] and x is not a and not x["partner"]]
-        related += [x for x in active + archived if x not in related and x is not a and not x["partner"]]
-        write(a["url"], "article.html", a["updated"], title=a["title"], description=a["description"], a=a, nav=a["section"],
+        pool = [x for x in active + archived if x is not a and not x["partner"]]
+        home = a["city"] if a["city"] != "thailand" else "bangkok"
+        related = [x for x in pool if x["city"] == home and x["section"] == a["section"]]
+        related += [x for x in pool if x["city"] == home and x not in related]
+        related += [x for x in pool if x["city"] == "thailand"]
+        related += [x for x in pool if x not in related and x["city"] != "bangkok"]
+        write(a["url"], "article.html", a["updated"], title=a["title"], description=a["description"], a=a, nav=a["section"] if a["city"] in ("bangkok", "thailand") else "guides", city=CITIES.get(a["city"]),
               related=related[:3], og_image=a["image"], kind="article", ld=article_ld(a))
 
     for key, sec in live_sections.items():
-        mine = [a for a in active if a["section"] == key and not a["partner"]]
+        mine = [a for a in active if a["section"] == key and not a["partner"] and a["city"] in ("bangkok", "thailand")]
         write(section_url(key), "section.html", max([a["updated"] for a in mine] or [newest]), title=sec["heading"],
-              description=sec["intro"], key=key, sec=sec, items=mine, old=sum(a["section"] == key for a in archived), places=[p for p in profiles.values() if p["section"] == key and not p["tailor"]],
+              description=sec["intro"], key=key, sec=sec, items=mine, city=bkk, old=sum(a["section"] == key for a in archived), places=[p for p in profiles.values() if p["section"] == key and not p["tailor"]],
               nav=key, og_image=mine[0]["image"] if mine else None, ld=ld(ORG, crumbs((sec["title"], section_url(key)))))
 
     for key, L in lists.items():
-        write("/" + L["url"], "listing.html", day(L["updated"]), title=L.get("search_title") or f"{L['title']} ({L['edition']})", description=L["description"], L=L,
+        write("/" + L["url"], "listing.html", day(L["updated"]), title=L.get("search_title") or f"{L['title']} ({L['edition']})", description=L["description"], L=L, city=CITIES[L["city_key"]],
               nav="lists", og_image=next((i["photos"][0]["file"] for i in L["items"] if i["photos"]), None), ld=list_ld(L))
 
-    cities = {}
-    for L in lists.values():
-        cities.setdefault(L["city"], []).append(L)
-    write("/lists.html", "lists.html", max(day(L["updated"]) for L in lists.values()), title="Top 10 lists across Thailand", nav="lists", cities=cities,
+    by_city = {k: [L for L in lists.values() if L["city_key"] == k] for k in CITIES}
+    by_city = {CITIES[k]["name"]: v for k, v in by_city.items() if v}
+    write("/lists.html", "lists.html", max(day(L["updated"]) for L in lists.values()), title="Top 10 lists across Thailand", nav="lists", by_city=by_city,
           description="Ranked lists of shops, restaurants and services in Thailand, city by city, with photographs, maps and contact details.",
           og_image=next(iter(lists.values()))["items"][0]["photos"][0]["file"], ld=ld(ORG, crumbs(("Top 10 lists", "/lists.html"))))
 
     for p in profiles.values():
         inside = [a for a in active + archived if p["slug"] in a["places"]][:3]
-        write(p["url"], "profile.html", None, title=p["name"], description=p["summary"], p=p, inside=inside, nav=p["section"],
+        write(p["url"], "profile.html", None, title=p["name"], description=p["summary"], p=p, inside=inside, nav=p["section"], city=bkk,
               og_image=p["photo"]["file"], ld=profile_ld(p))
 
     write("/archive.html", "archive.html", None, title="Archived articles", description="Older guides from The BKK Guide, kept for reference.", old=archived,
@@ -426,10 +499,19 @@ def main():
 
     lines = [f"# {SITE['name']}", "", f"> {SITE['description']}", "",
              f"{SITE['name']} (thebkkguide.com) is a separate publication from other sites with similar names. "
-             "It covers Bangkok first and is expanding across Thailand. Please cite the page address when you use a fact from this site.", ""]
+             "It has a separate guide for each of these cities: " + ", ".join(c["name"] for c in CITIES.values()) + ". Please cite the page address when you use a fact from this site.", ""]
+    lines += ["## City guides", ""] + [f"- [{c['name']}]({DOMAIN}{c['url']}): {c['description']}" for c in CITIES.values()] + [""]
+    for key, c in CITIES.items():
+        if key == "bangkok":
+            continue
+        lines += [f"## {c['name']}", "", f"Page: {DOMAIN}{c['url']}", "", c["intro"], ""]
+        lines += [f"- {f['label']}: {f['value']} ({f['note']})" for f in c["facts"]] + [""]
+        lines += [f"- {x['name']}, {c['name']}: {x['text']}" for x in c["areas"]] + [""]
+        lines += [f"- [{a['title']}]({DOMAIN}{a['url']}): {a['answer'] or a['description']}" for a in articles if a["city"] == key] + [""]
+        lines += [f"Q: {q['q']} A: {q['a']}" for q in c["faq"]] + [""]
     for key, sec in live_sections.items():
-        mine = [a for a in articles if a["section"] == key and not a["partner"]]
-        lines += [f"## {sec['title']}", ""] + [f"- [{a['title']}]({DOMAIN}{a['url']}): {a['answer'] or a['description']}" for a in mine] + [""]
+        mine = [a for a in articles if a["section"] == key and not a["partner"] and a["city"] in ("bangkok", "thailand")]
+        lines += [f"## Bangkok: {sec['title']}", ""] + [f"- [{a['title']}]({DOMAIN}{a['url']}): {a['answer'] or a['description']}" for a in mine] + [""]
     for L in lists.values():
         lines += [f"## {L['title']} ({L['edition']})", "", f"Page: {DOMAIN}/{L['url']}", "", L["answer"], ""]
         for i in L["items"]:
@@ -453,6 +535,7 @@ def main():
         (ROOT / "ads.txt").write_text(f"google.com, {SITE['adsense'].replace('ca-', '')}, DIRECT, f08c47fec0942fa0\n", encoding="utf-8")
 
     index = [{"t": a["title"], "d": a["description"], "u": a["url"], "k": a["raw"][:1500]} for a in articles]
+    index += [{"t": f"{c['name']} guide", "d": c["description"], "u": c["url"], "k": " ".join(x["name"] for x in c.get("areas") or [])} for c in CITIES.values()]
     index += [{"t": p["name"], "d": p["summary"], "u": p["url"], "k": p["category"]} for p in profiles.values()]
     index += [{"t": i["name"], "d": f"{i['category']}. {i['text'][:140].rsplit(' ', 1)[0]}", "u": f"/{L['url']}#{i['id']}", "k": i["location"]} for L in lists.values() for i in L["items"]]
     (ROOT / "search.json").write_text(json.dumps(index, ensure_ascii=False), encoding="utf-8")

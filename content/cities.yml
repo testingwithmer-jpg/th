@@ -1,0 +1,169 @@
+# Each city has its own front page, colours and pattern. The order here is the order visitors see.
+# To add a city: copy a block, change the key, name, words, photo and colours. No Top 10 list is needed.
+# accent: buttons and links (must be dark enough for white text). deep: header and footer. sun: highlights.
+# motif: diamonds, arches, waves, neon, lanna, peaks or rails. layout: left, right or centre.
+- key: bangkok
+  name: Bangkok
+  updated: '2026-12-28'
+  line: Temples, markets and the river
+  hero: photos/entry.jpg
+  alt: The Grand Palace walls in Bangkok reflected in water
+  colours: {accent: "#c0125c", deep: "#16205a", sun: "#ffb703"}
+  motif: diamonds
+  layout: left
+- key: phuket
+  name: Phuket
+  line: West coast beaches and an old trading town
+  title: "Phuket travel guide: beaches, transport and tailors"
+  description: "Plan a Phuket trip: which beach to stay on, airport bus and taxi fares, when the sea is safe to swim in, and our Top 10 tailors."
+  heading: Pick your beach, then plan the rest
+  intro: Phuket is Thailand's largest island. The west coast has the beaches, and Phuket Town has the food and the old shophouses.
+  hero: photos/city-phuket.jpg
+  alt: View over Kata Noi, Kata and Karon beaches in Phuket
+  colours: {accent: "#b8360f", deep: "#004f5c", sun: "#ffc857"}
+  motif: arches
+  layout: right
+  facts:
+  - {label: Best months, value: Nov to Apr, note: "red flags are common from May to October"}
+  - {label: Airport bus, value: ฿100, note: "Smart Bus to any west coast stop"}
+  - {label: Airport car, value: ฿800, note: "airport counter price to Patong"}
+  - {label: First trip, value: Kata or Karon, note: "beach, food and calmer evenings"}
+  areas:
+  - {name: Kata and Karon, text: "The easiest choice for a first trip or a family. Long beaches, plenty of places to eat and quieter nights than Patong."}
+  - {name: Patong, text: "Nightlife, shopping and the widest choice of hotels. Busy and loud, above all near Bangla Road."}
+  - {name: Bang Tao and Surin, text: "Larger resorts and beach clubs, about half an hour from the airport in light traffic."}
+  - {name: Phuket Town, text: "Coloured shophouses, cafés and local food. There is no beach, so you will need transport."}
+  - {name: Rawai and Nai Harn, text: "The quiet south, good for longer stays. It is the farthest area from the airport."}
+  faq:
+  - {q: "What is the best area in Phuket for a first visit?", a: "Kata or Karon suits most first-time visitors to Phuket. Both have long beaches, places to eat and calmer evenings than Patong."}
+  - {q: "How do you get from Phuket airport to the beaches?", a: "The Phuket Smart Bus costs 100 baht to any stop on the west coast, including Patong, Karon and Kata. The airport car counter lists 800 baht to Patong and 1,000 baht to Kata. Prices were checked in December 2026."}
+  - {q: "Can you swim in Phuket in the rainy season?", a: "Often not on the west coast. From May to October red flags are common because of rip currents. A red flag means no swimming."}
+- key: koh-samui
+  name: Koh Samui
+  line: Gulf island beaches and coconut palms
+  title: "Koh Samui travel guide: beaches, ferries and seasons"
+  description: "Plan a Koh Samui trip: where to stay, ferry prices from the mainland, and why the rainy season comes in October to December."
+  heading: The island with its own seasons
+  intro: Koh Samui is the largest island in the Gulf of Thailand. Its weather runs differently from Phuket, so check the months before you book.
+  hero: photos/city-koh-samui.jpg
+  alt: Fishing boats and palm trees on the shore of Koh Samui
+  colours: {accent: "#0a678a", deep: "#54270c", sun: "#ffd97d"}
+  motif: waves
+  layout: centre
+  facts:
+  - {label: Best months, value: Feb to Apr, note: "the driest and sunniest weeks"}
+  - {label: Wettest month, value: November, note: "the rain runs from October to December"}
+  - {label: Car ferry, value: From ฿150, note: "Donsak to Samui, about 90 minutes"}
+  - {label: First trip, value: Bophut or Chaweng, note: "dinners or nightlife"}
+  areas:
+  - {name: Chaweng, text: "The best-known beach, with soft sand, bars and the widest choice of hotels. It is loud at night."}
+  - {name: Lamai, text: "A smaller and calmer version of Chaweng, often at lower prices."}
+  - {name: Bophut, text: "Fisherman's Village, good restaurants and evening walks. The beach is narrower and the sand is coarser."}
+  - {name: Maenam, text: "Quiet and good for longer stays. Boats to Koh Phangan and Koh Tao leave from here."}
+  - {name: West coast, text: "Lipa Noi and Taling Ngam have sunsets and few people. You will need your own transport."}
+  faq:
+  - {q: "When is the rainy season in Koh Samui?", a: "Koh Samui's rainy season runs from about October to December, and November is usually the wettest month. July and August, which are wet in Phuket, are usually fine in Koh Samui."}
+  - {q: "How do you get to Koh Samui without flying?", a: "Take a train, bus or flight to Surat Thani, then a coach or van to Donsak pier and a ferry. From Surat Thani the trip takes about 3 to 4 hours on a combined ticket."}
+  - {q: "Where should you stay in Koh Samui?", a: "Choose Bophut for restaurants and evening walks, Chaweng for nightlife and sand, or Lamai for something in between."}
+- key: pattaya
+  name: Pattaya
+  line: Two hours from Bangkok, with islands offshore
+  title: "Pattaya travel guide: buses, islands and sights"
+  description: "Plan a Pattaya trip: bus fares from Bangkok, the new baht bus prices, the Koh Larn ferry and Sanctuary of Truth tickets."
+  heading: The quick escape from Bangkok
+  intro: Pattaya is about two hours from Bangkok by road. The best swimming is on Koh Larn, a short ferry ride away.
+  hero: photos/city-pattaya.jpg
+  alt: Speedboats moored in Pattaya Bay with the city skyline behind
+  colours: {accent: "#c2146e", deep: "#2a0f4f", sun: "#4fe3d3"}
+  motif: neon
+  layout: left
+  facts:
+  - {label: Bus from Bangkok, value: ฿144, note: "from Ekkamai, hourly, about 2 hours"}
+  - {label: Airport bus, value: ฿135, note: "Suvarnabhumi to North Pattaya"}
+  - {label: Baht bus, value: ฿15 to ฿20, note: "the fare rose in April 2026"}
+  - {label: Koh Larn ferry, value: ฿40, note: "each way from Bali Hai Pier"}
+  areas:
+  - {name: Central Pattaya, text: "Beach Road, malls and nightlife within walking distance. Noisy near Walking Street."}
+  - {name: Jomtien, text: "A longer beach south of the centre, with a slower pace. The airport bus stops here."}
+  - {name: Pratumnak, text: "The hill between Pattaya and Jomtien. Quieter streets and a viewpoint."}
+  - {name: Naklua, text: "The northern end, home of the Sanctuary of Truth and good for seafood."}
+  faq:
+  - {q: "How much is the bus from Bangkok to Pattaya?", a: "The bus from Ekkamai in Bangkok to Pattaya costs 144 baht and takes about two hours. From Suvarnabhumi Airport it costs 135 baht to North Pattaya. Fares were checked in December 2026."}
+  - {q: "How much is a baht bus in Pattaya?", a: "A shared baht bus in Pattaya costs 15 baht for up to 10 km and 20 baht for longer routes. The fare went up in April 2026, so older guides still say 10 baht."}
+  - {q: "Is Pattaya beach good for swimming?", a: "Koh Larn is better. The island is about 45 minutes away by public ferry and has clearer water than the city beach."}
+- key: chiang-mai
+  name: Chiang Mai
+  line: Old temples, mountains and cool evenings
+  title: "Chiang Mai travel guide: temples, trains and seasons"
+  description: "Plan a Chiang Mai trip: the 150 baht airport taxi, the sleeper train from Bangkok, Doi Suthep, and the smoky months to avoid."
+  heading: Come for the cool season
+  intro: Chiang Mai is the main city of northern Thailand. The old centre sits inside a square moat, with Doi Suthep mountain behind it.
+  hero: photos/city-chiang-mai.jpg
+  alt: The golden chedi of Wat Phra That Doi Suthep above Chiang Mai
+  colours: {accent: "#a94a07", deep: "#4d1717", sun: "#f4b942"}
+  motif: lanna
+  layout: right
+  facts:
+  - {label: Best months, value: Nov to early Feb, note: "dry days and cool evenings"}
+  - {label: Months to avoid, value: Mid-Feb to Apr, note: "smoke from burning fields"}
+  - {label: Airport taxi, value: ฿150, note: "fixed price to the Old City"}
+  - {label: Doi Suthep, value: ฿30, note: "temple entry for foreign visitors"}
+  areas:
+  - {name: Old City, text: "Inside the moat, with Wat Phra Singh and Wat Chedi Luang on foot. The best base for a first trip."}
+  - {name: Nimman, text: "Cafés, shops and newer hotels to the west of the Old City."}
+  - {name: Riverside, text: "Quieter hotels along the Ping River, near the Night Bazaar."}
+  faq:
+  - {q: "When is the burning season in Chiang Mai?", a: "Smoke usually affects Chiang Mai from about mid-February to April. Air quality can be very unhealthy, so travel between November and early February if you can."}
+  - {q: "How much is a taxi from Chiang Mai airport?", a: "The airport taxi desk charges a fixed 150 baht to the Old City. The ride takes about 10 to 20 minutes."}
+  - {q: "Can you take a night train from Bangkok to Chiang Mai?", a: "Yes. Special Express 9 leaves Krung Thep Aphiwat station at 18:40 and is due in Chiang Mai at about 07:15. Book early for November to February."}
+- key: krabi
+  name: Krabi
+  line: Limestone cliffs, longtail boats and islands
+  title: "Krabi travel guide: Ao Nang, Railay and the islands"
+  description: "Plan a Krabi trip: airport bus and taxi fares, the 100 baht boat to Railay, national park fees and the best months for the sea."
+  heading: Cliffs, boats and small islands
+  intro: Most visitors to Krabi stay in Ao Nang and take boats from the beach. Railay has no road, so you can only reach it by water.
+  hero: photos/city-krabi.jpg
+  alt: Longtail boats off Ao Nang beach in Krabi, with limestone cliffs behind
+  colours: {accent: "#1a5fa8", deep: "#20383f", sun: "#ffd43b"}
+  motif: peaks
+  layout: centre
+  facts:
+  - {label: Best months, value: Nov to Apr, note: "the sea is calmest from December"}
+  - {label: Airport bus, value: ฿150, note: "to Ao Nang"}
+  - {label: Boat to Railay, value: ฿100, note: "each way from Ao Nang, in daylight"}
+  - {label: Phi Phi park fee, value: ฿400, note: "for a foreign adult"}
+  areas:
+  - {name: Ao Nang, text: "The main base, with hotels, restaurants and boats to Railay and the islands."}
+  - {name: Railay, text: "Beaches under cliffs, reached only by boat. Beautiful, but busy with day visitors."}
+  - {name: Krabi Town, text: "A working river town with lower prices and night markets. There is no beach."}
+  - {name: Klong Muang, text: "Resorts on a quiet stretch of coast north-west of Ao Nang."}
+  faq:
+  - {q: "How do you get from Krabi airport to Ao Nang?", a: "The airport bus costs about 150 baht to Ao Nang. A taxi from the airport counter is usually 600 to 800 baht and takes about 30 to 40 minutes."}
+  - {q: "How do you get to Railay Beach?", a: "Take a shared longtail boat from Ao Nang beach. It costs 100 baht each way, takes 10 to 15 minutes and leaves when about eight people are on board."}
+  - {q: "Is there a fee for the islands near Krabi?", a: "Yes. National park fees for a foreign adult are listed at 200 baht for the 4 Islands, 300 baht for the Hong Islands and 400 baht for Phi Phi. Ask if your tour includes the fee."}
+- key: hua-hin
+  name: Hua Hin
+  line: A seaside town on the railway
+  title: "Hua Hin travel guide: trains, markets and the beach"
+  description: "Plan a Hua Hin trip: the morning train from Bangkok, which night markets open on which days, and where to stay by the sea."
+  heading: Take the morning train to the sea
+  intro: Hua Hin is a seaside town about three hours from Bangkok by the fastest train. It suits a slow weekend of beach walks and night markets.
+  hero: photos/city-hua-hin.jpg
+  alt: The red and cream royal waiting room at the old Hua Hin railway station
+  colours: {accent: "#1d5a78", deep: "#8f1f23", sun: "#f6dcae"}
+  motif: rails
+  layout: left
+  facts:
+  - {label: Fastest train, value: 3 hours, note: "07:30 from Krung Thep Aphiwat"}
+  - {label: Train fare, value: ฿330, note: "air-conditioned seat on train 43"}
+  - {label: Cicada Market, value: Fri to Sun, note: "16:00 to 23:00, free entry"}
+  - {label: Best months, value: Nov to Feb, note: "cooler evenings for the markets"}
+  areas:
+  - {name: Town centre, text: "Near the station, the fishing pier and the nightly market. You can walk to most things."}
+  - {name: Nong Kae, text: "South of the centre, close to Cicada and Tamarind markets. Good for a weekend."}
+  - {name: Khao Takiap, text: "The hill at the southern end of the beach, with quieter hotels."}
+  faq:
+  - {q: "How long is the train from Bangkok to Hua Hin?", a: "Special Express 43 takes about 3 hours. It leaves Krung Thep Aphiwat station in Bangkok at 07:30, reaches Hua Hin at 10:31 and costs 330 baht. Later trains take about 3.5 to 4 hours."}
+  - {q: "Which Hua Hin night market is open every day?", a: "The Hua Hin Night Market in the town centre opens every evening from about 17:00. Cicada Market opens Friday to Sunday, and Tamarind Market opens Thursday to Sunday."}
+  - {q: "Is Hua Hin a good weekend trip from Bangkok?", a: "Yes. Friday to Sunday works best, because all three main night markets are open."}

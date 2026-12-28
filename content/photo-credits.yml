@@ -102,7 +102,7 @@ photos/airport.jpg:
   page: https://commons.wikimedia.org/wiki/File:Suvarnabhumi_Airport_Terminal_E_interior_at_dusk.jpg
 photos/airport-hall.jpg:
   subject: Suvarnabhumi Airport interior
-  author: This Photo was taken by Supanut Arunoprayote. Feel free to use any of my
+  author: Supanut Arunoprayote
     images, but pleas
   licence: CC BY 4.0
   licence_url: https://creativecommons.org/licenses/by/4.0
@@ -155,3 +155,75 @@ photos/ayutthaya-day-trip.jpg:
   licence: Public domain
   licence_url: ''
   page: https://commons.wikimedia.org/wiki/File:Ayutthaya_Thailand_2004.jpg
+photos/city-phuket.jpg:
+  subject: Kata Noi, Kata and Karon from the viewpoint
+  author: Bennypc
+  licence: CC BY-SA 4.0
+  licence_url: https://creativecommons.org/licenses/by-sa/4.0
+  page: https://commons.wikimedia.org/wiki/File:Phuket_Aerial.jpg
+photos/phuket-old-town.jpg:
+  subject: Clock tower in Phuket Old Town
+  author: Mussi Katz from Israel
+  licence: CC0
+  licence_url: http://creativecommons.org/publicdomain/zero/1.0/deed.en
+  page: https://commons.wikimedia.org/wiki/File:Phuket_old_town_(52549766215).jpg
+photos/city-koh-samui.jpg:
+  subject: Boats on the shore of Koh Samui
+  author: fallix
+  licence: CC0
+  licence_url: http://creativecommons.org/publicdomain/zero/1.0/deed.en
+  page: https://commons.wikimedia.org/wiki/File:Thailand_Koh_Samui_Island_Beach.jpg
+photos/samui-big-buddha.jpg:
+  subject: Big Buddha, Koh Samui
+  author: Abrget47j
+  licence: CC BY-SA 3.0
+  licence_url: https://creativecommons.org/licenses/by-sa/3.0
+  page: https://commons.wikimedia.org/wiki/File:Suur_Buddha.jpg
+photos/city-pattaya.jpg:
+  subject: Speedboats in Pattaya Bay
+  author: Vyacheslav Argenberg
+  licence: CC BY 4.0
+  licence_url: https://creativecommons.org/licenses/by/4.0
+  page: https://commons.wikimedia.org/wiki/File:Pattaya_Bay,_Pattaya_Beach,_Boats,_Thailand.jpg
+photos/pattaya-bay.jpg:
+  subject: Pattaya Bay and skyline
+  author: Vyacheslav Argenberg
+  licence: CC BY 4.0
+  licence_url: https://creativecommons.org/licenses/by/4.0
+  page: https://commons.wikimedia.org/wiki/File:Pattaya_Bay,_Vista,_Thailand.jpg
+photos/city-chiang-mai.jpg:
+  subject: Wat Phra That Doi Suthep, Chiang Mai
+  author: Supanut Arunoprayote
+  licence: CC BY 4.0
+  licence_url: https://creativecommons.org/licenses/by/4.0
+  page: https://commons.wikimedia.org/wiki/File:Wat_Phra_That_Doi_Suthep_(I).jpg
+photos/chiang-mai-wat-phra-singh.jpg:
+  subject: Wat Phra Singh, Chiang Mai
+  author: Jakub Hałun
+  licence: CC BY-SA 4.0
+  licence_url: https://creativecommons.org/licenses/by-sa/4.0
+  page: https://commons.wikimedia.org/wiki/File:20171105_Wat_Phra_Sing,_Chiang_Mai_9870_DxO.jpg
+photos/city-krabi.jpg:
+  subject: Ao Nang beach, Krabi
+  author: kallerna
+  licence: CC BY-SA 3.0
+  licence_url: https://creativecommons.org/licenses/by-sa/3.0
+  page: https://commons.wikimedia.org/wiki/File:Ao_Nang_beach.jpg
+photos/krabi-railay.jpg:
+  subject: Railay beach, Krabi
+  author: Wendy Harman
+  licence: CC BY 2.0
+  licence_url: https://creativecommons.org/licenses/by/2.0
+  page: https://commons.wikimedia.org/wiki/File:Railay.jpg
+photos/city-hua-hin.jpg:
+  subject: Royal waiting room at the old Hua Hin railway station
+  author: Clay Gilliland
+  licence: CC BY-SA 2.0
+  licence_url: https://creativecommons.org/licenses/by-sa/2.0
+  page: https://commons.wikimedia.org/wiki/File:Hua_Hin_Railway_Station_(12250075993).jpg
+photos/hua-hin-beach.jpg:
+  subject: Fishing boats and the hill at the end of Hua Hin beach
+  author: Elmschrat
+  licence: CC0
+  licence_url: http://creativecommons.org/publicdomain/zero/1.0/deed.en
+  page: https://commons.wikimedia.org/wiki/File:02_Hua_Hin_Beach.jpg

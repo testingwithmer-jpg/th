@@ -2,7 +2,7 @@
 {% import 'parts.html' as parts with context %}
 {% block main %}
 <div class="wrap story" data-seen="profile/{{ p.slug }}">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><a href="{{ section_url(p.section) }}">{{ sections[p.section].title }}</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><a href="{{ city.url }}">{{ city.name }}</a><a href="{{ section_url(p.section) }}">{{ sections[p.section].title }}</a></nav>
   <header><h1>{{ p.name }}</h1><p class="standfirst">{{ p.summary }}</p></header>
   <div class="story-cols profile">
     <div class="prose">

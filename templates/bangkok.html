@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% import 'parts.html' as parts with context %}
+{% block main %}
+<section class="splash">
+  <div class="shot">{{ img(site.home_hero.image, site.home_hero.alt, '100vw', eager=True) }}</div>
+  <div class="wrap"><div class="splash-text">
+    <h1>Bangkok, sorted before you land</h1>
+    <p>Train fares, temple tickets and Top 10 lists of places to eat and shop.</p>
+    <a class="button" href="{{ section_url('travel-tips') }}">Plan your trip</a> <a class="button light" href="#lists">See the Top 10 lists</a>
+  </div></div>
+</section>
+<section class="meter" aria-labelledby="glance"><div class="wrap">
+  <h2 id="glance">Know this before you go</h2>
+  <ul>{% for g in site.glance['items'] %}<li><a href="{{ g.link }}"><span class="k">{{ g.label }}</span><b>{{ g.value }}</b><span>{{ g.note }}</span></a></li>{% endfor %}</ul>
+</div></section>
+<section class="wrap block tiles" aria-label="Sections">
+  {% for t in [('things-to-do', 'photos/river-boat.jpg'), ('food-drink', 'photos/pad-thai.jpg'), ('shopping', 'photos/market-toys.jpg'), ('hotels', 'photos/skyline.jpg')] %}
+  <a href="{{ section_url(t[0]) }}">{{ img(t[1], '', '(max-width: 900px) 50vw, 25vw') }}<span>{{ sections[t[0]].title }}</span></a>
+  {% endfor %}
+</section>
+<section class="wrap block">
+  <h2>Before you fly</h2>
+  <div class="grid three">
+    {% for a in latest if a.section == 'travel-tips' %}{% if loop.index <= 3 %}{{ parts.card(a) }}{% endif %}{% endfor %}
+  </div>
+  <p class="more"><a href="{{ section_url('travel-tips') }}">All trip planning guides</a></p>
+</section>
+<section class="tinted night" id="lists">
+  <div class="wrap">
+    <div class="block-head"><h2>Top 10 lists in Bangkok</h2><p>Shops and restaurants with photographs, directions and contact details.</p></div>
+    {% for L in tops %}{{ parts.listrow(L) }}{% endfor %}
+  </div>
+</section>
+<section class="wrap block">
+  <h2>Days out</h2>
+  <div class="grid three">
+    {% for a in latest if a.section in ('things-to-do', 'neighbourhoods', 'beyond-bangkok') %}{% if loop.index <= 3 %}{{ parts.card(a) }}{% endif %}{% endfor %}
+  </div>
+</section>
+{% for a in articles if a.partner %}{% if loop.first %}
+<section class="wrap block partner-row" data-seen="article/{{ a.slug }}">
+  <div class="shot"><a href="{{ a.url }}" tabindex="-1" aria-hidden="true">{{ img(a.image, a.image_alt, '(max-width: 900px) 100vw, 55vw') }}</a></div>
+  <div><h2><a href="{{ a.url }}">{{ a.title }}</a></h2><p>{{ a.description }}</p><a class="button" href="{{ a.url }}">Read the feature</a></div>
+</section>
+{% endif %}{% endfor %}
+<section class="wrap block">
+  <h2>Eat, shop, stay and rest</h2>
+  <div class="grid three">
+    {% for a in latest if a.section in ('food-drink', 'shopping', 'hotels', 'wellness') %}{% if loop.index <= 6 %}{{ parts.card(a) }}{% endif %}{% endfor %}
+  </div>
+</section>
+<section class="wrap block">
+  <h2>Places to know</h2>
+  <div class="grid four places-row">
+    {% for s in ['grand-palace', 'wat-pho', 'wat-arun', 'chinatown', 'talat-noi', 'chatuchak-weekend-market', 'iconsiam', 'jay-fai'] %}{{ parts.place(profiles[s]) }}{% endfor %}
+  </div>
+</section>
+<div class="wrap">{{ parts.sell() }}</div>
+{% endblock %}

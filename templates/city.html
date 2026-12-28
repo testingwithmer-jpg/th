@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% import 'parts.html' as parts with context %}
+{% block main %}
+<section class="cityhero {{ city.layout }}">
+  <div class="shot">{{ img(city.hero, city.alt, '100vw', eager=True) }}</div>
+  <div class="wrap"><div class="cityhero-text">
+    <p class="place">{{ city.name }}</p>
+    <h1>{{ city.heading }}</h1>
+    <p>{{ city.intro }}</p>
+    <a class="button" href="#guides">Read the guide</a>{% if tops %} <a class="button light" href="#lists">See the Top 10 lists</a>{% endif %}
+  </div></div>
+</section>
+<section class="meter four-up" aria-labelledby="glance"><div class="wrap">
+  <h2 id="glance">{{ city.name }} at a glance</h2>
+  <ul>{% for f in city.facts %}<li><div><span class="k">{{ f.label }}</span><b>{{ f.value }}</b><span>{{ f.note }}</span></div></li>{% endfor %}</ul>
+</div></section>
+<section class="wrap block" id="guides">
+  <h2>{{ city.name }} articles</h2>
+  {% for a in guides if not a.partner %}{% if loop.first %}
+  <article class="partner-row lead-row">
+    <div class="shot"><a href="{{ a.url }}" tabindex="-1" aria-hidden="true">{{ img(a.image, a.image_alt, '(max-width: 900px) 100vw, 55vw') }}</a></div>
+    <div><h3><a href="{{ a.url }}">{{ a.title }}</a></h3><p>{{ a.description }}</p><a class="button" href="{{ a.url }}">Read the article</a></div>
+  </article>
+  {% endif %}{% endfor %}
+  <div class="grid three under-lead">
+    {% for a in guides if not a.partner %}{% if not loop.first %}{{ parts.card(a) }}{% endif %}{% endfor %}
+  </div>
+</section>
+{% if tops %}<section class="tinted night" id="lists"><div class="wrap">
+  <div class="block-head"><h2>Top 10 lists in {{ city.name }}</h2><p>With photographs, directions and contact details.</p></div>
+  {% for L in tops %}{{ parts.listrow(L) }}{% endfor %}
+</div></section>{% endif %}
+<section class="wrap block" id="areas">
+  <h2>Where to stay in {{ city.name }}</h2>
+  <dl class="areas">{% for x in city.areas %}<div><dt>{{ x.name }}</dt><dd>{{ x.text }}</dd></div>{% endfor %}</dl>
+</section>
+<section class="wrap block city-questions" id="questions">
+  <div class="prose"><h2>{{ city.name }} questions</h2>{% for q in city.faq %}<h3>{{ q.q }}</h3><p>{{ q.a }}</p>{% endfor %}</div>
+  {% if thai %}<div class="rules"><h2>For every trip</h2>{% for a in thai %}{% if loop.first %}{{ parts.card(a) }}{% endif %}{% endfor %}</div>{% endif %}
+</section>
+<div class="wrap"><aside class="sell">
+  <p><b>Own a business in {{ city.name }}?</b> Travellers read this page while they plan their trip.</p>
+  <a class="button" href="mailto:{{ site.email }}?subject={{ ('Listing in ' ~ city.name) | urlencode }}" data-click="city/{{ city.key }}/list-business">Get listed in {{ city.name }}</a>
+</aside></div>
+{% endblock %}
