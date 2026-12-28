@@ -34,12 +34,13 @@ def clean(value):
     return re.sub(r"\s+", " ", text).strip()
 
 
-def search(query):
+def search(query, width=1920):
+    # "File:Name.jpg" fetches one exact picture.
     # "Category:Name" lists a Commons category, which still works when Commons search is too busy.
-    source = (dict(generator="categorymembers", gcmtitle=query, gcmtype="file", gcmlimit=50) if query.startswith("Category:") else
+    source = (dict(titles=query) if query.startswith("File:") else dict(generator="categorymembers", gcmtitle=query, gcmtype="file", gcmlimit=50) if query.startswith("Category:") else
               dict(generator="search", gsrnamespace=6, gsrlimit=40, gsrsearch=f"filetype:bitmap {query}"))
     params = dict(action="query", format="json", **source, prop="imageinfo",
-                  iiprop="url|size|extmetadata|mime", iiurlwidth=1920)
+                  iiprop="url|size|extmetadata|mime", iiurlwidth=width)
     pages = []
     for attempt in range(4):
         reply = json.loads(get(API + urllib.parse.urlencode(params)) or b"{}")
@@ -56,7 +57,7 @@ def search(query):
             continue
         meta = info.get("extmetadata", {})
         licence = clean(meta.get("LicenseShortName", {}).get("value"))
-        if info["width"] < 1400 or info["width"] < info["height"] * 1.15 or not OK.match(licence):
+        if info["width"] < 1400 or (info["width"] < info["height"] * 1.15 and not query.startswith("File:")) or not OK.match(licence):
             continue
         if info.get("mime") != "image/jpeg":
             continue
@@ -74,13 +75,14 @@ for req in json.loads(Path("image-request.json").read_text()):
         continue
     out.mkdir(parents=True, exist_ok=True)
     kept = []
-    for cand in search(req["query"]):
+    big = req.get("width", 1600)  # ask for "width": 2560 when the photo fills the screen
+    for cand in search(req["query"], 3840 if big > 1920 else 1920):
         data = get(cand["src"])
         time.sleep(1.5)
         if not data:
             continue
         im = ImageOps.exif_transpose(Image.open(io.BytesIO(data))).convert("RGB")
-        im.thumbnail((1600, 1600))
+        im.thumbnail((big, big))
         cand["n"] = len(kept) + 1
         im.save(out / f"{cand['n']}.jpg", quality=86)
         kept.append(cand)

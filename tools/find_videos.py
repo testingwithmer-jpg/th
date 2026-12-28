@@ -37,7 +37,7 @@ for req in json.loads(Path("video-request.json").read_text()):
     pages = api(dict(action="query", format="json", **src, prop="imageinfo", iiprop="url|size|extmetadata|mime")).get("query", {}).get("pages", {}).values()
     for page in sorted(pages, key=lambda p: p.get("index", 0)):
         info = (page.get("imageinfo") or [None])[0]
-        if not info or not info.get("mime", "").startswith(("video", "application/ogg")) or info["width"] < 1200 or info["width"] < info["height"] * 1.3:
+        if not info or not info.get("mime", "").startswith(("video", "application/ogg")) or info["width"] < req.get("width", 1280) - 80 or info["width"] < info["height"] * 1.3:
             continue
         meta = info.get("extmetadata", {})
         lic = clean(meta.get("LicenseShortName", {}).get("value"))
@@ -46,8 +46,8 @@ for req in json.loads(Path("video-request.json").read_text()):
         n = len(kept) + 1
         f = out / f"{n}.mp4"
         try:
-            subprocess.run(["ffmpeg", "-v", "error", "-y", "-user_agent", UA, "-i", info["url"], "-t", "90", "-an", "-vf", "scale=1280:-2,fps=25",
-                            "-c:v", "libx264", "-preset", "veryfast", "-crf", "24", "-maxrate", "4M", "-bufsize", "8M", "-pix_fmt", "yuv420p", str(f)], check=True, timeout=400)
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-user_agent", UA, "-i", info["url"], "-t", str(req.get("seconds", 90)), "-an", "-vf", f"scale={req.get('width', 1280)}:-2,fps=25",
+                            "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-maxrate", "10M", "-bufsize", "20M", "-pix_fmt", "yuv420p", str(f)], check=True, timeout=400)
             subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(f), "-vf", "fps=1/5,scale=320:-2,tile=6x3", "-frames:v", "1", str(out / f"sheet{n}.jpg")], check=True)
         except Exception as exc:
             print("skip", page["title"], exc)
