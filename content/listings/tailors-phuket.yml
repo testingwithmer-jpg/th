@@ -38,7 +38,13 @@ items:
   area: Karon Beach
   category: Bespoke tailoring, Karon Beach
   location: 192/5 Karon Road (Soi Aroona), Karon, Phuket 83100
-  photos: []
+  photos:
+  - file: anthonys bespoke 1.jpg
+    alt: Anthony's Bespoke Tailor shopfront in Karon, Phuket, at night
+  - file: anthonys bespoke 2.jpg
+    alt: Shirt and suit fabrics on the shelves at Anthony's Bespoke Tailor
+  - file: anthonys bespoke 3.jpg
+    alt: Showroom with suits, coats and fabric rolls at Anthony's Bespoke Tailor
   headline: Handmade Bespoke Suits in Karon Since 2006
   text: Anthony's Bespoke Tailor makes handmade suits, tuxedos, shirts and coats for men, and suits, blouses and
     overcoats for women, in Italian and English fabrics. The Karon showroom is open daily from 10 AM to 10 PM and
