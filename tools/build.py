@@ -169,6 +169,7 @@ def read_lists():
         L.setdefault("show_prices", False)
         for n, item in enumerate(L["items"], 1):
             item["rank"] = n
+            item["photos"] = item.get("photos") or []
             item.setdefault("turnaround", None)
             item.setdefault("area", item["category"].split(", ", 1)[-1])
             item["price"] = ", ".join(h for h in item["highlights"] if "฿" in h)
@@ -267,7 +268,9 @@ def list_ld(L):
     for it in L["items"]:
         links = {l["type"]: l["url"] for l in it["links"]}
         biz = {"@type": kind, "name": it["name"], "description": it["text"], "address": it["address"] or it["location"],
-               "image": DOMAIN + picture(it["photos"][0]["file"])["src"], "url": links.get("website", f"{DOMAIN}/{L['url']}#{it['id']}")}
+               "url": links.get("website", f"{DOMAIN}/{L['url']}#{it['id']}")}
+        if it["photos"]:
+            biz["image"] = DOMAIN + picture(it["photos"][0]["file"])["src"]
         if "call" in links:
             biz["telephone"] = links["call"][4:]
         items.append({"@type": "ListItem", "position": it["rank"], "item": biz})
@@ -352,7 +355,7 @@ def main():
 
     for key, L in lists.items():
         write("/" + L["url"], "listing.html", day(L["updated"]), title=L.get("search_title") or f"{L['title']} ({L['edition']})", description=L["description"], L=L,
-              nav="lists", og_image=L["items"][0]["photos"][0]["file"], ld=list_ld(L))
+              nav="lists", og_image=next((i["photos"][0]["file"] for i in L["items"] if i["photos"]), None), ld=list_ld(L))
 
     cities = {}
     for L in lists.values():

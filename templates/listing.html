@@ -11,7 +11,7 @@
   {% for it in L['items'] %}
   <article class="listing" id="{{ it.id }}" data-seen="{{ L.key }}/{{ it.id }}">
     {% if it.old_anchor %}<span id="{{ it.old_anchor }}" class="anchor"></span>{% endif %}
-    <div class="listing-top">
+    <div class="listing-top{% if not it.photos %} no-photos{% endif %}">
       <div class="listing-name">
         <span class="rank">{{ it.rank }}</span>
         <div>
@@ -23,9 +23,9 @@
           {% if it.partner %}<span class="tag">Featured</span>{% endif %}
         </div>
       </div>
-      <div class="photos">
+      {% if it.photos %}<div class="photos">
         {% for ph in it.photos %}<a href="{{ pic(ph.file).large }}" data-zoom data-click="{{ L.key }}/{{ it.id }}/photo" aria-label="View larger: {{ ph.alt }}">{{ img(ph.file, ph.alt, '(max-width: 900px) 33vw, 230px', eager=(it.rank == 1 and loop.first)) }}</a>{% endfor %}
-      </div>
+      </div>{% endif %}
     </div>
     {% if it.headline %}<p class="headline">{{ it.headline }}</p>{% endif %}
     <p class="about">{{ it.text }}</p>
