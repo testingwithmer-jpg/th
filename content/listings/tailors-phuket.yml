@@ -12,23 +12,27 @@ show_prices: false
 description: The BKK Guide's list of ten tailors in Phuket, covering Karon, Patong, Kata and Bang Tao, with addresses,
   specialities and directions.
 intro: Looking to have a suit made in Phuket? These ten tailors are in Karon, Patong, Kata and Bang Tao, so you
-  can choose one close to your hotel and fit in more than one fitting. Numbers 2 to 10 are grouped by beach area.
+  can choose one close to your hotel and fit in more than one fitting. Numbers 2 to 9 are grouped by beach area.
 answer: Ten Phuket tailors to consider are Anthony's Bespoke Tailor, Star Tailor House, RK Fashions, New David Jone
   Fashion, Dev's Fashion, Best Tailor Phuket Patong, Master Cut Bespoke Tailor, Kata Universal Collection, Eleganza
-  Fashion Tailor and Moda Classic Tailor. Anthony's Bespoke Tailor is in Karon, has been open since 2006, makes
+  Fashion Tailor and Chen Bespoke. Anthony's Bespoke Tailor is in Karon, has been open since 2006, makes
   suits by hand in Italian and English fabrics and delivers worldwide.
 faq:
-- q: Which tailor is in Karon Beach, Phuket?
+- q: Which tailors are in Karon Beach, Phuket?
   a: Anthony's Bespoke Tailor is at 192/5 Karon Road (Soi Aroona) in Karon, Phuket. The showroom is open daily from
     10 AM to 10 PM and takes walk-ins. You can arrange a fitting on WhatsApp at +66 61 175 8486.
+    Chen Bespoke is at Karon Plaza, 202/1 Karon Road, and is open daily from 9:45 AM to 10:30 PM.
 - q: Which tailors are in Patong?
   a: Star Tailor House, RK Fashions, New David Jone Fashion, Dev's Fashion and Best Tailor Phuket Patong are all
     in Patong.
 - q: Are there tailors near Kata Beach and Bang Tao?
-  a: Yes. Master Cut Bespoke Tailor and Kata Universal Collection are in Kata. Eleganza Fashion Tailor and Moda
-    Classic Tailor are in Bang Tao, near Laguna Phuket.
+  a: Yes. Master Cut Bespoke Tailor and Kata Universal Collection are in Kata. Eleganza Fashion Tailor is in
+    Bang Tao, near Laguna Phuket.
 - q: Which Phuket tailor delivers worldwide?
   a: Anthony's Bespoke Tailor in Karon lists worldwide delivery and takes orders by video consultation.
+- q: Which Phuket tailor offers express tailoring?
+  a: Chen Bespoke in Karon lists an express service, with most garments ready in 24 to 72 hours. Confirm the timing with
+    the shop before you order.
 - q: How long should I allow for a suit in Phuket?
   a: Allow several days and at least two fittings. Visit the shop early in your stay, give your departure date first
     and confirm the collection day before you order.
@@ -255,22 +259,39 @@ items:
     label: Get directions
     url: https://www.google.com/maps/search/?api=1&query=Eleganza+Fashion+Tailor+Bangtao+Beach+Phuket
     primary: true
-- name: Moda Classic Tailor
-  id: moda-classic-tailor
-  area_photo: photos/phuket-bangtao-5.jpg
-  area: Bang Tao Beach
-  category: Tailor, Bang Tao Beach
-  location: 69/113 Moo 3, Srisoonthorn Road, Choeng Thale, Thalang, Phuket 83110
-  photos: []
-  headline: Suits, Shirts and Leather Jackets
-  text: Moda Classic Tailor is on Srisoonthorn Road in Bang Tao. It makes custom suits, shirts and leather jackets,
-    and does alterations.
+- name: Chen Bespoke
+  id: chen-bespoke
+  area: Karon Beach
+  category: Bespoke tailoring, Karon Beach
+  location: Karon Plaza, 202/1 Karon Road, Karon, Phuket 83100
+  photos:
+  - file: chen bespoke 1.webp
+    alt: Chen Bespoke shopfront at Karon Plaza in Karon, Phuket
+  - file: chen bespoke 2.webp
+    alt: Fabrics and leather shoes under the Chen Bespoke sign
+  - file: chen bespoke 3.webp
+    alt: Fabric shelves and jackets inside Chen Bespoke
+  headline: Express Tailoring in 24 to 72 Hours
+  text: Chen Bespoke is a tailor at Karon Plaza in Karon Beach, making custom suits, tuxedos, shirts and dresses for
+    men and women. The shop also does alterations and lists an express service, with most garments ready in 24 to 72
+    hours. It is open daily from 9:45 AM to 10:30 PM.
   highlights:
-  - Custom Suits & Shirts
-  - Leather Jackets
+  - Custom Suits & Tuxedos
+  - Shirts & Dresses
+  - Men's & Women's Tailoring
+  - Express Service 24 to 72 Hours
   - Alterations
   links:
+  - type: website
+    label: Visit official website
+    url: https://chenbespoke.com/
+    primary: true
   - type: maps
     label: Get directions
-    url: https://www.google.com/maps/search/?api=1&query=Moda+Classic+Tailor+Bang+Tao+Beach+Phuket
-    primary: true
+    url: https://www.google.com/maps/search/?api=1&query=Chen+Bespoke+Tailor+Karon+Plaza+202%2F1+Karon+Road+Phuket
+  - type: call
+    label: Call +66 83 502 5333
+    url: tel:+66835025333
+  - type: email
+    label: Email Chen Bespoke
+    url: mailto:chenbespoke@gmail.com
