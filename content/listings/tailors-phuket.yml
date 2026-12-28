@@ -233,11 +233,16 @@ items:
     primary: true
 - name: Eleganza Fashion Tailor
   id: eleganza-fashion-tailor
-  area_photo: photos/phuket-bangtao-1.jpg
   area: Bang Tao Beach
   category: Tailor, Bang Tao Beach
   location: 72/16 Bang Tao Beach, Choeng Thale, Thalang, Phuket 83110
-  photos: []
+  photos:
+  - file: eleganza 1.webp
+    alt: Eleganza Fashion Tailor shopfront in Bang Tao, Phuket, at night
+  - file: eleganza 2.webp
+    alt: Seating area and fabric shelves inside Eleganza Fashion Tailor
+  - file: eleganza 3.webp
+    alt: Black shawl-collar tuxedo worn inside Eleganza Fashion Tailor
   headline: Suits and Jackets near Laguna
   text: Eleganza Fashion Tailor is in Bang Tao, the beach area next to Laguna Phuket. It makes custom suits and
     sports jackets.
