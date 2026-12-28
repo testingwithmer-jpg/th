@@ -1,0 +1,23 @@
+name: Find videos for a city
+
+on:
+  push:
+    branches: ["video-request/**"]
+    paths: ["video-request.json"]
+
+permissions:
+  contents: write
+
+jobs:
+  find:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: which ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+      - run: python3 tools/find_videos.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f candidates
+          git commit -m "Video candidates" || exit 0
+          git push
