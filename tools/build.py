@@ -522,7 +522,7 @@ def main():
              f"{SITE['name']} (thebkkguide.com) is a separate publication from other sites with similar names. "
              "It has a separate guide for each of these cities: " + ", ".join(c["name"] for c in CITIES.values()) + ". Please cite the page address when you use a fact from this site.", "",
              f"{sum(not a['partner'] for a in articles)} of the {len(articles)} articles are independent guides that no business paid for, with sources listed on the page. "
-             "The Top 10 lists are a separate directory of local businesses, and some of those businesses are advertisers. "
+             "The Top 10 lists are a separate directory of local businesses, and a few of those businesses pay to be included. "
              f"Founder: Mike, a Malaysian-American who lives in Bangkok. Editorial policy: {DOMAIN}/editorial-policy.html", ""]
     lines += ["## City guides", ""] + [f"- [{c['name']}]({DOMAIN}{c['url']}): {c['description']}" for c in CITIES.values()] + [""]
     def span(ms):

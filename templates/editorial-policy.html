@@ -1,18 +1,15 @@
 {% extends 'base.html' %}
 {% block main %}
 {% set free = articles | rejectattr('partner') | list | length %}
-{% set paid = articles | selectattr('partner') | list %}
+{% set features = articles | selectattr('partner') | list %}
 <div class="wrap prose page">
 <h1>How we make our guides</h1>
 <h2 id="independent">Our guides are not sponsored</h2>
 <p>{{ free }} of our {{ articles | length }} articles are independent guides. No business paid for them. They cover entry rules, transport fares, temples, islands, food, markets and where to stay. Each one says "Independent guide, not sponsored" under its title.</p>
 <p>We choose the topics by what travellers ask before a trip. We include prices, queues, closing days, bad months and reasons not to go, because that is what helps you decide.</p>
 <h2 id="paid">What businesses can pay for</h2>
-<p>Two things on this site can be paid for, and we keep them apart from the guides.</p>
-<ul>
-<li><b>Top 10 lists of shops and restaurants.</b> Some of the businesses on these lists are advertisers, and payment can affect their place on the list. Treat the lists as a directory with photographs, addresses and contact details, not as a set of reviews. Every list says this at the top.</li>
-<li><b>Business features.</b> {% if paid | length == 1 %}There is one at the moment, about <a href="{{ paid[0].url }}">{{ paid[0].title | replace('A closer look at ', '') }}</a>.{% else %}There are {{ paid | length }} at the moment: {% for a in paid %}<a href="{{ a.url }}">{{ a.title }}</a>{% if not loop.last %}, {% endif %}{% endfor %}.{% endif %}</li>
-</ul>
+<p>A few of the shops and restaurants on our Top 10 lists pay to be included, and payment can affect their place on the list. Most do not pay. Treat the lists as a directory with photographs, addresses and contact details, not as a set of reviews. Every list says at the top that it includes advertisers.</p>
+<p>We also publish features about a single business{% if features %}, such as {% for a in features[:3] %}<a href="{{ a.url }}">{{ a.title | replace('A closer look at ', '') }}</a>{% if not loop.last %}, {% endif %}{% endfor %}{% endif %}. We keep these apart from the guides and do not count them as independent guides.</p>
 <p>A business cannot pay to appear in a guide, to change what a guide says or to remove a warning from it.</p>
 <h2>Checking facts</h2>
 <p>We check prices, opening hours, fares and rules against official sites or recent published reports. The sources are listed at the end of the guide, so you can check them too. If sources disagree, we give both figures or leave the detail out.</p>
