@@ -78,6 +78,7 @@ koh-samui:
   - {title: Out to sea, text: Take the big boat to Ang Thong marine park. Bring cash for the park fee and shoes with grip.}
   - {title: Do very little, text: "Stay on one beach all day. If it is a Friday, go to Fisherman's Village after sunset."}
   fares:
+  - {trip: Bangkok to Koh Samui, how: Bus and catamaran, price: "About ฿1,450"}
   - {trip: Donsak pier to Koh Samui, how: Car ferry on foot, price: ฿150 to ฿280}
   - {trip: Surat Thani to Koh Samui, how: Coach and car ferry, price: About ฿550}
   - {trip: Surat Thani to Koh Samui, how: Coach and fast boat, price: "฿600 to ฿1,000"}

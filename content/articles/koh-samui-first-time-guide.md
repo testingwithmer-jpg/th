@@ -49,6 +49,8 @@ The heavy rain comes from about October to December. November is usually the wet
 
 Ferry prices differ between sellers, so compare the operator's own website with the booking sites. A combined ticket from Surat Thani airport or station saves you from arranging the road to the pier yourself.
 
+**From Bangkok without flying.** A joint bus and catamaran ticket costs about 1,450 baht. See [Bangkok to Koh Samui by train, bus and ferry](/stories/bangkok-to-koh-samui-train-bus-ferry.html).
+
 Leave a gap between your flight and the last boat. If a storm stops the ferries, you may need a night on the mainland.
 
 ## Which beach is best?
