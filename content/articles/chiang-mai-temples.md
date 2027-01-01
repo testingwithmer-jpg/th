@@ -15,7 +15,7 @@ faq:
 - q: What should you wear to a temple in Chiang Mai?
   a: Cover your shoulders and knees, and take your shoes off before you go inside a hall. Some temples lend or rent a wrap.
 - q: How do you get to Doi Suthep?
-  a: Take a shared red truck from the city. Recent guides give about 50 to 100 baht each way. It leaves when it is full.
+  a: Take a shared red truck from the city. Recent guides give about 40 to 60 baht each way in a full truck. It leaves when about 10 people are on board.
 sources:
 - title: Destination Thailand, Chiang Mai temples and fees, November 2026
   url: https://destinationthailand.io/chiang-mai-temples/
@@ -37,7 +37,7 @@ The walk between them is flat and takes about 30 minutes in total.
 
 ## Two more, outside the walls
 
-**Wat Phra That Doi Suthep** stands on the mountain above the city. A staircase of about 300 steps leads to a golden chedi and a wide view. Go before 08:30 to avoid the coaches.
+**Wat Phra That Doi Suthep** stands on the mountain above the city. A staircase of about 300 steps leads to a golden chedi and a wide view. Go before 08:30 to avoid the coaches. See [how to reach Doi Suthep by shared truck](/stories/doi-suthep-by-shared-truck.html).
 
 **Wat Umong** is a forest temple near the university, with old brick tunnels and a pond. It is free, and the calmest of the five.
 

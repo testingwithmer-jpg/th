@@ -128,7 +128,7 @@ chiang-mai:
   - {months: [3, 4], level: poor, text: Burning season. The air is often unhealthy.}
   - {months: [5, 6, 7, 8, 9, 10], level: mixed, text: Green hills and cheaper rooms. Rain comes in bursts.}
   sights:
-  - {name: Doi Suthep, photo: city-chiang-mai.jpg, alt: The golden chedi of Wat Phra That Doi Suthep, price: ฿30, hours: Before 08:30, text: "Three hundred steps, a golden chedi and the city below.", link: chiang-mai-temples}
+  - {name: Doi Suthep, photo: city-chiang-mai.jpg, alt: The golden chedi of Wat Phra That Doi Suthep, price: ฿30, hours: Before 08:30, text: "Three hundred steps, a golden chedi and the city below.", link: doi-suthep-by-shared-truck}
   - {name: Wat Chedi Luang, photo: see-chiang-mai-chedi-luang.jpg, alt: The ruined brick chedi of Wat Chedi Luang, price: ฿40 to ฿50, hours: Morning, text: "A giant brick tower, broken since the 16th century.", link: chiang-mai-temples}
   - {name: Wat Phra Singh, photo: chiang-mai-wat-phra-singh.jpg, alt: Wat Phra Singh in Chiang Mai, price: ฿20 to ฿50, hours: From 07:30, text: "Gold outside, and old wall paintings of northern life inside.", link: chiang-mai-temples}
   - {name: Wat Umong, photo: see-chiang-mai-umong.jpg, alt: The brick tunnel entrance at Wat Umong, price: Free, hours: Daytime, text: "Brick tunnels in a forest, close to the university.", link: chiang-mai-temples}
@@ -153,7 +153,7 @@ chiang-mai:
   - {trip: Airport to the Old City, how: Taxi desk, price: ฿150}
   - {trip: Airport to the Old City, how: Ride app, price: ฿80 to ฿200}
   - {trip: Airport to the Old City, how: City bus, price: ฿30 to ฿50}
-  - {trip: City to Doi Suthep, how: Shared red truck, price: ฿50 to ฿100}
+  - {trip: City to Doi Suthep, how: Shared red truck, price: ฿40 to ฿60}
   - {trip: Bangkok to Chiang Mai, how: Second-class sleeper, price: "฿940 to ฿1,200"}
 krabi:
   thai: กระบี่
