@@ -47,7 +47,7 @@ The bus counter is in the arrivals hall. Some buses finish in Krabi Town, so say
 
 ## How do you get to Railay?
 
-Buy a ticket at the longtail boat stand on Ao Nang beach. The shared fare is 100 baht each way, and the crossing takes 10 to 15 minutes. Boats go when about eight people are ready, from about 08:00 to 18:00. After dark you will probably have to pay for the whole boat.
+Buy a ticket at the longtail boat stand on Ao Nang beach. The shared fare is 100 baht each way, and the crossing takes 10 to 15 minutes. Boats go when about eight people are ready, from about 08:00 to 18:00. After 18:00 a seat is about 150 baht, or you pay for the whole boat if nobody else is waiting. Our [day at Railay](/stories/railay-day-trip-from-ao-nang.html) has a full plan.
 
 You wade out to the boat, so wear shorts and keep your phone in a dry bag. Ask for the time of the last boat back before you leave the beach.
 

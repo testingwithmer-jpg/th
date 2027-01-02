@@ -165,7 +165,7 @@ krabi:
   - {months: [5, 6, 7, 8], level: mixed, text: "Sun and showers. Boats can be cancelled, so keep a spare day."}
   - {months: [9, 10], level: poor, text: Heavy rain and rough crossings.}
   sights:
-  - {name: Railay, photo: krabi-railay.jpg, alt: Railay Beach near Krabi, price: "Boat ฿100 each way", hours: "Boats 08:00 to 18:00", text: Cliffs on three sides and no road in., link: krabi-first-time-guide}
+  - {name: Railay, photo: krabi-railay.jpg, alt: Railay Beach near Krabi, price: "Boat ฿100 each way", hours: "Boats 08:00 to 18:00", text: Cliffs on three sides and no road in., link: railay-day-trip-from-ao-nang}
   - {name: Poda and the 4 Islands, photo: see-krabi-poda.jpg, alt: Longtail boats at Poda Island, price: "Longtail from ฿650", hours: Leave before 09:00, text: "Beaches, a cave shrine and a sandbar at low tide.", link: krabi-island-tours-compared}
   - {name: Maya Bay, photo: see-krabi-maya.jpg, alt: Longtail boats at Maya Bay, price: "Park fee ฿400", hours: "Closed August and September", text: "Famous, busy and still beautiful.", link: krabi-island-tours-compared}
   - {name: Hong Islands, photo: see-krabi-hong.jpg, alt: Limestone cliffs around the Hong Islands, price: "Park fee ฿300", hours: Lagoon at high tide, text: "A lagoon inside the cliffs, with fewer boats than the 4 Islands.", link: krabi-island-tours-compared}

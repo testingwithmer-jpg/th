@@ -60,4 +60,4 @@ A longtail is cheaper, slower and noisier, and you get wet. It suits the 4 Islan
 - What time is low tide that day?
 - Do I get my money back if the weather cancels the trip?
 
-For Railay on its own, you do not need a tour. See [Krabi for first-timers](/stories/krabi-first-time-guide.html).
+For Railay on its own, you do not need a tour. See our plan for [a day at Railay from Ao Nang](/stories/railay-day-trip-from-ao-nang.html).
